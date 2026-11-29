@@ -4,32 +4,32 @@
   "niche": "hvac repair and replacement",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-11-27",
-  "run_days": 109,
-  "rows_total": 550,
+  "window_last": "2026-11-28",
+  "run_days": 110,
+  "rows_total": 555,
   "by_engine": {
     "openai": {
-      "rows": 110,
-      "ok": 105,
-      "days_with_ok": 104
+      "rows": 111,
+      "ok": 106,
+      "days_with_ok": 105
     },
     "anthropic": {
-      "rows": 110,
-      "ok": 110,
-      "days_with_ok": 109
+      "rows": 111,
+      "ok": 111,
+      "days_with_ok": 110
     },
     "perplexity": {
-      "rows": 110,
-      "ok": 107,
-      "days_with_ok": 106
+      "rows": 111,
+      "ok": 108,
+      "days_with_ok": 107
     },
     "gemini": {
-      "rows": 110,
+      "rows": 111,
       "ok": 48,
       "days_with_ok": 47
     },
     "google_serp": {
-      "rows": 110,
+      "rows": 111,
       "ok": 102,
       "days_with_ok": 101
     }
@@ -1269,18 +1269,28 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "rows": 5,
+      "ok": 3,
+      "engines_ok": [
+        "anthropic",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/atlanta-hvac/all.csv",
-      "sha256": "326187f95bdef4a4da37627a695e9d9f279b317b8b0759fe88cd2f12590fbbaa"
+      "sha256": "9794aacd09ce26385a51ae3efef1c938fef4bd589980030f19719feb5dc111bd"
     },
-    "day_csv_count": 109,
+    "day_csv_count": 110,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/atlanta-hvac/changes.csv",
-      "sha256": "2e626837f11aa5bf316bbbc844c4ac41aacea2d04a614cf0c4e031b1a55ac661"
+      "sha256": "5ddc31490630102bd584aef79cd6592b51365857bf9d6351512395b84aad545c"
     }
   },
   "engine_behavior": {
@@ -1309,7 +1319,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-11-28 15:47:19 UTC",
+  "generated_utc": "2026-11-29 15:50:07 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

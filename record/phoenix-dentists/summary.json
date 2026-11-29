@@ -4,34 +4,34 @@
   "niche": "dentists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-11-27",
-  "run_days": 50,
-  "rows_total": 233,
+  "window_last": "2026-11-28",
+  "run_days": 51,
+  "rows_total": 238,
   "by_engine": {
     "anthropic": {
-      "rows": 50,
-      "ok": 49,
-      "days_with_ok": 49
-    },
-    "gemini": {
-      "rows": 50,
-      "ok": 35,
-      "days_with_ok": 35
-    },
-    "openai": {
-      "rows": 50,
-      "ok": 45,
-      "days_with_ok": 45
-    },
-    "perplexity": {
-      "rows": 50,
+      "rows": 51,
       "ok": 50,
       "days_with_ok": 50
     },
+    "gemini": {
+      "rows": 51,
+      "ok": 36,
+      "days_with_ok": 36
+    },
+    "openai": {
+      "rows": 51,
+      "ok": 46,
+      "days_with_ok": 46
+    },
+    "perplexity": {
+      "rows": 51,
+      "ok": 51,
+      "days_with_ok": 51
+    },
     "google_serp": {
-      "rows": 33,
-      "ok": 26,
-      "days_with_ok": 26
+      "rows": 34,
+      "ok": 27,
+      "days_with_ok": 27
     }
   },
   "by_date": [
@@ -589,19 +589,31 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/phoenix-dentists/rows.csv",
-      "sha256": "b3413c5f725de82c9acdf487da37d08e75f77820b6d75615e0776f898927de67"
+      "sha256": "331a4756a7d619d9988316aecac1edab138fbc7eaeba2619075672fdd4d5ddae"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-11-28 15:47:20 UTC",
+  "generated_utc": "2026-11-29 15:50:09 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best dentist in Phoenix for a dental implant?"

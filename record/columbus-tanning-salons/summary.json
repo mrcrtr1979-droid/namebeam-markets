@@ -4,34 +4,34 @@
   "niche": "tanning salons",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-11-27",
-  "run_days": 92,
-  "rows_total": 461,
+  "window_last": "2026-11-28",
+  "run_days": 93,
+  "rows_total": 466,
   "by_engine": {
     "openai": {
-      "rows": 92,
-      "ok": 87,
-      "days_with_ok": 87
+      "rows": 93,
+      "ok": 88,
+      "days_with_ok": 88
     },
     "anthropic": {
-      "rows": 93,
-      "ok": 92,
-      "days_with_ok": 92
+      "rows": 94,
+      "ok": 93,
+      "days_with_ok": 93
     },
     "perplexity": {
-      "rows": 92,
-      "ok": 89,
-      "days_with_ok": 89
+      "rows": 93,
+      "ok": 90,
+      "days_with_ok": 90
     },
     "gemini": {
-      "rows": 92,
-      "ok": 57,
-      "days_with_ok": 57
+      "rows": 93,
+      "ok": 58,
+      "days_with_ok": 58
     },
     "google_serp": {
-      "rows": 92,
-      "ok": 86,
-      "days_with_ok": 86
+      "rows": 93,
+      "ok": 87,
+      "days_with_ok": 87
     }
   },
   "by_date": [
@@ -1089,18 +1089,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/columbus-tanning-salons/all.csv",
-      "sha256": "65f5df107bb86400897e00c4199d31c39e169b1f009fe466e1beea2d797494d5"
+      "sha256": "6922daf9cee65398e819421da1e9c70dd2fac5e7c3eed54f8103e075a02ba73c"
     },
-    "day_csv_count": 92,
+    "day_csv_count": 93,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/columbus-tanning-salons/changes.csv",
-      "sha256": "93855bbbf1f37edb1b1cc3cca264856f73bd88765a29a536c78a1bb7cec9e51f"
+      "sha256": "078077f7f1d5372fd9fac523d0d8643590f20315a23820f8990cffa092e9594a"
     }
   },
   "engine_behavior": {
@@ -1129,7 +1141,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-11-28 15:47:19 UTC",
+  "generated_utc": "2026-11-29 15:50:08 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
