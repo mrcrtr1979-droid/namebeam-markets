@@ -564,6 +564,9 @@ class PageRefresher:
         # Both as-of markers. CPEO-1113 (live read 2026-11-14 12:45AM CT): the buy page printed the run day while
         # the record pages print latest_run_day, so one price carried two dates. One rule, one source: latest_run_day.
         latest_run_day = self.latest['latest_run_day']
+        # 2026-11-28: paid business access is closed (payer rule D) and /buy/ carries no price, so it carries no as-of markers.
+        if '<!--nb:buy-asof' not in html:
+            return self.changes[changes_before:]
         html = self.replace_marker(page_name, html, 'buy-asof-meta', f'as of {latest_run_day}')
         html = self.replace_marker(page_name, html, 'buy-asof', f'Prices as of {latest_run_day}')
 
