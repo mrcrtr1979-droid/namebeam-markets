@@ -1042,10 +1042,8 @@ def run_selftest():
                       '<p class="nb-offer"><!-- lb19:offer --> The Test Market Record is $49 a month as of 2026-11-09: one trade. <a href="/buy/">Buy</a>.</p>\n'
                       '<p>Checked as of 2025-02-02 on another line.</p>\n')
         cleaned = strip_retired_offer(offer_page)
-        assert cleaned == ('<p>Prices as of 2025-01-01 elsewhere.</p>
-'
-                           '<p>Checked as of 2025-02-02 on another line.</p>
-')
+        assert cleaned == ('<p>Prices as of 2025-01-01 elsewhere.</p>\n'
+                           '<p>Checked as of 2025-02-02 on another line.</p>\n')
         assert strip_retired_offer(cleaned) == cleaned
 
         print("\nSelf-test PASSED")
