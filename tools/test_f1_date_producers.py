@@ -19,10 +19,9 @@ def load(name):
 
 
 class DateProducers(unittest.TestCase):
-    def test_1_lb23_buy_description_uses_latest_run_day(self):
+    def test_1_lb23_leaves_closed_buy_page_alone(self):
         m = load('lb23_apply_titles')
-        desc = m.PAGES['buy/index.html'][1]
-        self.assertIn('per market as of %s:' % LATEST, desc)
+        self.assertNotIn('buy/index.html', m.PAGES)
         self.assertTrue(m.check())
 
     def test_2_no_typed_offer_date_in_the_three_producers(self):
@@ -54,12 +53,12 @@ class DateProducers(unittest.TestCase):
             self.assertIn('Prices as of 2026-11-12', out)
             self.assertNotIn('2026-11-15', out)
 
-    def test_4_record_pages_carry_latest_run_day(self):
+    def test_4_record_pages_omit_retired_offer(self):
         bad = []
         for slug in json.loads((ROOT / 'data' / 'latest.json').read_text(encoding='utf-8'))['markets']:
             html = (ROOT / 'record' / slug / 'index.html').read_text(encoding='utf-8')
             line = [l for l in html.split('\n') if 'lb19:offer' in l]
-            if not line or ('as of %s' % LATEST) not in line[0]:
+            if line:
                 bad.append(slug)
         self.assertEqual(bad, [])
 

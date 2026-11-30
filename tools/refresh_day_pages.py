@@ -312,25 +312,8 @@ def generate_day_page(template_path, date, market, niche, question, day_rows,
         html
     )
 
-    # Replace lb19:offer date
-    html = re.sub(
-        r'(<!-- lb19:offer -->.*?as of )\d{4}-\d{2}-\d{2}',
-        f'\\g<1>{offer_day or today}',
-        html,
-        flags=re.DOTALL
-    )
-    html = re.sub(
-        r'(<!-- lb19:offer -->.*?on )\d{4}-\d{2}-\d{2}',
-        f'\\g<1>{date}',
-        html,
-        flags=re.DOTALL
-    )
-    html = re.sub(
-        r'(<!-- lb19:offer -->.*?utm_content=)[^#]+#',
-        f'\\g<1>{slug}/{date}#',
-        html,
-        flags=re.DOTALL
-    )
+    # Templates can predate the closure of paid access.
+    html = re.sub('^[ \\t]*<p\\b[^>]*><!-- lb19:offer -->[^\\r\\n]*?</p>[ \\t]*\\n?', '', html, flags=re.M)
 
     # Replace tiles
     ok_count, total_count, names_count = compute_tiles(day_rows)
@@ -835,7 +818,7 @@ def selftest():
         with open(day3_html, 'r', encoding='utf-8') as f:
             content = f.read()
             assert '2 of 2' in content, "Tiles: OK count wrong"
-            assert 'Market Record is $49 a month as of 2026-11-08:' in content, "Offer date is not latest_run_day"
+            assert 'lb19:offer' not in content, 'Retired offer copied from template'
             assert '1</div><div class="l">name entries logged</div>' in content, "Tiles: names count wrong"
 
         # Verify changes rows
