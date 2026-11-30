@@ -611,7 +611,7 @@ class PageRefresher:
 
         # Update og:title (plain edit, not marker-based)
         og_title_old = 'AI Visibility Audit Pack, White-Label for Agencies, NameBeam'
-        og_title_new = 'Agency Evidence Pack, white-label market files | Namebeam'
+        og_title_new = 'The record is free | Namebeam'
         html = html.replace(
             f'<meta property="og:title" content="{og_title_old}">',
             f'<meta property="og:title" content="{og_title_new}">'

@@ -19,10 +19,9 @@ def load(name):
 
 
 class DateProducers(unittest.TestCase):
-    def test_1_lb23_buy_description_uses_latest_run_day(self):
+    def test_1_lb23_leaves_closed_buy_page_alone(self):
         m = load('lb23_apply_titles')
-        desc = m.PAGES['buy/index.html'][1]
-        self.assertIn('per market as of %s:' % LATEST, desc)
+        self.assertNotIn('buy/index.html', m.PAGES)
         self.assertTrue(m.check())
 
     def test_2_no_typed_offer_date_in_the_three_producers(self):
