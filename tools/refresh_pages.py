@@ -123,7 +123,7 @@ STRAY_TILES_AFTER_MARKER = re.compile(
 )
 
 
-RETIRED_OFFER = re.compile('^<p class="nb-offer"><!-- lb19:offer -->[^\\r\\n]*</p>\\r?\\n', re.M)
+RETIRED_OFFER = re.compile('^[ \\t]*<p\\b[^>]*><!-- lb19:offer -->[^\\r\\n]*?</p>[ \\t]*\\n?', re.M)
 
 
 def strip_retired_offer(html):
@@ -438,9 +438,7 @@ class PageRefresher:
 
         latest_run_day = self.latest['latest_run_day']
 
-        # Offer as-of
-        html = self.replace_marker(page_name, html, 'offer-asof',
-                                   f'as of {latest_run_day}')
+        html = strip_retired_offer(html)
 
         # Label window for Miami
         miami = self.latest['markets']['miami-roofing']
