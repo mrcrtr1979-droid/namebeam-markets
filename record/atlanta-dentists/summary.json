@@ -4,32 +4,32 @@
   "niche": "dentists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-11-28",
-  "run_days": 51,
-  "rows_total": 238,
+  "window_last": "2026-11-29",
+  "run_days": 52,
+  "rows_total": 243,
   "by_engine": {
     "anthropic": {
-      "rows": 51,
-      "ok": 50,
-      "days_with_ok": 50
-    },
-    "gemini": {
-      "rows": 51,
-      "ok": 34,
-      "days_with_ok": 34
-    },
-    "openai": {
-      "rows": 51,
-      "ok": 46,
-      "days_with_ok": 46
-    },
-    "perplexity": {
-      "rows": 51,
+      "rows": 52,
       "ok": 51,
       "days_with_ok": 51
     },
+    "gemini": {
+      "rows": 52,
+      "ok": 35,
+      "days_with_ok": 35
+    },
+    "openai": {
+      "rows": 52,
+      "ok": 47,
+      "days_with_ok": 47
+    },
+    "perplexity": {
+      "rows": 52,
+      "ok": 52,
+      "days_with_ok": 52
+    },
     "google_serp": {
-      "rows": 34,
+      "rows": 35,
       "ok": 26,
       "days_with_ok": 26
     }
@@ -598,19 +598,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-11-29",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/atlanta-dentists/rows.csv",
-      "sha256": "3d5f4379c1a47ee1ca5432a2f065f510f606724f96bcae792e0546f620d1898b"
+      "sha256": "b91ebeb76b1d803a31dd32c750c5495f1db5f0fe715dc85db1bc6bcf423d24f6"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-11-29 15:50:07 UTC",
+  "generated_utc": "2026-11-30 19:41:33 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best dentist in Atlanta for a dental implant?"
