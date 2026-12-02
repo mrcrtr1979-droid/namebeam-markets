@@ -4,32 +4,32 @@
   "niche": "dentists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-11-29",
-  "run_days": 52,
-  "rows_total": 243,
+  "window_last": "2026-12-01",
+  "run_days": 54,
+  "rows_total": 253,
   "by_engine": {
     "anthropic": {
-      "rows": 52,
-      "ok": 51,
-      "days_with_ok": 51
+      "rows": 54,
+      "ok": 53,
+      "days_with_ok": 53
     },
     "gemini": {
-      "rows": 52,
-      "ok": 35,
-      "days_with_ok": 35
+      "rows": 54,
+      "ok": 37,
+      "days_with_ok": 37
     },
     "openai": {
-      "rows": 52,
-      "ok": 47,
-      "days_with_ok": 47
+      "rows": 54,
+      "ok": 49,
+      "days_with_ok": 49
     },
     "perplexity": {
-      "rows": 52,
-      "ok": 52,
-      "days_with_ok": 52
+      "rows": 54,
+      "ok": 54,
+      "days_with_ok": 54
     },
     "google_serp": {
-      "rows": 35,
+      "rows": 37,
       "ok": 26,
       "days_with_ok": 26
     }
@@ -609,19 +609,41 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/atlanta-dentists/rows.csv",
-      "sha256": "b91ebeb76b1d803a31dd32c750c5495f1db5f0fe715dc85db1bc6bcf423d24f6"
+      "sha256": "aee5c1556ba703acde55fd22b760aab28bd4889f1c90cb3bb27e4024c47c1c25"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-11-30 19:41:33 UTC",
+  "generated_utc": "2026-12-02 03:26:57 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best dentist in Atlanta for a dental implant?"

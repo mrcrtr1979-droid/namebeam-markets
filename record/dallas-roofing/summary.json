@@ -4,34 +4,34 @@
   "niche": "residential roofing",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-11-29",
-  "run_days": 111,
-  "rows_total": 560,
+  "window_last": "2026-12-01",
+  "run_days": 113,
+  "rows_total": 570,
   "by_engine": {
     "openai": {
-      "rows": 112,
-      "ok": 107,
-      "days_with_ok": 106
-    },
-    "anthropic": {
-      "rows": 112,
-      "ok": 112,
-      "days_with_ok": 111
-    },
-    "perplexity": {
-      "rows": 112,
+      "rows": 114,
       "ok": 109,
       "days_with_ok": 108
     },
+    "anthropic": {
+      "rows": 114,
+      "ok": 114,
+      "days_with_ok": 113
+    },
+    "perplexity": {
+      "rows": 114,
+      "ok": 111,
+      "days_with_ok": 110
+    },
     "gemini": {
-      "rows": 112,
-      "ok": 56,
-      "days_with_ok": 56
+      "rows": 114,
+      "ok": 58,
+      "days_with_ok": 58
     },
     "google_serp": {
-      "rows": 112,
-      "ok": 68,
-      "days_with_ok": 67
+      "rows": 114,
+      "ok": 69,
+      "days_with_ok": 68
     }
   },
   "by_date": [
@@ -1263,18 +1263,41 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/dallas-roofing/all.csv",
-      "sha256": "9d16172e776ec607d486c83e014dda3f2156302b790bd967f0216a25f12902c8"
+      "sha256": "144c8b2063c34cbaddff7d71909fc0f4c5a47a0fed1c1ca01be60de90374fd34"
     },
-    "day_csv_count": 111,
+    "day_csv_count": 113,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/dallas-roofing/changes.csv",
-      "sha256": "b2a284c0389c4dfc48425e44748c25e1186ab5351291e31d1007a0b757b89014"
+      "sha256": "be89a69c6efa6bd6030d5b996756a7db2e4006aac76daf56c72a01aef2ac9f97"
     }
   },
   "engine_behavior": {
@@ -1303,7 +1326,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-11-30 19:41:34 UTC",
+  "generated_utc": "2026-12-02 03:26:59 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

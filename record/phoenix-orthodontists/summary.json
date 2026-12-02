@@ -4,34 +4,34 @@
   "niche": "orthodontists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-11-29",
-  "run_days": 52,
-  "rows_total": 243,
+  "window_last": "2026-12-01",
+  "run_days": 54,
+  "rows_total": 253,
   "by_engine": {
     "anthropic": {
-      "rows": 52,
-      "ok": 51,
-      "days_with_ok": 51
+      "rows": 54,
+      "ok": 53,
+      "days_with_ok": 53
     },
     "gemini": {
-      "rows": 52,
-      "ok": 36,
-      "days_with_ok": 36
+      "rows": 54,
+      "ok": 38,
+      "days_with_ok": 38
     },
     "openai": {
-      "rows": 52,
-      "ok": 47,
-      "days_with_ok": 47
+      "rows": 54,
+      "ok": 49,
+      "days_with_ok": 49
     },
     "perplexity": {
-      "rows": 52,
-      "ok": 52,
-      "days_with_ok": 52
+      "rows": 54,
+      "ok": 54,
+      "days_with_ok": 54
     },
     "google_serp": {
-      "rows": 35,
-      "ok": 27,
-      "days_with_ok": 27
+      "rows": 37,
+      "ok": 28,
+      "days_with_ok": 28
     }
   },
   "by_date": [
@@ -611,19 +611,42 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/phoenix-orthodontists/rows.csv",
-      "sha256": "9825900dcacab1c58e9cb586940dc7b8ea92049e2f5021eceb59b6a6b4d56d9c"
+      "sha256": "b21bd4a86b953acdac58d55ebbe1d6b0515aac05a4a0a2d5bd9001112f9529dd"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-11-30 19:41:35 UTC",
+  "generated_utc": "2026-12-02 03:27:00 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best orthodontist in Phoenix for braces or Invisalign?"

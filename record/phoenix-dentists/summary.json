@@ -4,34 +4,34 @@
   "niche": "dentists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-11-29",
-  "run_days": 52,
-  "rows_total": 243,
+  "window_last": "2026-12-01",
+  "run_days": 54,
+  "rows_total": 253,
   "by_engine": {
     "anthropic": {
-      "rows": 52,
-      "ok": 51,
-      "days_with_ok": 51
+      "rows": 54,
+      "ok": 53,
+      "days_with_ok": 53
     },
     "gemini": {
-      "rows": 52,
-      "ok": 37,
-      "days_with_ok": 37
+      "rows": 54,
+      "ok": 39,
+      "days_with_ok": 39
     },
     "openai": {
-      "rows": 52,
-      "ok": 47,
-      "days_with_ok": 47
+      "rows": 54,
+      "ok": 49,
+      "days_with_ok": 49
     },
     "perplexity": {
-      "rows": 52,
-      "ok": 52,
-      "days_with_ok": 52
+      "rows": 54,
+      "ok": 54,
+      "days_with_ok": 54
     },
     "google_serp": {
-      "rows": 35,
-      "ok": 28,
-      "days_with_ok": 28
+      "rows": 37,
+      "ok": 30,
+      "days_with_ok": 30
     }
   },
   "by_date": [
@@ -613,19 +613,43 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/phoenix-dentists/rows.csv",
-      "sha256": "d9a6261ba3c7044f56444888d1c72cbb82aeceede42719bd0d9288ea3af5c80a"
+      "sha256": "5e4e49efbb464e282a9addf66a0afaaa140c2c25dab17c8f6f299468f0b74e59"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-11-30 19:41:35 UTC",
+  "generated_utc": "2026-12-02 03:27:00 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best dentist in Phoenix for a dental implant?"

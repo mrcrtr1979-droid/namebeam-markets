@@ -4,34 +4,34 @@
   "niche": "personal injury attorneys",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-11-29",
-  "run_days": 111,
-  "rows_total": 560,
+  "window_last": "2026-12-01",
+  "run_days": 113,
+  "rows_total": 570,
   "by_engine": {
     "openai": {
-      "rows": 112,
-      "ok": 107,
-      "days_with_ok": 106
-    },
-    "anthropic": {
-      "rows": 112,
-      "ok": 112,
-      "days_with_ok": 111
-    },
-    "perplexity": {
-      "rows": 112,
+      "rows": 114,
       "ok": 109,
       "days_with_ok": 108
     },
+    "anthropic": {
+      "rows": 114,
+      "ok": 114,
+      "days_with_ok": 113
+    },
+    "perplexity": {
+      "rows": 114,
+      "ok": 111,
+      "days_with_ok": 110
+    },
     "gemini": {
-      "rows": 112,
-      "ok": 61,
-      "days_with_ok": 61
+      "rows": 114,
+      "ok": 63,
+      "days_with_ok": 63
     },
     "google_serp": {
-      "rows": 112,
-      "ok": 69,
-      "days_with_ok": 69
+      "rows": 114,
+      "ok": 71,
+      "days_with_ok": 71
     }
   },
   "by_date": [
@@ -1269,18 +1269,42 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/atlanta-personal-injury/all.csv",
-      "sha256": "bd427dff7bb0ab35b18dc7745038de527675a3eb0ee7f7c9cb0da42e5cad0132"
+      "sha256": "2bf4095a83c008fca1e136a4eee771405a64aa5cee6d37fac62b09433db65f0c"
     },
-    "day_csv_count": 111,
+    "day_csv_count": 113,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/atlanta-personal-injury/changes.csv",
-      "sha256": "f78ce6f4a6d9af8f035101f2b5a1233b723bfda63d4656fc11e907eb456f095a"
+      "sha256": "8b839519d34c0bee0cca0c4232bc05165a7c74f26a849ffd1cfc3bb6edb6e628"
     }
   },
   "engine_behavior": {
@@ -1309,7 +1333,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-11-30 19:41:33 UTC",
+  "generated_utc": "2026-12-02 03:26:58 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

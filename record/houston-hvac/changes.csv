@@ -935,3 +935,38 @@ date,previous_run_day,days_apart,engines_compared,change,name,engines_naming
 2026-11-29,2026-11-28,1,openai anthropic perplexity,dropped,Houston. Ratings,perplexity
 2026-11-29,2026-11-28,1,openai anthropic perplexity,dropped,A+ BBB rating,perplexity
 2026-11-29,2026-11-28,1,openai anthropic perplexity,dropped,Popular Houston HVAC,anthropic
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,entered,Popular Houston HVAC,anthropic
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,entered,Village Plumbing & Air,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,entered,Houston AC-repair,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,entered,Houston-area,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,entered,Village Plumbing,openai perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,entered,Air Tech of Houston AC & Plumbing,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,entered,Abacus,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,entered,"Village Plumbing, Air & Electric",perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,entered,Air Tech of Houston AC,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,dropped,"All Star A/C, Plumbing & Electrical",perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,dropped,Star Repair Services,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,dropped,Texas Air Authorities,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,dropped,Nick’s Air Conditioning,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,dropped,TDLR-licensed,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,dropped,Air Conditioning,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,dropped,Popular Houston-area,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity google_serp,dropped,Popular Houston,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,entered,Bodensteiner Service,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,entered,HVAC-focused,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,entered,Weeks Service Company,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,entered,Richmond’s Air,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,entered,The Woodlands Heating & Air Conditioning,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,entered,Air Conditioning,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,entered,Greater Houston,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,entered,West Houston,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,dropped,Village Plumbing & Air,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,dropped,Mission Air Services,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,dropped,Houston AC-repair,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,dropped,Houston-area,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,dropped,Village Plumbing,openai perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,dropped,Air Tech of Houston AC & Plumbing,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,dropped,Abacus,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,dropped,"Village Plumbing, Air & Electric",perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,dropped,Air Tech of Houston AC,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity google_serp,dropped,Texas HVAC,perplexity

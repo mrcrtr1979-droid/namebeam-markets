@@ -2338,3 +2338,103 @@ date,previous_run_day,days_apart,engines_compared,change,name,engines_naming
 2026-11-29,2026-11-28,1,openai anthropic perplexity gemini,dropped,Longer stay (one week to a month+),openai
 2026-11-29,2026-11-28,1,openai anthropic perplexity gemini,dropped,Start,openai
 2026-11-29,2026-11-28,1,openai anthropic perplexity gemini,dropped,Wi-Fi,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Search all three before booking,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Stairs/elevator/accessibility,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,"Airbnb, Vrbo, and Booking.com",gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Airbnb Superhosts,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Vrbo Premier Hosts,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Look for mentions of communication,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Check older reviews,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Good Host,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Bad Host,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Superhost/Premier Host,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,B&Bs. Often,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Green Flags,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Use,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,House Rules,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,A good host,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Cancellation Policy,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Check the listing details carefully,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Keep booking and payment on the platform,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Save the listing and confirmation,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,VrboCare,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Keep,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Booking.com. In,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,entered,Read the cancellation and payment terms,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Book Airbnb,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Book Vrbo,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Book Booking.com,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Street View,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Filter,openai gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Unique Stays,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Air conditioning/heating,openai
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,The Vibe,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Use Airbnb,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Use Vrbo,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Use Booking.com,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Look for repeat issues,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Check host responses,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,New listings with zero reviews,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Vague descriptions,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Off-platform payment requests,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Never,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Final Pro-Tip,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Off-Platform Payment,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Entire homes only,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Traditional Hotels,gemini
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Keep payment and communication on the platform,perplexity
+2026-11-30,2026-11-29,1,openai anthropic perplexity gemini google_serp,dropped,Save the listing and booking details,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,To find a good host,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,The Vibe,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,No shared spaces allowed,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,"Genius"" loyalty program",gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Look for keywords,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Never,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Booking.com. Reviews,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Wi-Fi,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,WhatsApp,gemini openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Unique Stays,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,No shared spaces,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Weekend city break,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Family beach/mountain house,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Long stay / remote work,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,International trip with uncertain plans,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,One-night stay,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Large group,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Pay and communicate only through the platform,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Read the cancellation policy before booking,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Check the total price at checkout,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Use a credit card if possible,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Do not cancel at a host’s request,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Document serious problems immediately,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Choose Vrbo,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Choose Booking.com,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Check Booking.com,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Airbnb. Hotels,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Host,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Start,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Air conditioning/heating,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,entered,Responsive communication,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Search all three before booking,openai
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Airbnb Superhosts,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Vrbo Premier Hosts,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Quantity matters,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Look for mentions of communication,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Check older reviews,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Good Host,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Bad Host,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Superhost/Premier Host,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,B&Bs. Often,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Green Flags,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Premier Hosts,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,A good host,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Entire homes,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Cancellation Policy,gemini
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,"Read recent reviews, not just the score",perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Check the listing details carefully,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Keep booking and payment on the platform,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Save the listing and confirmation,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,VrboCare,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Keep,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Booking.com. In,perplexity
+2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Read the cancellation and payment terms,perplexity

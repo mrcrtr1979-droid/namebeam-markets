@@ -4,34 +4,34 @@
   "niche": "real estate agents",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-11-29",
-  "run_days": 94,
-  "rows_total": 471,
+  "window_last": "2026-12-01",
+  "run_days": 96,
+  "rows_total": 481,
   "by_engine": {
     "openai": {
-      "rows": 94,
-      "ok": 89,
-      "days_with_ok": 89
-    },
-    "anthropic": {
-      "rows": 95,
-      "ok": 94,
-      "days_with_ok": 94
-    },
-    "perplexity": {
-      "rows": 94,
+      "rows": 96,
       "ok": 91,
       "days_with_ok": 91
     },
+    "anthropic": {
+      "rows": 97,
+      "ok": 96,
+      "days_with_ok": 96
+    },
+    "perplexity": {
+      "rows": 96,
+      "ok": 93,
+      "days_with_ok": 93
+    },
     "gemini": {
-      "rows": 94,
-      "ok": 54,
-      "days_with_ok": 54
+      "rows": 96,
+      "ok": 56,
+      "days_with_ok": 56
     },
     "google_serp": {
-      "rows": 94,
-      "ok": 59,
-      "days_with_ok": 59
+      "rows": 96,
+      "ok": 61,
+      "days_with_ok": 61
     }
   },
   "by_date": [
@@ -1079,18 +1079,42 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/pleasanton-real-estate-agents/all.csv",
-      "sha256": "76df117462a330717e8d9851e561685ecc5e7573162a8c706fd6c276f8a2e105"
+      "sha256": "590d0fb29e2cee041479a1665a1935e58c4eed46c2fd6c479a078633f147c4eb"
     },
-    "day_csv_count": 94,
+    "day_csv_count": 96,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/pleasanton-real-estate-agents/changes.csv",
-      "sha256": "9846ba7fdad963dbbeb45c47de37f2487f1199c405f3b23027305ee22051a675"
+      "sha256": "cc0e86526638e807f65f6ebfdbc19cd3918568d90a61dfc623f63e8c8b1c91e4"
     }
   },
   "engine_behavior": {
@@ -1119,7 +1143,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-11-30 19:41:36 UTC",
+  "generated_utc": "2026-12-02 03:27:01 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

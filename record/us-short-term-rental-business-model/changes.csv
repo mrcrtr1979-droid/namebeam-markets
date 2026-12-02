@@ -6532,3 +6532,225 @@ date,previous_run_day,days_apart,engines_compared,change,name,engines_naming
 2026-11-29,2026-11-28,1,openai anthropic perplexity gemini google_serp,dropped,Track,perplexity
 2026-11-29,2026-11-28,1,openai anthropic perplexity gemini google_serp,dropped,Get explicit written permission,perplexity
 2026-11-29,2026-11-28,1,openai anthropic perplexity gemini google_serp,dropped,Include,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,ADR (Average Daily Rate),gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Occupancy Rate,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,RevPAR (Revenue Per Available Room),gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Gross Revenue,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Operating Expenses,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Net Profit,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Airbnb Platform (Manual Search),gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Check Local Laws & Regulations,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Draft a Sublease-Friendly Lease Addendum,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Safely,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Target the Right Property,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Building Type,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Size,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,The Pitch to Landlords,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Tools for Design & Setup,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Wayfair Professional / IKEA for Business,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,TaskRabbit,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Automated Messaging,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Cleaning Management - TurnoverBnB,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,TurnoverBnB,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Data Analysis,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Crucial Step,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Essential Data Metrics,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Cleaning Fees,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Platform Fees,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Tools for Data,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Manual Search,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,HOAs,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Form,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Check Local Laws,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Sublease-Friendly Lease Addendum,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Landlords,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Airbnb. Interior,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Tools for Design,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Wayfair Professional,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,IKEA for Business,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,TVs,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Essential Tools for Operations,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Property Management Software,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Vrbo and Booking.com,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Set,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Cleaning Management,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Smart Locks,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Noise Monitoring,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,NoiseAware,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Get Started Today,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Yale,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Regulations,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Furnishing,gemini perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Property Management Software (PMS),gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Rentalizer,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,The Pitch,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Interior Design,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Software,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Expenses,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Business Setup,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Get the owner’s explicit written approval,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Build a conservative financial model,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Confirm insurance and operating details,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,"Only then sign, furnish, and list",perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Market research,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Pricing tools,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Local demand data,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,HOA Rules,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,entered,Include,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Get explicit written owner approval,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Research demand and competition,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Build a conservative property-level forecast before signing,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Set up the operation,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Launch small and track results,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Airbnb and other booking platforms,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Spreadsheet,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Operations tools,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,A good go/no-go rule,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Don,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Useful,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Average Daily Rate (ADR),perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Launch,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Seasonality,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Build a conservative property-level forecast,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Platform fees,perplexity
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Master the Lease Addendum,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,"Zillow, Trulia, and Apartments.com",gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Crucial,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Photography,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Copywriting,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Multi-Platform,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,VRBO,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Corporate Lease,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Sublease Agreement,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Never,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Market Research Tools,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Apartments.com,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Local Property Managers,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Management Software,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Property Management Systems,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Airbnb. Syndicate,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Final Advice for Beginners,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Legal,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Craigslist,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Fast Wi-Fi,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Management,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Property sourcing,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,Pitching Landlords,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,The Lease Addendum,gemini
+2026-11-30,2026-11-29,1,anthropic perplexity gemini,dropped,The Golden Rule,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Average Daily Rate (ADR),gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Seasonality,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Check Local Regulations,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Slice,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Target the Right Landlords,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Create a Pitch Deck,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Use the Right Lease Clause,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Furnishing & Design,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Zillow/Wayfair/IKEA,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,HostGPO,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Photography,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Dynamic Pricing Tools,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Guest Communication & Automation,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Smartpricing,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Operations & Cleaning,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Turno,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,IglooHome,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Schlage Encode,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Data,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Compliance,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Pitch,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Finance,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Tech,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Before You Spend Money,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Use,gemini perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Occupancy Rate. This,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Essential Data Tools,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Homeowners Association,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,New York City,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Pitch Deck,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Your LLC,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Setup,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Design,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Airbnb. Use,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Management Tools,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Guest Communication,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Summary Checklist for Success,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Run AirDNA,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Data Tools,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Get explicit written permission from the owner,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Build a property-level financial model before committing,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Confirm insurance and tax obligations,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Set up operations before accepting bookings,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Launch carefully and review results,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Official local sources,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Airbnb’s listing and hosting information,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,A spreadsheet,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Operations tools,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,A sensible go/no-go rule,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Don,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Start,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Launch,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Get explicit written permission,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Useful,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Platform fees,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,entered,Check HOA,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,ADR (Average Daily Rate),gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Gross Revenue,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Operating Expenses,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Net Profit,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,AirDNA (The Industry Standard),gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Airbnb Platform (Manual Search),gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Check Local Laws & Regulations,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Draft a Sublease-Friendly Lease Addendum,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Safely,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Target the Right Property,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Building Type,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Size,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,The Pitch to Landlords,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Tools for Design & Setup,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Wayfair Professional / IKEA for Business,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,TaskRabbit,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Automated Messaging,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Cleaning Management - TurnoverBnB,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Market Research,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Crucial Step,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Essential Data Metrics,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Wi-Fi,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Cleaning Fees,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Platform Fees,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Tools for Data,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Manual Search,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,HOAs,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Form,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Check Local Laws,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Sublease-Friendly Lease Addendum,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Landlords,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Airbnb. Interior,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Tools for Design,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Wayfair Professional,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,IKEA for Business,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,TVs,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Essential Tools for Operations,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Vrbo and Booking.com,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Set,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Cleaning Management,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Noise Monitoring,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Get Started Today,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Yale,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Furnish,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Offer,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Dynamic pricing tools,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,The Pitch,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Interior Design,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Expenses,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Business Setup,gemini
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Get the owner’s explicit written approval,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Build a conservative financial model,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Confirm insurance and operating details,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,"Only then sign, furnish, and list",perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Local government sources,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Market research,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Pricing tools,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Local demand data,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Useful Tools,perplexity
+2026-12-01,2026-11-30,1,anthropic perplexity gemini,dropped,Rent,perplexity
