@@ -6,6 +6,9 @@ from the same bytes, keeps rows in the window with no FAILED flag and a non-empt
 sources_cited, normalizes each cited URL to a registrable domain, and writes
 FINDINGS.md and top_domains.csv. Every number is computed here. No network.
 The page builder study_cited_domains_page.py imports the helpers in this file.
+This helper counts every kept row in the window; it does not enforce one answer per question
+per day. The page builder does, and it refuses duplicates, so only the page builder's numbers
+are published.
 
 This file lives in the study folder next to the page builder. Run it from any working
 directory with a quoted path; corpus and output paths are required, there are no
@@ -96,7 +99,7 @@ REDIRECT_PATH_PREFIX = "/grounding-api-redirect/"
 ENGINE_ALIASES = {"google_ai": "google_ai_overview", "gemini-web": "gemini",
                   "claude-sonnet": "claude"}
 
-REQUIRED_COLUMNS = ("date_utc", "niche", "market", "engine", "prompt_variant", "run",
+REQUIRED_COLUMNS = ("date_utc", "check_id", "niche", "market", "engine", "prompt_variant", "run",
                     "sources_cited", "flags")
 
 
@@ -679,6 +682,13 @@ def selftest():
         c.refusal(lambda: run(path, "2027-01-01", "2027-01-31", os.path.join(tmp, "o2")), "empty_window", "empty window refused with empty_window")
         c.refusal(lambda: run(path, "2026-11-30", "2026-11-01", os.path.join(tmp, "o3")), "reversed_window", "reversed window refused with reversed_window")
         c.refusal(lambda: run(path, "2026-11-0x", "2026-11-30", os.path.join(tmp, "o3")), "bad_date_argument", "bad date argument refused")
+        no_id = os.path.join(tmp, "no_check_id.csv")
+        with open(path, newline="", encoding="utf-8") as fh_in:
+            rows_in = list(csv.reader(fh_in))
+        drop_at = rows_in[0].index("check_id")
+        with open(no_id, "w", newline="", encoding="utf-8") as fh_out:
+            csv.writer(fh_out, lineterminator="\n").writerows([[v for i, v in enumerate(r) if i != drop_at] for r in rows_in])
+        c.refusal(lambda: run(no_id, "2026-11-01", "2026-11-30", os.path.join(tmp, "o4")), "missing_column", "missing check_id column refused with missing_column")
         c.check(not os.path.exists(os.path.join(tmp, "o2")) and not os.path.exists(os.path.join(tmp, "o3")), "refused runs wrote nothing")
 
         # Resolved share denominator: one resolved Perplexity answer + one redirect-only Gemini answer.
