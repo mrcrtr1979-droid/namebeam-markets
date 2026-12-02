@@ -12,6 +12,16 @@ ANY_BODY = re.compile(r'<p>Get your own free check: <a href="https://check\.name
 NAV = re.compile(r'<a href="https://check\.namebeam\.ai/\?utm_source=markets&amp;utm_medium=crosslink"[^>]*>FREE CHECK</a>')
 
 
+def rd(p):
+    with open(p, encoding='utf-8', newline='') as fh:
+        return fh.read()
+
+
+def wr(p, t):
+    with open(p, 'w', encoding='utf-8', newline='') as fh:
+        fh.write(t)
+
+
 def pages():
     return sorted(glob.glob(os.path.join(ROOT, 'market_*.html')))
 
@@ -27,9 +37,9 @@ class BodyLink(unittest.TestCase):
         for f in pages():
             shutil.copy(f, cls.tmp)
         shutil.copytree(os.path.join(ROOT, 'data'), os.path.join(cls.tmp, 'data'))
-        cls.before = {os.path.basename(f): open(f, encoding='utf-8', newline='').read() for f in pages()}
+        cls.before = {os.path.basename(f): rd(f) for f in pages()}
         cls.r1 = run_gen(cls.tmp, '--body-link-only')
-        cls.after = {n: open(os.path.join(cls.tmp, n), encoding='utf-8', newline='').read() for n in cls.before}
+        cls.after = {n: rd(os.path.join(cls.tmp, n)) for n in cls.before}
 
     @classmethod
     def tearDownClass(cls):
@@ -71,7 +81,7 @@ class BodyLink(unittest.TestCase):
         r = run_gen(self.tmp, '--body-link-only')
         self.assertEqual(r.returncode, 0)
         for n, t in self.after.items():
-            self.assertEqual(open(os.path.join(self.tmp, n), encoding='utf-8', newline='').read(), t, n)
+            self.assertEqual(rd(os.path.join(self.tmp, n)), t, n)
 
     def test_a_full_rebuild_keeps_the_link_in_place(self):
         # The ten pages in the generator's PAGES table: a rebuild from the data file the pages were built on
@@ -79,7 +89,7 @@ class BodyLink(unittest.TestCase):
         r = run_gen(self.tmp, 'data/explorer_data_2026-11-10.json', '--built', '2026-11-11')
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         for n in self.after:
-            t = open(os.path.join(self.tmp, n), encoding='utf-8', newline='').read()
+            t = rd(os.path.join(self.tmp, n))
             self.assertEqual(t.count(TAGGED), 1, n)
             self.assertEqual(len(ANY_BODY.findall(t)), 1, n)
             m = re.search(r'<div class="meta">.*?</div>\n', t, re.S)
@@ -90,12 +100,12 @@ class BodyLink(unittest.TestCase):
         tmp = tempfile.mkdtemp(prefix='lb7120176b_')
         try:
             for n, t in self.before.items():
-                open(os.path.join(tmp, n), 'w', encoding='utf-8', newline='').write(t)
+                wr(os.path.join(tmp, n), t)
             shutil.copytree(os.path.join(ROOT, 'data'), os.path.join(tmp, 'data'))
             r = run_gen(tmp, 'data/explorer_data_2026-11-10.json', '--built', '2026-11-11')
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             for n in self.before:
-                t = open(os.path.join(tmp, n), encoding='utf-8', newline='').read()
+                t = rd(os.path.join(tmp, n))
                 self.assertEqual(t.count(TAGGED), 1, n)
                 self.assertEqual(len(ANY_BODY.findall(t)), 1, n)
         finally:
