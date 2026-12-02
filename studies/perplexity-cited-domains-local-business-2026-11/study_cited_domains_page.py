@@ -30,6 +30,7 @@ scd = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(scd)
 
 SLUG = "perplexity-cited-domains-local-business-2026-11"
+NUM_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
 LISTED_TYPES = ("directory", "publisher", "review", "government (.gov)")
 GROUPS = [
     ("HVAC", ("hvac",)),
@@ -107,8 +108,8 @@ def render(res):
     title = "Which websites did Perplexity list as sources for local-business questions, 2026-11-01 to 2026-11-29?"
     a('<title>%s | Namebeam</title>' % esc(title))
     a('<meta name="description" content="%s">' % esc(
-        "Counts of the websites Perplexity listed as sources for %d local-business and product questions, %s to %s."
-        % (n, res["first"], res["last"])))
+        "Counts of the websites Perplexity listed as sources in %d answers to %d fixed questions about local services and consumer products, %s to %s."
+        % (n, res["segments"], res["first"], res["last"])))
     a('<link rel="canonical" href="https://markets.namebeam.ai/studies/%s/">' % SLUG)
     a('<link rel="stylesheet" href="/site.css">')
     a('<script src="/posthog.js" defer></script>')
@@ -130,11 +131,12 @@ def render(res):
     a('<h1>%s</h1>' % esc(title))
     top = res["top_listed"]
     t1 = top[0]
-    a('<p>We counted the websites Perplexity listed as sources in %d answers to %d fixed questions about local services and consumer products, %s to %s. Perplexity returned a source list for all %d of those answers (%s URLs, %d distinct sites). The most often listed site was %s, in %d of %d answers (%s). All figures are Perplexity only. Gemini, the other engine in this collection, lists its sources as redirect links that do not name the site (see limits).'
+    a('<p>We counted the websites Perplexity listed as sources in %d answers to %d fixed questions about local services and consumer products, %s to %s. Perplexity returned a source list for all %d of those answers (%s URLs, %d distinct sites). The most often listed site was %s, in %d of %d answers (%s). All domain counts are Perplexity only. Gemini, the other engine in this collection, lists its sources as redirect links that do not name the site (see limits).'
       % (n, res["segments"], res["first"], res["last"], n, "{:,}".format(res["urls"]), len(cite), esc(t1[0]), t1[1], n, pct(t1[1], n)))
-    a('<p>The mix of questions drives these shares. %d of the %d questions are about law (personal injury and family law), and legal directories lead those answers. Read the by-topic table before you read the overall table.</p>' % (res["legal_segments"], res["segments"]))
-    a('<h2>Sites listed most often, all questions</h2>')
-    a('<p>Share is the number of answers that listed the site at least once, divided by %d answers, %s to %s. Only sites we could classify as a directory, publisher, review site or government site are shown; individual business websites are counted but not named here.</p>' % (n, res["first"], res["last"]))
+    assert res["cite"].get("justia.com", 0) == res["justia_in_legal"], "justia answers outside the law topic"
+    a('<p>%s of the %d questions were about law. All %d answers listing justia.com were in that topic. Those questions are personal injury and family law, and legal directories lead those answers. Read the by-topic table before you read the overall table.</p>' % (NUM_WORDS[res["legal_segments"]].capitalize(), res["segments"], res["cite"].get("justia.com", 0)))
+    a('<h2>Most-listed sites eligible to be named, all questions</h2>')
+    a('<p>Share is the number of answers that listed the site at least once, divided by %d answers, %s to %s. The table shows up to 15 of the most-listed sites eligible to be named, which are the sites we could classify as a directory, publisher, review site or government site; individual business websites are counted but not named here.</p>' % (n, res["first"], res["last"]))
     a('<table>')
     a('<thead><tr><th>Rank</th><th>Site</th><th>Type</th><th>Answers listing it</th><th>Share of answers</th><th>URLs listed</th></tr></thead>')
     a('<tbody>')
@@ -142,10 +144,10 @@ def render(res):
         a('<tr><td>%d</td><td>%s</td><td>%s</td><td>%d of %d</td><td>%s</td><td>%d</td></tr>' % (i, esc(d), esc(t), k, n, pct(k, n), u))
     a('</tbody>')
     a('</table>')
-    a('<p>Source: Namebeam citation collection, Perplexity Agent API preset fast, %s to %s (%d run days of %d; no run on %s). Counted %s CT by tools/study_cited_domains_page.py.</p>' % (res["first"], res["last"], res["run_days"], res["calendar_days"], res["missing_days"], res["stamp"]))
+    a('<p>Source: Namebeam citation collection, Perplexity Agent API preset fast, %s to %s (%d run days out of %d calendar days; no run on %s). Counted %s CT by tools/study_cited_domains_page.py.</p>' % (res["first"], res["last"], res["run_days"], res["calendar_days"], res["missing_days"], res["stamp"]))
     a('')
     a('<h2>By topic</h2>')
-    a('<p>Each topic row counts only the answers to that topic\'s questions, %s to %s. The three sites listed in the most answers are shown.</p>' % (res["first"], res["last"]))
+    a('<p>Each topic row counts only the answers to that topic\'s questions, %s to %s. Each topic shows up to three of the most-listed sites eligible to be named.</p>' % (res["first"], res["last"]))
     a('<table>')
     a('<thead><tr><th>Topic</th><th>Questions</th><th>Answers</th><th>Most listed site</th><th>Second</th><th>Third</th></tr></thead>')
     a('<tbody>')
@@ -163,6 +165,7 @@ def render(res):
     a('<h2>Our own site</h2>')
     a('<p>Perplexity listed a namebeam.ai address in %d of %d answers (%s), on %d of %d run days, %s to %s. Namebeam publishes this record, so this is a count of our own appearances, not an independent signal.</p>' % (res["nb_answers"], n, pct(res["nb_answers"], n), res["nb_days"], res["run_days"], res["first"], res["last"]))
     a('<p><a href="domains_perplexity_%s.csv">Domain counts (CSV)</a> | <a href="segments_perplexity_%s.csv">Question mix (CSV)</a> | <a href="#limits">Limits</a></p>' % (res["window_tag"], res["window_tag"]))
+    a('<p>The domain CSV names the sites eligible to be named, plus namebeam.ai, Namebeam\'s own site, which is counted under Our own site. Other individual business sites are counted but not named.</p>')
     a('<p class="nb-check" id="nb-check"><a class="btn" href="https://check.namebeam.ai/?utm_source=study&amp;utm_medium=page&amp;utm_content=cited_domains_1201">Check your own city and trade, free</a> <a href="/record/">Record pages, by market</a>.</p>')
     a('<p>The Namebeam public record is free and the same for everyone. It never takes money, and no payment changes it. The Namebeam Monitor is a separate paid tool for private tracking: <a href="https://namebeam.ai/monitor/?utm_source=study&amp;utm_medium=page&amp;utm_campaign=monitor_from_study_1201">namebeam.ai/monitor/</a>, live 2026-12-01.</p>')
     a('<p>Source: wall text printed on namebeam.ai/monitor/, read 2026-12-01.</p>')
@@ -170,11 +173,11 @@ def render(res):
     a('<h2 id="limits">What these counts do not show</h2>')
     a('<p>Window of every figure on this page: %s to %s.</p>' % (res["first"], res["last"]))
     a('<h3>Which engines</h3>')
-    a('<p>This page covers Perplexity only. Gemini answers in the same collection list their sources as redirect links from Google, so the site behind each link is not recoverable: %d Gemini answers were redirect-only, %s to %s. Gemini calls also failed with a billing error from 2026-11-20, which left %d failed rows. No Gemini site share can be computed, and a zero for Gemini would mean unreadable, not none.</p>' % (res["gem_redirect"], res["gem_first"], res["gem_last"], res["gem_failed"]))
+    a('<p>This page covers Perplexity only. Gemini answers in the same collection list their sources as redirect links from Google, so the collection does not identify the destination sites: %d Gemini answers were redirect-only, %s to %s. Gemini calls also failed with a billing error from 2026-11-20, which left %d failed rows. No Gemini site share can be computed, and a zero for Gemini would mean unreadable, not none.</p>' % (res["gem_redirect"], res["gem_first"], res["gem_last"], res["gem_failed"]))
     a('<h3>Questions and sample</h3>')
-    a('<p>From %s to %s the record asked %d fixed questions a day, one answer each: %d name a city (%d cities) and %d ask about products with no city. We chose them. They are not a sample of all searches or all markets, and shares would differ with other questions. The mix is printed above.</p>' % (res["first"], res["last"], res["segments"], res["segments"] - res["product_segments"], res["cities"], res["product_segments"]))
+    a('<p>From %s to %s, on each of the %d run days, the record asked %d fixed questions and collected one Perplexity answer per question: %d name a city (%d cities) and %d ask about products with no city. We chose them. They are not a sample of all searches or all markets, and shares would differ with other questions. The mix is printed above.</p>' % (res["first"], res["last"], res["run_days"], res["segments"], res["segments"] - res["product_segments"], res["cities"], res["product_segments"]))
     a('<h3>Run days and the engine setting</h3>')
-    a('<p>There are %d run days out of %d calendar days in the window; no run was recorded on %s. Perplexity answers come from the Agent API with the fast preset since 2026-09-27, and rows from that setting are all kept. One answer per question per day means a day-to-day change in a share can reflect run-to-run variation. We did not measure that variation for this series.</p>' % (res["run_days"], res["calendar_days"], res["missing_days"]))
+    a('<p>There are %d run days out of %d calendar days in the window; no run on %s. Perplexity answers come from the Agent API with the fast preset since 2026-09-27, and rows from that setting are all kept. One answer per question per day means a day-to-day change in a share can reflect run-to-run variation. We did not measure that variation for this series.</p>' % (res["run_days"], res["calendar_days"], res["missing_days"]))
     a('<h3>What "listed as a source" means</h3>')
     a('<p>The count is of sites returned in the answer\'s source list. We did not test which of them the answer text quotes or links. A listing does not show that the site influenced the answer, that a person visited it, or that its owner paid for or asked for the listing. Nothing here rates a site or a business.</p>')
     a('<h3>Site types</h3>')
@@ -209,7 +212,7 @@ def build(corpus, start, end, out_dir):
     d0 = scd.datetime.date.fromisoformat(first)
     d1 = scd.datetime.date.fromisoformat(last)
     w0 = scd.datetime.date.fromisoformat(start)
-    w1 = scd.datetime.date.fromisoformat(end)
+    w1 = d1  # the window ends on the last day with data, so the calendar count matches the printed window
     allday = {(w0 + scd.datetime.timedelta(days=i)).isoformat() for i in range((w1 - w0).days + 1)}
     missing = sorted(allday - set(dates))
     segs = collections.Counter(r.get("niche") for r, _, _ in analyzed)
@@ -250,9 +253,9 @@ def build(corpus, start, end, out_dir):
     stamp = scd.now_ct()
     res = {
         "n": n, "cite": cite, "urls": sum(len(u) for _, u, _ in analyzed), "first": first, "last": last,
-        "segments": len(segs), "legal_segments": legal_segments, "cities": len(cities) or 0, "product_segments": len(group_segs["Ecommerce products"]),
+        "segments": len(segs), "legal_segments": legal_segments, "justia_in_legal": sum(1 for st in by_group.get("Personal injury and family law", []) if "justia.com" in st), "cities": len(cities) or 0, "product_segments": len(group_segs["Ecommerce products"]),
         "top_listed": top_listed, "groups": groups, "segment_mix": "; ".join(seg_mix_parts),
-        "run_days": len(dates), "calendar_days": len(allday), "missing_days": ", ".join(missing) if missing else "none",
+        "run_days": len(dates), "calendar_days": len(allday), "missing_days": (missing[0] if len(missing) == 1 else ", ".join(missing[:-1]) + " or " + missing[-1]) if missing else "none",
         "nb_answers": nb_answers, "nb_days": len(nb_days), "stamp": stamp.replace(" CT", ""),
         "window_tag": wtag, "sha": sha, "perp_rows": len(eng_rows),
         "gem_redirect": gem_redirect, "gem_failed": gem_fail,
