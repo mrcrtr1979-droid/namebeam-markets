@@ -1,0 +1,443 @@
+question_slug,question,week,week_start,week_end,answers_in_week,site,type,answers_listing,share
+segment_hvac_atlanta,"HVAC, Atlanta",1,2026-11-01,2026-11-07,7,consumeraffairs.com,review,6,0.8571
+segment_hvac_atlanta,"HVAC, Atlanta",1,2026-11-01,2026-11-07,7,forbes.com,publisher,6,0.8571
+segment_hvac_atlanta,"HVAC, Atlanta",1,2026-11-01,2026-11-07,7,thumbtack.com,directory,5,0.7143
+segment_hvac_atlanta,"HVAC, Atlanta",1,2026-11-01,2026-11-07,7,cityvetted.com,publisher,3,0.4286
+segment_hvac_atlanta,"HVAC, Atlanta",2,2026-11-08,2026-11-14,7,consumeraffairs.com,review,6,0.8571
+segment_hvac_atlanta,"HVAC, Atlanta",2,2026-11-08,2026-11-14,7,forbes.com,publisher,6,0.8571
+segment_hvac_atlanta,"HVAC, Atlanta",2,2026-11-08,2026-11-14,7,thumbtack.com,directory,5,0.7143
+segment_hvac_atlanta,"HVAC, Atlanta",2,2026-11-08,2026-11-14,7,cityvetted.com,publisher,1,0.1429
+segment_hvac_atlanta,"HVAC, Atlanta",3,2026-11-15,2026-11-21,7,forbes.com,publisher,6,0.8571
+segment_hvac_atlanta,"HVAC, Atlanta",3,2026-11-15,2026-11-21,7,expertise.com,review,2,0.2857
+segment_hvac_atlanta,"HVAC, Atlanta",3,2026-11-15,2026-11-21,7,bestprosintown.com,publisher,1,0.1429
+segment_hvac_atlanta,"HVAC, Atlanta",3,2026-11-15,2026-11-21,7,thumbtack.com,directory,1,0.1429
+segment_hvac_atlanta,"HVAC, Atlanta",4,2026-11-22,2026-11-29,6,5starhomeservicepros.com,directory,5,0.8333
+segment_hvac_atlanta,"HVAC, Atlanta",4,2026-11-22,2026-11-29,6,thumbtack.com,directory,5,0.8333
+segment_hvac_atlanta,"HVAC, Atlanta",4,2026-11-22,2026-11-29,6,expertise.com,review,1,0.1667
+segment_hvac_atlanta,"HVAC, Atlanta",4,2026-11-22,2026-11-29,6,forbes.com,publisher,1,0.1667
+segment_hvac_houston,"HVAC, Houston",1,2026-11-01,2026-11-07,7,bestinhood.com,publisher,7,1.0000
+segment_hvac_houston,"HVAC, Houston",1,2026-11-01,2026-11-07,7,bestprosintown.com,publisher,7,1.0000
+segment_hvac_houston,"HVAC, Houston",1,2026-11-01,2026-11-07,7,consumeraffairs.com,review,7,1.0000
+segment_hvac_houston,"HVAC, Houston",1,2026-11-01,2026-11-07,7,cityvetted.com,publisher,3,0.4286
+segment_hvac_houston,"HVAC, Houston",1,2026-11-01,2026-11-07,7,5starhomeservicepros.com,directory,2,0.2857
+segment_hvac_houston,"HVAC, Houston",1,2026-11-01,2026-11-07,7,expertise.com,review,2,0.2857
+segment_hvac_houston,"HVAC, Houston",1,2026-11-01,2026-11-07,7,thumbtack.com,directory,1,0.1429
+segment_hvac_houston,"HVAC, Houston",2,2026-11-08,2026-11-14,7,bestinhood.com,publisher,7,1.0000
+segment_hvac_houston,"HVAC, Houston",2,2026-11-08,2026-11-14,7,bestprosintown.com,publisher,6,0.8571
+segment_hvac_houston,"HVAC, Houston",2,2026-11-08,2026-11-14,7,consumeraffairs.com,review,6,0.8571
+segment_hvac_houston,"HVAC, Houston",2,2026-11-08,2026-11-14,7,5starhomeservicepros.com,directory,5,0.7143
+segment_hvac_houston,"HVAC, Houston",2,2026-11-08,2026-11-14,7,cityvetted.com,publisher,3,0.4286
+segment_hvac_houston,"HVAC, Houston",2,2026-11-08,2026-11-14,7,thumbtack.com,directory,1,0.1429
+segment_hvac_houston,"HVAC, Houston",3,2026-11-15,2026-11-21,7,bestinhood.com,publisher,7,1.0000
+segment_hvac_houston,"HVAC, Houston",3,2026-11-15,2026-11-21,7,5starhomeservicepros.com,directory,6,0.8571
+segment_hvac_houston,"HVAC, Houston",3,2026-11-15,2026-11-21,7,bestprosintown.com,publisher,6,0.8571
+segment_hvac_houston,"HVAC, Houston",3,2026-11-15,2026-11-21,7,expertise.com,review,2,0.2857
+segment_hvac_houston,"HVAC, Houston",3,2026-11-15,2026-11-21,7,chron.com,publisher,1,0.1429
+segment_hvac_houston,"HVAC, Houston",3,2026-11-15,2026-11-21,7,forbes.com,publisher,1,0.1429
+segment_hvac_houston,"HVAC, Houston",3,2026-11-15,2026-11-21,7,thumbtack.com,directory,1,0.1429
+segment_hvac_houston,"HVAC, Houston",3,2026-11-15,2026-11-21,7,yahoo.com,publisher,1,0.1429
+segment_hvac_houston,"HVAC, Houston",4,2026-11-22,2026-11-29,6,5starhomeservicepros.com,directory,6,1.0000
+segment_hvac_houston,"HVAC, Houston",4,2026-11-22,2026-11-29,6,chron.com,publisher,6,1.0000
+segment_hvac_houston,"HVAC, Houston",4,2026-11-22,2026-11-29,6,bestinhood.com,publisher,4,0.6667
+segment_hvac_houston,"HVAC, Houston",4,2026-11-22,2026-11-29,6,expertise.com,review,3,0.5000
+segment_hvac_houston,"HVAC, Houston",4,2026-11-22,2026-11-29,6,thumbtack.com,directory,2,0.3333
+segment_hvac_phoenix,"HVAC, Phoenix",1,2026-11-01,2026-11-07,7,consumeraffairs.com,review,7,1.0000
+segment_hvac_phoenix,"HVAC, Phoenix",1,2026-11-01,2026-11-07,7,forbes.com,publisher,6,0.8571
+segment_hvac_phoenix,"HVAC, Phoenix",1,2026-11-01,2026-11-07,7,thumbtack.com,directory,6,0.8571
+segment_hvac_phoenix,"HVAC, Phoenix",1,2026-11-01,2026-11-07,7,angi.com,directory,4,0.5714
+segment_hvac_phoenix,"HVAC, Phoenix",1,2026-11-01,2026-11-07,7,cityvetted.com,publisher,3,0.4286
+segment_hvac_phoenix,"HVAC, Phoenix",1,2026-11-01,2026-11-07,7,thephoenixreview.com,publisher,3,0.4286
+segment_hvac_phoenix,"HVAC, Phoenix",2,2026-11-08,2026-11-14,7,cityvetted.com,publisher,7,1.0000
+segment_hvac_phoenix,"HVAC, Phoenix",2,2026-11-08,2026-11-14,7,consumeraffairs.com,review,7,1.0000
+segment_hvac_phoenix,"HVAC, Phoenix",2,2026-11-08,2026-11-14,7,thumbtack.com,directory,6,0.8571
+segment_hvac_phoenix,"HVAC, Phoenix",2,2026-11-08,2026-11-14,7,thephoenixreview.com,publisher,5,0.7143
+segment_hvac_phoenix,"HVAC, Phoenix",2,2026-11-08,2026-11-14,7,forbes.com,publisher,4,0.5714
+segment_hvac_phoenix,"HVAC, Phoenix",2,2026-11-08,2026-11-14,7,expertise.com,review,3,0.4286
+segment_hvac_phoenix,"HVAC, Phoenix",2,2026-11-08,2026-11-14,7,angi.com,directory,2,0.2857
+segment_hvac_phoenix,"HVAC, Phoenix",2,2026-11-08,2026-11-14,7,reddit.com,publisher,1,0.1429
+segment_hvac_phoenix,"HVAC, Phoenix",3,2026-11-15,2026-11-21,7,thephoenixreview.com,publisher,7,1.0000
+segment_hvac_phoenix,"HVAC, Phoenix",3,2026-11-15,2026-11-21,7,thumbtack.com,directory,6,0.8571
+segment_hvac_phoenix,"HVAC, Phoenix",3,2026-11-15,2026-11-21,7,consumeraffairs.com,review,5,0.7143
+segment_hvac_phoenix,"HVAC, Phoenix",3,2026-11-15,2026-11-21,7,cityvetted.com,publisher,3,0.4286
+segment_hvac_phoenix,"HVAC, Phoenix",3,2026-11-15,2026-11-21,7,forbes.com,publisher,2,0.2857
+segment_hvac_phoenix,"HVAC, Phoenix",3,2026-11-15,2026-11-21,7,5starhomeservicepros.com,directory,1,0.1429
+segment_hvac_phoenix,"HVAC, Phoenix",3,2026-11-15,2026-11-21,7,expertise.com,review,1,0.1429
+segment_hvac_phoenix,"HVAC, Phoenix",3,2026-11-15,2026-11-21,7,reddit.com,publisher,1,0.1429
+segment_hvac_phoenix,"HVAC, Phoenix",4,2026-11-22,2026-11-29,6,5starhomeservicepros.com,directory,6,1.0000
+segment_hvac_phoenix,"HVAC, Phoenix",4,2026-11-22,2026-11-29,6,thephoenixreview.com,publisher,6,1.0000
+segment_hvac_phoenix,"HVAC, Phoenix",4,2026-11-22,2026-11-29,6,cityvetted.com,publisher,4,0.6667
+segment_hvac_phoenix,"HVAC, Phoenix",4,2026-11-22,2026-11-29,6,expertise.com,review,2,0.3333
+segment_hvac_phoenix,"HVAC, Phoenix",4,2026-11-22,2026-11-29,6,consumeraffairs.com,review,1,0.1667
+segment_hvac_phoenix,"HVAC, Phoenix",4,2026-11-22,2026-11-29,6,thumbtack.com,directory,1,0.1667
+segment_hvac_tampa,"HVAC, Tampa",1,2026-11-01,2026-11-07,7,thumbtack.com,directory,7,1.0000
+segment_hvac_tampa,"HVAC, Tampa",1,2026-11-01,2026-11-07,7,consumeraffairs.com,review,6,0.8571
+segment_hvac_tampa,"HVAC, Tampa",1,2026-11-01,2026-11-07,7,bestprosintown.com,publisher,1,0.1429
+segment_hvac_tampa,"HVAC, Tampa",1,2026-11-01,2026-11-07,7,cityvetted.com,publisher,1,0.1429
+segment_hvac_tampa,"HVAC, Tampa",2,2026-11-08,2026-11-14,7,consumeraffairs.com,review,6,0.8571
+segment_hvac_tampa,"HVAC, Tampa",2,2026-11-08,2026-11-14,7,thumbtack.com,directory,4,0.5714
+segment_hvac_tampa,"HVAC, Tampa",2,2026-11-08,2026-11-14,7,5starhomeservicepros.com,directory,2,0.2857
+segment_hvac_tampa,"HVAC, Tampa",2,2026-11-08,2026-11-14,7,bestprosintown.com,publisher,1,0.1429
+segment_hvac_tampa,"HVAC, Tampa",3,2026-11-15,2026-11-21,7,5starhomeservicepros.com,directory,6,0.8571
+segment_hvac_tampa,"HVAC, Tampa",3,2026-11-15,2026-11-21,7,thumbtack.com,directory,5,0.7143
+segment_hvac_tampa,"HVAC, Tampa",3,2026-11-15,2026-11-21,7,bestprosintown.com,publisher,2,0.2857
+segment_hvac_tampa,"HVAC, Tampa",3,2026-11-15,2026-11-21,7,expertise.com,review,2,0.2857
+segment_hvac_tampa,"HVAC, Tampa",3,2026-11-15,2026-11-21,7,forbes.com,publisher,1,0.1429
+segment_hvac_tampa,"HVAC, Tampa",3,2026-11-15,2026-11-21,7,yahoo.com,publisher,1,0.1429
+segment_hvac_tampa,"HVAC, Tampa",4,2026-11-22,2026-11-29,6,5starhomeservicepros.com,directory,6,1.0000
+segment_hvac_tampa,"HVAC, Tampa",4,2026-11-22,2026-11-29,6,bestprosintown.com,publisher,6,1.0000
+segment_hvac_tampa,"HVAC, Tampa",4,2026-11-22,2026-11-29,6,consumeraffairs.com,review,4,0.6667
+segment_hvac_tampa,"HVAC, Tampa",4,2026-11-22,2026-11-29,6,thumbtack.com,directory,4,0.6667
+segment_hvac_tampa,"HVAC, Tampa",4,2026-11-22,2026-11-29,6,expertise.com,review,1,0.1667
+segment_hvac_tampa,"HVAC, Tampa",4,2026-11-22,2026-11-29,6,yahoo.com,publisher,1,0.1667
+segment_family_law_denver,"Family law, Denver",1,2026-11-01,2026-11-07,7,bestlawfirms.com,directory,7,1.0000
+segment_family_law_denver,"Family law, Denver",1,2026-11-01,2026-11-07,7,justia.com,directory,7,1.0000
+segment_family_law_denver,"Family law, Denver",1,2026-11-01,2026-11-07,7,forbes.com,publisher,6,0.8571
+segment_family_law_denver,"Family law, Denver",1,2026-11-01,2026-11-07,7,superlawyers.com,directory,6,0.8571
+segment_family_law_denver,"Family law, Denver",1,2026-11-01,2026-11-07,7,lawyers.com,directory,1,0.1429
+segment_family_law_denver,"Family law, Denver",2,2026-11-08,2026-11-14,7,bestlawfirms.com,directory,7,1.0000
+segment_family_law_denver,"Family law, Denver",2,2026-11-08,2026-11-14,7,justia.com,directory,7,1.0000
+segment_family_law_denver,"Family law, Denver",2,2026-11-08,2026-11-14,7,superlawyers.com,directory,5,0.7143
+segment_family_law_denver,"Family law, Denver",2,2026-11-08,2026-11-14,7,forbes.com,publisher,2,0.2857
+segment_family_law_denver,"Family law, Denver",2,2026-11-08,2026-11-14,7,lawyers.com,directory,1,0.1429
+segment_family_law_denver,"Family law, Denver",3,2026-11-15,2026-11-21,7,bestlawfirms.com,directory,6,0.8571
+segment_family_law_denver,"Family law, Denver",3,2026-11-15,2026-11-21,7,justia.com,directory,6,0.8571
+segment_family_law_denver,"Family law, Denver",3,2026-11-15,2026-11-21,7,superlawyers.com,directory,5,0.7143
+segment_family_law_denver,"Family law, Denver",3,2026-11-15,2026-11-21,7,lawyers.com,directory,3,0.4286
+segment_family_law_denver,"Family law, Denver",3,2026-11-15,2026-11-21,7,bestinhood.com,publisher,1,0.1429
+segment_family_law_denver,"Family law, Denver",3,2026-11-15,2026-11-21,7,expertise.com,review,1,0.1429
+segment_family_law_denver,"Family law, Denver",4,2026-11-22,2026-11-29,6,bestinhood.com,publisher,6,1.0000
+segment_family_law_denver,"Family law, Denver",4,2026-11-22,2026-11-29,6,superlawyers.com,directory,6,1.0000
+segment_family_law_denver,"Family law, Denver",4,2026-11-22,2026-11-29,6,justia.com,directory,5,0.8333
+segment_family_law_denver,"Family law, Denver",4,2026-11-22,2026-11-29,6,avvo.com,directory,4,0.6667
+segment_family_law_denver,"Family law, Denver",4,2026-11-22,2026-11-29,6,bestlawfirms.com,directory,1,0.1667
+segment_family_law_denver,"Family law, Denver",4,2026-11-22,2026-11-29,6,expertise.com,review,1,0.1667
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",1,2026-11-01,2026-11-07,7,avvo.com,directory,7,1.0000
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",1,2026-11-01,2026-11-07,7,justia.com,directory,7,1.0000
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",1,2026-11-01,2026-11-07,7,lawyers.com,directory,7,1.0000
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",1,2026-11-01,2026-11-07,7,bestinhood.com,publisher,6,0.8571
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",1,2026-11-01,2026-11-07,7,superlawyers.com,directory,4,0.5714
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",1,2026-11-01,2026-11-07,7,forbes.com,publisher,2,0.2857
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",2,2026-11-08,2026-11-14,7,justia.com,directory,7,1.0000
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",2,2026-11-08,2026-11-14,7,avvo.com,directory,6,0.8571
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",2,2026-11-08,2026-11-14,7,lawyers.com,directory,5,0.7143
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",2,2026-11-08,2026-11-14,7,superlawyers.com,directory,4,0.5714
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",2,2026-11-08,2026-11-14,7,bestinhood.com,publisher,3,0.4286
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",2,2026-11-08,2026-11-14,7,forbes.com,publisher,3,0.4286
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",3,2026-11-15,2026-11-21,7,bestinhood.com,publisher,7,1.0000
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",3,2026-11-15,2026-11-21,7,justia.com,directory,6,0.8571
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",3,2026-11-15,2026-11-21,7,lawyers.com,directory,4,0.5714
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",3,2026-11-15,2026-11-21,7,avvo.com,directory,3,0.4286
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",3,2026-11-15,2026-11-21,7,superlawyers.com,directory,3,0.4286
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",3,2026-11-15,2026-11-21,7,expertise.com,review,2,0.2857
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",3,2026-11-15,2026-11-21,7,ontoplist.com,directory,2,0.2857
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",3,2026-11-15,2026-11-21,7,forbes.com,publisher,1,0.1429
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",4,2026-11-22,2026-11-29,6,avvo.com,directory,6,1.0000
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",4,2026-11-22,2026-11-29,6,forbes.com,publisher,6,1.0000
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",4,2026-11-22,2026-11-29,6,ontoplist.com,directory,6,1.0000
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",4,2026-11-22,2026-11-29,6,superlawyers.com,directory,5,0.8333
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",4,2026-11-22,2026-11-29,6,bestinhood.com,publisher,4,0.6667
+segment_personal_injury_law_atlanta,"Personal injury law, Atlanta",4,2026-11-22,2026-11-29,6,justia.com,directory,1,0.1667
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",1,2026-11-01,2026-11-07,7,justia.com,directory,7,1.0000
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",1,2026-11-01,2026-11-07,7,bestinhood.com,publisher,6,0.8571
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",1,2026-11-01,2026-11-07,7,superlawyers.com,directory,5,0.7143
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",1,2026-11-01,2026-11-07,7,avvo.com,directory,4,0.5714
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",1,2026-11-01,2026-11-07,7,bestlawfirms.com,directory,3,0.4286
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",1,2026-11-01,2026-11-07,7,forbes.com,publisher,1,0.1429
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",2,2026-11-08,2026-11-14,7,bestinhood.com,publisher,7,1.0000
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",2,2026-11-08,2026-11-14,7,avvo.com,directory,6,0.8571
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",2,2026-11-08,2026-11-14,7,bestlawfirms.com,directory,6,0.8571
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",2,2026-11-08,2026-11-14,7,justia.com,directory,6,0.8571
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",2,2026-11-08,2026-11-14,7,superlawyers.com,directory,5,0.7143
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",3,2026-11-15,2026-11-21,7,bestinhood.com,publisher,6,0.8571
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",3,2026-11-15,2026-11-21,7,ontoplist.com,directory,6,0.8571
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",3,2026-11-15,2026-11-21,7,justia.com,directory,5,0.7143
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",3,2026-11-15,2026-11-21,7,bestlawfirms.com,directory,3,0.4286
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",3,2026-11-15,2026-11-21,7,superlawyers.com,directory,3,0.4286
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",3,2026-11-15,2026-11-21,7,avvo.com,directory,2,0.2857
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",3,2026-11-15,2026-11-21,7,expertise.com,review,2,0.2857
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",3,2026-11-15,2026-11-21,7,forbes.com,publisher,1,0.1429
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",4,2026-11-22,2026-11-29,6,bestinhood.com,publisher,6,1.0000
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",4,2026-11-22,2026-11-29,6,forbes.com,publisher,6,1.0000
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",4,2026-11-22,2026-11-29,6,ontoplist.com,directory,6,1.0000
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",4,2026-11-22,2026-11-29,6,superlawyers.com,directory,5,0.8333
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",4,2026-11-22,2026-11-29,6,expertise.com,review,2,0.3333
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",4,2026-11-22,2026-11-29,6,avvo.com,directory,1,0.1667
+segment_personal_injury_law_chicago,"Personal injury law, Chicago",4,2026-11-22,2026-11-29,6,bestlawfirms.com,directory,1,0.1667
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",1,2026-11-01,2026-11-07,7,lawyers.com,directory,7,1.0000
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",1,2026-11-01,2026-11-07,7,justia.com,directory,5,0.7143
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",1,2026-11-01,2026-11-07,7,yahoo.com,publisher,3,0.4286
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",1,2026-11-01,2026-11-07,7,bestlawfirms.com,directory,2,0.2857
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",2,2026-11-08,2026-11-14,7,justia.com,directory,6,0.8571
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",2,2026-11-08,2026-11-14,7,lawyers.com,directory,6,0.8571
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",2,2026-11-08,2026-11-14,7,bestlawfirms.com,directory,5,0.7143
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",2,2026-11-08,2026-11-14,7,yahoo.com,publisher,3,0.4286
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",2,2026-11-08,2026-11-14,7,expertise.com,review,2,0.2857
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",3,2026-11-15,2026-11-21,7,justia.com,directory,7,1.0000
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",3,2026-11-15,2026-11-21,7,expertise.com,review,3,0.4286
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",3,2026-11-15,2026-11-21,7,avvo.com,directory,2,0.2857
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",3,2026-11-15,2026-11-21,7,lawyers.com,directory,2,0.2857
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",3,2026-11-15,2026-11-21,7,ontoplist.com,directory,2,0.2857
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",3,2026-11-15,2026-11-21,7,superlawyers.com,directory,2,0.2857
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",3,2026-11-15,2026-11-21,7,yahoo.com,publisher,2,0.2857
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",4,2026-11-22,2026-11-29,6,avvo.com,directory,6,1.0000
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",4,2026-11-22,2026-11-29,6,expertise.com,review,6,1.0000
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",4,2026-11-22,2026-11-29,6,ontoplist.com,directory,6,1.0000
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",4,2026-11-22,2026-11-29,6,superlawyers.com,directory,2,0.3333
+segment_personal_injury_law_dallas,"Personal injury law, Dallas",4,2026-11-22,2026-11-29,6,justia.com,directory,1,0.1667
+segment_personal_injury_law_houston,"Personal injury law, Houston",1,2026-11-01,2026-11-07,7,chron.com,publisher,7,1.0000
+segment_personal_injury_law_houston,"Personal injury law, Houston",1,2026-11-01,2026-11-07,7,justia.com,directory,7,1.0000
+segment_personal_injury_law_houston,"Personal injury law, Houston",1,2026-11-01,2026-11-07,7,bestinhood.com,publisher,6,0.8571
+segment_personal_injury_law_houston,"Personal injury law, Houston",1,2026-11-01,2026-11-07,7,lawyers.com,directory,5,0.7143
+segment_personal_injury_law_houston,"Personal injury law, Houston",1,2026-11-01,2026-11-07,7,avvo.com,directory,1,0.1429
+segment_personal_injury_law_houston,"Personal injury law, Houston",2,2026-11-08,2026-11-14,7,bestinhood.com,publisher,7,1.0000
+segment_personal_injury_law_houston,"Personal injury law, Houston",2,2026-11-08,2026-11-14,7,justia.com,directory,6,0.8571
+segment_personal_injury_law_houston,"Personal injury law, Houston",2,2026-11-08,2026-11-14,7,lawyers.com,directory,6,0.8571
+segment_personal_injury_law_houston,"Personal injury law, Houston",2,2026-11-08,2026-11-14,7,avvo.com,directory,1,0.1429
+segment_personal_injury_law_houston,"Personal injury law, Houston",2,2026-11-08,2026-11-14,7,chron.com,publisher,1,0.1429
+segment_personal_injury_law_houston,"Personal injury law, Houston",3,2026-11-15,2026-11-21,7,justia.com,directory,5,0.7143
+segment_personal_injury_law_houston,"Personal injury law, Houston",3,2026-11-15,2026-11-21,7,bestinhood.com,publisher,4,0.5714
+segment_personal_injury_law_houston,"Personal injury law, Houston",3,2026-11-15,2026-11-21,7,chron.com,publisher,2,0.2857
+segment_personal_injury_law_houston,"Personal injury law, Houston",3,2026-11-15,2026-11-21,7,lawyers.com,directory,2,0.2857
+segment_personal_injury_law_houston,"Personal injury law, Houston",3,2026-11-15,2026-11-21,7,avvo.com,directory,1,0.1429
+segment_personal_injury_law_houston,"Personal injury law, Houston",3,2026-11-15,2026-11-21,7,forbes.com,publisher,1,0.1429
+segment_personal_injury_law_houston,"Personal injury law, Houston",3,2026-11-15,2026-11-21,7,superlawyers.com,directory,1,0.1429
+segment_personal_injury_law_houston,"Personal injury law, Houston",4,2026-11-22,2026-11-29,6,avvo.com,directory,6,1.0000
+segment_personal_injury_law_houston,"Personal injury law, Houston",4,2026-11-22,2026-11-29,6,bestinhood.com,publisher,6,1.0000
+segment_personal_injury_law_houston,"Personal injury law, Houston",4,2026-11-22,2026-11-29,6,chron.com,publisher,6,1.0000
+segment_personal_injury_law_houston,"Personal injury law, Houston",4,2026-11-22,2026-11-29,6,forbes.com,publisher,5,0.8333
+segment_personal_injury_law_houston,"Personal injury law, Houston",4,2026-11-22,2026-11-29,6,expertise.com,review,3,0.5000
+segment_personal_injury_law_houston,"Personal injury law, Houston",4,2026-11-22,2026-11-29,6,superlawyers.com,directory,1,0.1667
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",1,2026-11-01,2026-11-07,7,avvo.com,directory,7,1.0000
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",1,2026-11-01,2026-11-07,7,justia.com,directory,7,1.0000
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",1,2026-11-01,2026-11-07,7,forbes.com,publisher,5,0.7143
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",1,2026-11-01,2026-11-07,7,superlawyers.com,directory,5,0.7143
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",1,2026-11-01,2026-11-07,7,ontoplist.com,directory,3,0.4286
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",1,2026-11-01,2026-11-07,7,lawyers.com,directory,1,0.1429
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",2,2026-11-08,2026-11-14,7,avvo.com,directory,6,0.8571
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",2,2026-11-08,2026-11-14,7,justia.com,directory,6,0.8571
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",2,2026-11-08,2026-11-14,7,forbes.com,publisher,4,0.5714
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",2,2026-11-08,2026-11-14,7,lawyers.com,directory,4,0.5714
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",2,2026-11-08,2026-11-14,7,ontoplist.com,directory,4,0.5714
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",2,2026-11-08,2026-11-14,7,expertise.com,review,1,0.1429
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",2,2026-11-08,2026-11-14,7,superlawyers.com,directory,1,0.1429
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",3,2026-11-15,2026-11-21,7,avvo.com,directory,6,0.8571
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",3,2026-11-15,2026-11-21,7,justia.com,directory,6,0.8571
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",3,2026-11-15,2026-11-21,7,lawyers.com,directory,4,0.5714
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",3,2026-11-15,2026-11-21,7,forbes.com,publisher,3,0.4286
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",3,2026-11-15,2026-11-21,7,superlawyers.com,directory,2,0.2857
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",3,2026-11-15,2026-11-21,7,ontoplist.com,directory,1,0.1429
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",4,2026-11-22,2026-11-29,6,avvo.com,directory,6,1.0000
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",4,2026-11-22,2026-11-29,6,forbes.com,publisher,6,1.0000
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",4,2026-11-22,2026-11-29,6,justia.com,directory,4,0.6667
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",4,2026-11-22,2026-11-29,6,lawyers.com,directory,4,0.6667
+segment_personal_injury_law_phoenix,"Personal injury law, Phoenix",4,2026-11-22,2026-11-29,6,superlawyers.com,directory,3,0.5000
+segment_roofing_charlotte,"Roofing, Charlotte",1,2026-11-01,2026-11-07,7,homematchup.com,directory,7,1.0000
+segment_roofing_charlotte,"Roofing, Charlotte",1,2026-11-01,2026-11-07,7,theroofingbrief.com,publisher,7,1.0000
+segment_roofing_charlotte,"Roofing, Charlotte",1,2026-11-01,2026-11-07,7,yahoo.com,publisher,6,0.8571
+segment_roofing_charlotte,"Roofing, Charlotte",1,2026-11-01,2026-11-07,7,5starhomeservicepros.com,directory,5,0.7143
+segment_roofing_charlotte,"Roofing, Charlotte",1,2026-11-01,2026-11-07,7,angi.com,directory,4,0.5714
+segment_roofing_charlotte,"Roofing, Charlotte",1,2026-11-01,2026-11-07,7,roofs.wiki,directory,4,0.5714
+segment_roofing_charlotte,"Roofing, Charlotte",2,2026-11-08,2026-11-14,7,theroofingbrief.com,publisher,7,1.0000
+segment_roofing_charlotte,"Roofing, Charlotte",2,2026-11-08,2026-11-14,7,forbes.com,publisher,5,0.7143
+segment_roofing_charlotte,"Roofing, Charlotte",2,2026-11-08,2026-11-14,7,homematchup.com,directory,5,0.7143
+segment_roofing_charlotte,"Roofing, Charlotte",2,2026-11-08,2026-11-14,7,yahoo.com,publisher,4,0.5714
+segment_roofing_charlotte,"Roofing, Charlotte",2,2026-11-08,2026-11-14,7,roofs.wiki,directory,3,0.4286
+segment_roofing_charlotte,"Roofing, Charlotte",2,2026-11-08,2026-11-14,7,angi.com,directory,2,0.2857
+segment_roofing_charlotte,"Roofing, Charlotte",2,2026-11-08,2026-11-14,7,5starhomeservicepros.com,directory,1,0.1429
+segment_roofing_charlotte,"Roofing, Charlotte",3,2026-11-15,2026-11-21,7,roofs.wiki,directory,7,1.0000
+segment_roofing_charlotte,"Roofing, Charlotte",3,2026-11-15,2026-11-21,7,forbes.com,publisher,6,0.8571
+segment_roofing_charlotte,"Roofing, Charlotte",3,2026-11-15,2026-11-21,7,theroofingbrief.com,publisher,2,0.2857
+segment_roofing_charlotte,"Roofing, Charlotte",3,2026-11-15,2026-11-21,7,yahoo.com,publisher,2,0.2857
+segment_roofing_charlotte,"Roofing, Charlotte",3,2026-11-15,2026-11-21,7,5starhomeservicepros.com,directory,1,0.1429
+segment_roofing_charlotte,"Roofing, Charlotte",3,2026-11-15,2026-11-21,7,expertise.com,review,1,0.1429
+segment_roofing_charlotte,"Roofing, Charlotte",4,2026-11-22,2026-11-29,6,theroofingbrief.com,publisher,6,1.0000
+segment_roofing_charlotte,"Roofing, Charlotte",4,2026-11-22,2026-11-29,6,yahoo.com,publisher,6,1.0000
+segment_roofing_charlotte,"Roofing, Charlotte",4,2026-11-22,2026-11-29,6,roofs.wiki,directory,1,0.1667
+segment_roofing_dallas,"Roofing, Dallas",1,2026-11-01,2026-11-07,7,angi.com,directory,7,1.0000
+segment_roofing_dallas,"Roofing, Dallas",1,2026-11-01,2026-11-07,7,homematchup.com,directory,7,1.0000
+segment_roofing_dallas,"Roofing, Dallas",1,2026-11-01,2026-11-07,7,theroofingbrief.com,publisher,7,1.0000
+segment_roofing_dallas,"Roofing, Dallas",1,2026-11-01,2026-11-07,7,thumbtack.com,directory,1,0.1429
+segment_roofing_dallas,"Roofing, Dallas",2,2026-11-08,2026-11-14,7,theroofingbrief.com,publisher,5,0.7143
+segment_roofing_dallas,"Roofing, Dallas",2,2026-11-08,2026-11-14,7,5starhomeservicepros.com,directory,4,0.5714
+segment_roofing_dallas,"Roofing, Dallas",2,2026-11-08,2026-11-14,7,angi.com,directory,4,0.5714
+segment_roofing_dallas,"Roofing, Dallas",2,2026-11-08,2026-11-14,7,homematchup.com,directory,4,0.5714
+segment_roofing_dallas,"Roofing, Dallas",2,2026-11-08,2026-11-14,7,forbes.com,publisher,3,0.4286
+segment_roofing_dallas,"Roofing, Dallas",2,2026-11-08,2026-11-14,7,thumbtack.com,directory,2,0.2857
+segment_roofing_dallas,"Roofing, Dallas",3,2026-11-15,2026-11-21,7,5starhomeservicepros.com,directory,6,0.8571
+segment_roofing_dallas,"Roofing, Dallas",3,2026-11-15,2026-11-21,7,forbes.com,publisher,6,0.8571
+segment_roofing_dallas,"Roofing, Dallas",3,2026-11-15,2026-11-21,7,angi.com,directory,2,0.2857
+segment_roofing_dallas,"Roofing, Dallas",3,2026-11-15,2026-11-21,7,theroofingbrief.com,publisher,2,0.2857
+segment_roofing_dallas,"Roofing, Dallas",3,2026-11-15,2026-11-21,7,yahoo.com,publisher,2,0.2857
+segment_roofing_dallas,"Roofing, Dallas",3,2026-11-15,2026-11-21,7,expertise.com,review,1,0.1429
+segment_roofing_dallas,"Roofing, Dallas",3,2026-11-15,2026-11-21,7,roofs.wiki,directory,1,0.1429
+segment_roofing_dallas,"Roofing, Dallas",4,2026-11-22,2026-11-29,6,theroofingbrief.com,publisher,6,1.0000
+segment_roofing_dallas,"Roofing, Dallas",4,2026-11-22,2026-11-29,6,yahoo.com,publisher,6,1.0000
+segment_roofing_dallas,"Roofing, Dallas",4,2026-11-22,2026-11-29,6,forbes.com,publisher,4,0.6667
+segment_roofing_dallas,"Roofing, Dallas",4,2026-11-22,2026-11-29,6,expertise.com,review,1,0.1667
+segment_roofing_dallas,"Roofing, Dallas",4,2026-11-22,2026-11-29,6,roofs.wiki,directory,1,0.1667
+segment_roofing_denver,"Roofing, Denver",1,2026-11-01,2026-11-07,7,homematchup.com,directory,7,1.0000
+segment_roofing_denver,"Roofing, Denver",1,2026-11-01,2026-11-07,7,roofs.wiki,directory,7,1.0000
+segment_roofing_denver,"Roofing, Denver",1,2026-11-01,2026-11-07,7,theroofingbrief.com,publisher,7,1.0000
+segment_roofing_denver,"Roofing, Denver",2,2026-11-08,2026-11-14,7,theroofingbrief.com,publisher,7,1.0000
+segment_roofing_denver,"Roofing, Denver",2,2026-11-08,2026-11-14,7,homematchup.com,directory,4,0.5714
+segment_roofing_denver,"Roofing, Denver",2,2026-11-08,2026-11-14,7,expertise.com,review,3,0.4286
+segment_roofing_denver,"Roofing, Denver",2,2026-11-08,2026-11-14,7,roofs.wiki,directory,2,0.2857
+segment_roofing_denver,"Roofing, Denver",3,2026-11-15,2026-11-21,7,theroofingbrief.com,publisher,7,1.0000
+segment_roofing_denver,"Roofing, Denver",3,2026-11-15,2026-11-21,7,expertise.com,review,4,0.5714
+segment_roofing_denver,"Roofing, Denver",3,2026-11-15,2026-11-21,7,roofs.wiki,directory,3,0.4286
+segment_roofing_denver,"Roofing, Denver",3,2026-11-15,2026-11-21,7,ontoplist.com,directory,2,0.2857
+segment_roofing_denver,"Roofing, Denver",3,2026-11-15,2026-11-21,7,yahoo.com,publisher,2,0.2857
+segment_roofing_denver,"Roofing, Denver",4,2026-11-22,2026-11-29,6,roofs.wiki,directory,6,1.0000
+segment_roofing_denver,"Roofing, Denver",4,2026-11-22,2026-11-29,6,yahoo.com,publisher,6,1.0000
+segment_roofing_denver,"Roofing, Denver",4,2026-11-22,2026-11-29,6,ontoplist.com,directory,1,0.1667
+segment_roofing_miami,"Roofing, Miami",1,2026-11-01,2026-11-07,7,theroofingbrief.com,publisher,7,1.0000
+segment_roofing_miami,"Roofing, Miami",2,2026-11-08,2026-11-14,7,theroofingbrief.com,publisher,7,1.0000
+segment_roofing_miami,"Roofing, Miami",2,2026-11-08,2026-11-14,7,roofs.wiki,directory,2,0.2857
+segment_roofing_miami,"Roofing, Miami",3,2026-11-15,2026-11-21,7,theroofingbrief.com,publisher,7,1.0000
+segment_roofing_miami,"Roofing, Miami",3,2026-11-15,2026-11-21,7,roofs.wiki,directory,5,0.7143
+segment_roofing_miami,"Roofing, Miami",3,2026-11-15,2026-11-21,7,yahoo.com,publisher,2,0.2857
+segment_roofing_miami,"Roofing, Miami",3,2026-11-15,2026-11-21,7,miami.gov,government (.gov),1,0.1429
+segment_roofing_miami,"Roofing, Miami",3,2026-11-15,2026-11-21,7,miamidade.gov,government (.gov),1,0.1429
+segment_roofing_miami,"Roofing, Miami",4,2026-11-22,2026-11-29,6,theroofingbrief.com,publisher,6,1.0000
+segment_roofing_miami,"Roofing, Miami",4,2026-11-22,2026-11-29,6,roofs.wiki,directory,1,0.1667
+segment_roofing_miami,"Roofing, Miami",4,2026-11-22,2026-11-29,6,yahoo.com,publisher,1,0.1667
+segment_health_insurance_denver,"Health insurance, Denver",1,2026-11-01,2026-11-07,7,expertise.com,review,7,1.0000
+segment_health_insurance_denver,"Health insurance, Denver",1,2026-11-01,2026-11-07,7,healthcare.gov,government (.gov),5,0.7143
+segment_health_insurance_denver,"Health insurance, Denver",1,2026-11-01,2026-11-07,7,reddit.com,publisher,5,0.7143
+segment_health_insurance_denver,"Health insurance, Denver",2,2026-11-08,2026-11-14,7,expertise.com,review,7,1.0000
+segment_health_insurance_denver,"Health insurance, Denver",2,2026-11-08,2026-11-14,7,healthcare.gov,government (.gov),5,0.7143
+segment_health_insurance_denver,"Health insurance, Denver",2,2026-11-08,2026-11-14,7,reddit.com,publisher,2,0.2857
+segment_health_insurance_denver,"Health insurance, Denver",3,2026-11-15,2026-11-21,7,expertise.com,review,6,0.8571
+segment_health_insurance_denver,"Health insurance, Denver",3,2026-11-15,2026-11-21,7,reddit.com,publisher,4,0.5714
+segment_health_insurance_denver,"Health insurance, Denver",3,2026-11-15,2026-11-21,7,healthcare.gov,government (.gov),2,0.2857
+segment_health_insurance_denver,"Health insurance, Denver",4,2026-11-22,2026-11-29,6,expertise.com,review,6,1.0000
+segment_health_insurance_denver,"Health insurance, Denver",4,2026-11-22,2026-11-29,6,reddit.com,publisher,4,0.6667
+segment_health_insurance_kansas_city,"Health insurance, Kansas City",1,2026-11-01,2026-11-07,7,healthcare.gov,government (.gov),5,0.7143
+segment_health_insurance_kansas_city,"Health insurance, Kansas City",1,2026-11-01,2026-11-07,7,expertise.com,review,2,0.2857
+segment_health_insurance_kansas_city,"Health insurance, Kansas City",2,2026-11-08,2026-11-14,7,expertise.com,review,2,0.2857
+segment_health_insurance_kansas_city,"Health insurance, Kansas City",2,2026-11-08,2026-11-14,7,healthcare.gov,government (.gov),2,0.2857
+segment_health_insurance_kansas_city,"Health insurance, Kansas City",3,2026-11-15,2026-11-21,7,expertise.com,review,2,0.2857
+segment_health_insurance_kansas_city,"Health insurance, Kansas City",4,2026-11-22,2026-11-29,6,expertise.com,review,6,1.0000
+segment_dental_charlotte,"Dental, Charlotte",1,2026-11-01,2026-11-07,7,no classified site,,,
+segment_dental_charlotte,"Dental, Charlotte",2,2026-11-08,2026-11-14,7,no classified site,,,
+segment_dental_charlotte,"Dental, Charlotte",3,2026-11-15,2026-11-21,7,no classified site,,,
+segment_dental_charlotte,"Dental, Charlotte",4,2026-11-22,2026-11-29,6,no classified site,,,
+segment_ecommerce_home_coffee_gear,Product: home coffee gear,1,2026-11-01,2026-11-07,7,yahoo.com,publisher,5,0.7143
+segment_ecommerce_home_coffee_gear,Product: home coffee gear,1,2026-11-01,2026-11-07,7,reddit.com,publisher,3,0.4286
+segment_ecommerce_home_coffee_gear,Product: home coffee gear,2,2026-11-08,2026-11-14,7,reddit.com,publisher,3,0.4286
+segment_ecommerce_home_coffee_gear,Product: home coffee gear,2,2026-11-08,2026-11-14,7,yahoo.com,publisher,2,0.2857
+segment_ecommerce_home_coffee_gear,Product: home coffee gear,3,2026-11-15,2026-11-21,7,reddit.com,publisher,6,0.8571
+segment_ecommerce_home_coffee_gear,Product: home coffee gear,3,2026-11-15,2026-11-21,7,yahoo.com,publisher,2,0.2857
+segment_ecommerce_home_coffee_gear,Product: home coffee gear,4,2026-11-22,2026-11-29,6,reddit.com,publisher,6,1.0000
+segment_ecommerce_organic_dog_food,Product: organic dog food,1,2026-11-01,2026-11-07,7,yahoo.com,publisher,7,1.0000
+segment_ecommerce_organic_dog_food,Product: organic dog food,2,2026-11-08,2026-11-14,7,yahoo.com,publisher,6,0.8571
+segment_ecommerce_organic_dog_food,Product: organic dog food,3,2026-11-15,2026-11-21,7,yahoo.com,publisher,5,0.7143
+segment_ecommerce_organic_dog_food,Product: organic dog food,4,2026-11-22,2026-11-29,6,yahoo.com,publisher,2,0.3333
+segment_ecommerce_running_shoes,Product: running shoes,1,2026-11-01,2026-11-07,7,no classified site,,,
+segment_ecommerce_running_shoes,Product: running shoes,2,2026-11-08,2026-11-14,7,reddit.com,publisher,1,0.1429
+segment_ecommerce_running_shoes,Product: running shoes,3,2026-11-15,2026-11-21,7,no classified site,,,
+segment_ecommerce_running_shoes,Product: running shoes,4,2026-11-22,2026-11-29,6,no classified site,,,
+segment_ecommerce_skincare,Product: skincare,1,2026-11-01,2026-11-07,7,nbcnews.com,publisher,7,1.0000
+segment_ecommerce_skincare,Product: skincare,2,2026-11-08,2026-11-14,7,yahoo.com,publisher,5,0.7143
+segment_ecommerce_skincare,Product: skincare,2,2026-11-08,2026-11-14,7,nbcnews.com,publisher,4,0.5714
+segment_ecommerce_skincare,Product: skincare,2,2026-11-08,2026-11-14,7,usatoday.com,publisher,1,0.1429
+segment_ecommerce_skincare,Product: skincare,3,2026-11-15,2026-11-21,7,nbcnews.com,publisher,6,0.8571
+segment_ecommerce_skincare,Product: skincare,3,2026-11-15,2026-11-21,7,usatoday.com,publisher,1,0.1429
+segment_ecommerce_skincare,Product: skincare,4,2026-11-22,2026-11-29,6,nbcnews.com,publisher,6,1.0000
+segment_ecommerce_skincare,Product: skincare,4,2026-11-22,2026-11-29,6,yahoo.com,publisher,4,0.6667
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,justia.com,directory,40,0.2721
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,theroofingbrief.com,publisher,28,0.1905
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,consumeraffairs.com,review,26,0.1769
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,forbes.com,publisher,26,0.1769
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,bestinhood.com,publisher,25,0.1701
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,homematchup.com,directory,21,0.1429
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,lawyers.com,directory,21,0.1429
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,yahoo.com,publisher,21,0.1429
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,superlawyers.com,directory,20,0.1361
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,thumbtack.com,directory,20,0.1361
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,avvo.com,directory,19,0.1293
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,angi.com,directory,15,0.1020
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,bestlawfirms.com,directory,12,0.0816
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,expertise.com,review,11,0.0748
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,roofs.wiki,directory,11,0.0748
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,cityvetted.com,publisher,10,0.0680
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,healthcare.gov,government (.gov),10,0.0680
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,bestprosintown.com,publisher,8,0.0544
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,reddit.com,publisher,8,0.0544
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,5starhomeservicepros.com,directory,7,0.0476
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,chron.com,publisher,7,0.0476
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,nbcnews.com,publisher,7,0.0476
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,ontoplist.com,directory,3,0.0204
+ALL_QUESTIONS,All questions together,1,2026-11-01,2026-11-07,147,thephoenixreview.com,publisher,3,0.0204
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,justia.com,directory,38,0.2585
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,forbes.com,publisher,27,0.1837
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,theroofingbrief.com,publisher,26,0.1769
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,consumeraffairs.com,review,25,0.1701
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,bestinhood.com,publisher,24,0.1633
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,lawyers.com,directory,22,0.1497
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,yahoo.com,publisher,20,0.1361
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,avvo.com,directory,19,0.1293
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,bestlawfirms.com,directory,18,0.1224
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,expertise.com,review,18,0.1224
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,thumbtack.com,directory,18,0.1224
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,superlawyers.com,directory,15,0.1020
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,homematchup.com,directory,13,0.0884
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,5starhomeservicepros.com,directory,12,0.0816
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,cityvetted.com,publisher,11,0.0748
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,angi.com,directory,8,0.0544
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,bestprosintown.com,publisher,7,0.0476
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,healthcare.gov,government (.gov),7,0.0476
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,reddit.com,publisher,7,0.0476
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,roofs.wiki,directory,7,0.0476
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,thephoenixreview.com,publisher,5,0.0340
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,nbcnews.com,publisher,4,0.0272
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,ontoplist.com,directory,4,0.0272
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,chron.com,publisher,1,0.0068
+ALL_QUESTIONS,All questions together,2,2026-11-08,2026-11-14,147,usatoday.com,publisher,1,0.0068
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,justia.com,directory,35,0.2381
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,expertise.com,review,29,0.1973
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,forbes.com,publisher,28,0.1905
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,bestinhood.com,publisher,25,0.1701
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,5starhomeservicepros.com,directory,20,0.1361
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,yahoo.com,publisher,19,0.1293
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,theroofingbrief.com,publisher,18,0.1224
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,roofs.wiki,directory,16,0.1088
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,superlawyers.com,directory,16,0.1088
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,lawyers.com,directory,15,0.1020
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,avvo.com,directory,14,0.0952
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,ontoplist.com,directory,13,0.0884
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,thumbtack.com,directory,13,0.0884
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,reddit.com,publisher,11,0.0748
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,bestlawfirms.com,directory,9,0.0612
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,bestprosintown.com,publisher,9,0.0612
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,thephoenixreview.com,publisher,7,0.0476
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,nbcnews.com,publisher,6,0.0408
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,consumeraffairs.com,review,5,0.0340
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,chron.com,publisher,3,0.0204
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,cityvetted.com,publisher,3,0.0204
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,angi.com,directory,2,0.0136
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,healthcare.gov,government (.gov),2,0.0136
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,miami.gov,government (.gov),1,0.0068
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,miamidade.gov,government (.gov),1,0.0068
+ALL_QUESTIONS,All questions together,3,2026-11-15,2026-11-21,147,usatoday.com,publisher,1,0.0068
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,expertise.com,review,32,0.2540
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,avvo.com,directory,29,0.2302
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,forbes.com,publisher,28,0.2222
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,bestinhood.com,publisher,26,0.2063
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,yahoo.com,publisher,26,0.2063
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,5starhomeservicepros.com,directory,23,0.1825
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,superlawyers.com,directory,22,0.1746
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,ontoplist.com,directory,19,0.1508
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,theroofingbrief.com,publisher,18,0.1429
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,chron.com,publisher,12,0.0952
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,thumbtack.com,directory,12,0.0952
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,justia.com,directory,11,0.0873
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,reddit.com,publisher,10,0.0794
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,roofs.wiki,directory,9,0.0714
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,bestprosintown.com,publisher,6,0.0476
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,nbcnews.com,publisher,6,0.0476
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,thephoenixreview.com,publisher,6,0.0476
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,consumeraffairs.com,review,5,0.0397
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,cityvetted.com,publisher,4,0.0317
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,lawyers.com,directory,4,0.0317
+ALL_QUESTIONS,All questions together,4,2026-11-22,2026-11-29,126,bestlawfirms.com,directory,2,0.0159
