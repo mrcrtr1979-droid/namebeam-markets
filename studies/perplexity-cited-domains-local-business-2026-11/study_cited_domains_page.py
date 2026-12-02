@@ -33,18 +33,27 @@ build refuses without them: --monitor-live-read DATE (the day the Monitor was se
 and --wall-read DATE (the day the wall text on namebeam.ai/monitor/ was read).
 
 Row integrity: the build refuses on a repeated (date, question) key, a missing (date,
-question), a day that has rows but no kept Perplexity answer, a prompt_variant or run
-outside the published set, an unclassified niche, a malformed source URL, a Gemini
-source that is not a grounding redirect, a window that does not match the data, and any
-non-ASCII output. Each refusal is one line on stderr starting REFUSE and a name.
+question), a question set that is not exactly the hard-coded 21-question roster
+(QUESTION_ROSTER), a kept Perplexity row whose flags column lacks the complete token
+pplx:agent-fast, a day that has rows but no kept Perplexity answer, a prompt_variant or run
+outside the published set, an unclassified niche, a malformed source URL (including a
+non-numeric or out-of-range port), a Gemini source that is not a grounding redirect, a
+Gemini FAILED row that does not record HTTP status 402 exactly, a window that does not
+match the data, and any non-ASCII output. Each refusal is one line on stderr starting REFUSE and a name.
 
 Output safety: all three files are built in a temp directory first. If the out-dir
 already holds one of them with different bytes, the build refuses unless you pass
 --replace-published --reason "<text>" (old and new sha256 of each file and the reason
 print). Stale domains_*.csv or segments_*.csv with other names in the out-dir always
-refuse. os.replace runs only after all three files are built. Corrections added to a
-published page by hand are not preserved by a rebuild: that is why replacement needs a
-stated reason.
+refuse. Replacement is atomic and safe: the complete three-file set is staged in a fresh
+sibling directory of the out-dir, verified (sizes and sha256 print), the originals are
+backed up there, and only then does one pass of os.replace promote the changed files; if
+any replace fails, the originals are restored from the staging backup and the build
+refuses (promote_failed_rolled_back). --check-only writes nothing at all. Dated
+corrections: a dated correction line is a <p> or <li> in index.html whose text starts with
+YYYY-MM-DD, optional separators, then the word Correction. Every such line in the existing
+published page is copied into the new page when the rebuild lacks it, and promotion
+refuses (correction_not_carried) if one cannot be carried or is still absent.
 
 Stdlib only. ASCII output only. Contains no assert statements, so python3 -I -O
 behaves the same as python3 -I.
@@ -59,6 +68,7 @@ import importlib.util
 import io
 import os
 import re
+import shutil
 import sys
 import tempfile
 
@@ -85,6 +95,33 @@ GROUPS = [
 ALLOWED_VARIANTS = {"1"}
 ALLOWED_RUNS = {"1"}
 PRESET_FLAG = "pplx:agent-fast"
+# The 21 fixed questions of the published run, as they appear in the niche column (derived from
+# the 567 kept Perplexity rows of 2026-11-01 to 2026-11-29: 21 distinct values, 27 answers each).
+# The build refuses unless the kept questions are EXACTLY this set, so removing a question from
+# every day cannot shrink the grid and pass.
+QUESTION_ROSTER = (
+    "segment_dental_charlotte",
+    "segment_ecommerce_home_coffee_gear",
+    "segment_ecommerce_organic_dog_food",
+    "segment_ecommerce_running_shoes",
+    "segment_ecommerce_skincare",
+    "segment_family_law_denver",
+    "segment_health_insurance_denver",
+    "segment_health_insurance_kansas_city",
+    "segment_hvac_atlanta",
+    "segment_hvac_houston",
+    "segment_hvac_phoenix",
+    "segment_hvac_tampa",
+    "segment_personal_injury_law_atlanta",
+    "segment_personal_injury_law_chicago",
+    "segment_personal_injury_law_dallas",
+    "segment_personal_injury_law_houston",
+    "segment_personal_injury_law_phoenix",
+    "segment_roofing_charlotte",
+    "segment_roofing_dallas",
+    "segment_roofing_denver",
+    "segment_roofing_miami",
+)
 OUT_ROLES = ("index.html", "domains", "segments")
 
 _ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
@@ -138,8 +175,12 @@ def city_key(niche, markets):
     return rest
 
 
-def analyze(corpus, start, end):
-    """Read the corpus once, enforce row integrity, return the model for the page."""
+def analyze(corpus, start, end, roster=None):
+    """Read the corpus once, enforce row integrity, return the model for the page.
+
+    roster is the explicit set of expected questions; None means QUESTION_ROSTER (the 21
+    published questions). Only the selftest passes another roster, for its small fixtures."""
+    roster = tuple(QUESTION_ROSTER if roster is None else roster)
     start, end = scd.check_window(start, end)
     sha, all_rows = scd.read_corpus(corpus)
     win = []
@@ -149,7 +190,7 @@ def analyze(corpus, start, end):
         if day is None:
             refuse("bad_date_utc", "corpus line %d has date_utc %r" % (line, r["date_utc"][:30]))
         eng = scd.norm_engine(r["engine"])
-        if eng == "perplexity" and not scd.is_failed(r["flags"]) and PRESET_FLAG in r["flags"]:
+        if eng == "perplexity" and not scd.is_failed(r["flags"]) and PRESET_FLAG in scd.flag_tokens(r["flags"]):
             preset_days.append(day)
         if eng not in ("perplexity", "gemini") or not (start <= day <= end):
             continue
@@ -181,6 +222,13 @@ def analyze(corpus, start, end):
         refuse("duplicate_key", "gemini (date, question) %s %s has more than one kept row" % gdups[0])
     run_days = sorted({r["_day"] for r in kept})
     questions = sorted({r["_niche"] for r in kept})
+    # The question set must equal the explicit roster, not whatever rows survived.
+    absent = sorted(set(roster) - set(questions))
+    extra = sorted(set(questions) - set(roster))
+    if absent or extra:
+        refuse("question_roster_mismatch", "kept questions differ from the %d-question roster: missing %s; unexpected %s" % (
+            len(roster), ", ".join(absent[:3]) + (" and %d more" % (len(absent) - 3) if len(absent) > 3 else "") if absent else "none",
+            ", ".join(extra[:3]) + (" and %d more" % (len(extra) - 3) if len(extra) > 3 else "") if extra else "none"))
     failed_keys = {(r["_day"], r["_niche"]) for r in pw if scd.is_failed(r["flags"])}
     missing_keys = [(d, q) for d in run_days for q in questions if (d, q) not in keys]
     if missing_keys:
@@ -226,8 +274,9 @@ def analyze(corpus, start, end):
         refuse("mixed_city_source", "some city questions have a market value and some do not")
     cities = {city_key(q, markets.get(q)) for q in city_qs}
 
-    # Preset claim: every kept Perplexity row in the window carries the preset flag.
-    if any(PRESET_FLAG not in r["flags"] for r in kept):
+    # Preset claim: every kept Perplexity row in the window carries the preset flag as a COMPLETE
+    # token (pplx:agent-fast-v2 and xpplx:agent-fast are not the preset).
+    if any(PRESET_FLAG not in scd.flag_tokens(r["flags"]) for r in kept):
         refuse("preset_flag_missing", "a kept Perplexity row lacks flag %s; the page says every kept row is from that setting" % PRESET_FLAG)
     preset_since = min(preset_days)
 
@@ -259,8 +308,8 @@ def analyze(corpus, start, end):
         if info["dropped"] or info["malformed"] or any(dom != scd.UNRESOLVED for _, _, dom in info["urls"]):
             refuse("gemini_non_redirect_source", "corpus line %d: a Gemini source is not a vertexaisearch grounding redirect; the page text says Gemini lists redirects only" % r["_line"])
         gem_redirect_days.append(r["_day"])
-    if gem_failed and any("402" not in r["flags"] for r in gem_failed):
-        refuse("gemini_failure_not_billing", "a Gemini FAILED row is not HTTP 402; the page text names a billing error only")
+    if gem_failed and any(scd.http_status(r["flags"]) != 402 for r in gem_failed):
+        refuse("gemini_failure_not_billing", "a Gemini FAILED row does not record HTTP status 402 exactly; the page text names a billing error only")
 
     n = len(analyzed)
     cite = collections.Counter()
@@ -463,9 +512,9 @@ def csv_bytes(header, rows):
     return buf.getvalue().encode("utf-8")
 
 
-def build_files(corpus, start, end, stamp, monitor_live_read, wall_read):
+def build_files(corpus, start, end, stamp, monitor_live_read, wall_read, roster=None):
     """Return (res, {file name: bytes}) for the three outputs. Writes nothing."""
-    res = analyze(corpus, start, end)
+    res = analyze(corpus, start, end, roster)
     res["stamp"] = stamp
     res["monitor_live_read"] = monitor_live_read
     res["wall_read"] = wall_read
@@ -522,8 +571,140 @@ def stale_files(out_dir, names):
                   if (f.startswith("domains_") or f.startswith("segments_")) and f.endswith(".csv") and f not in names)
 
 
+# Dated corrections. The page says "Corrections to this page are added and dated, never
+# removed", so a rebuild may not drop one. Rule implemented here (printed on every replace):
+# a dated correction line is a <p> or <li> element of index.html whose text, with tags removed
+# and whitespace collapsed, starts with YYYY-MM-DD, then optional space, colon, comma, period
+# or hyphen, then the word Correction (any case). Every such line in the existing published
+# index.html must appear, with identical text, in the new index.html. A missing line is copied
+# into the new page under a Corrections heading before the closing </div></main>, and promotion
+# refuses if any line is still absent afterwards.
+CORRECTION_RULE = ("a dated correction line is a <p> or <li> of index.html whose text (tags removed, whitespace collapsed) starts with "
+                   "YYYY-MM-DD, optional separators, then the word Correction; each one in the existing page must appear with identical "
+                   "text in the new page (copied in under a Corrections heading if the rebuild lacks it), else promotion refuses")
+_ELEMENT_RE = re.compile(r"<(p|li)\b[^>]*>(.*?)</\1\s*>", re.S | re.I)
+_CORRECTION_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\b[ :,.\-]*correction\b", re.I)
+_PAGE_END = "</div>\n</main>"
+
+
+def _plain(inner):
+    return " ".join(html.unescape(re.sub(r"<[^>]*>", " ", inner)).split())
+
+
+def correction_lines(page_text):
+    """[(raw element html, normalized text)] for every dated correction line in a page."""
+    out = []
+    for m in _ELEMENT_RE.finditer(page_text):
+        txt = _plain(m.group(2))
+        if _CORRECTION_RE.match(txt):
+            out.append((m.group(0), txt))
+    return out
+
+
+def carry_corrections(new_bytes, old_bytes):
+    """Return (index.html bytes with every dated correction of the old page present, number copied in,
+    number of dated corrections in the old page). Refuses when one cannot be carried."""
+    old = correction_lines(old_bytes.decode("utf-8", "replace"))
+    if not old:
+        return new_bytes, 0, 0
+    page = new_bytes.decode("utf-8")
+    have = {t for _, t in correction_lines(page)}
+    missing = [(raw, t) for raw, t in old if t not in have]
+    if missing:
+        paras = [raw for raw, _ in missing if not raw.lower().startswith("<li")]
+        items = [raw for raw, _ in missing if raw.lower().startswith("<li")]
+        block = ["<h3>Corrections</h3>"] + paras + (["<ul>"] + items + ["</ul>"] if items else [])
+        if page.count(_PAGE_END) != 1:
+            refuse("correction_not_carried", "cannot find the single page end marker to carry %d dated correction line(s) into the new page" % len(missing))
+        page = page.replace(_PAGE_END, "\n".join(block) + "\n" + _PAGE_END)
+    try:
+        out = page.encode("ascii")
+    except UnicodeEncodeError:
+        refuse("correction_not_carried", "a dated correction line holds non-ASCII text; the page must stay ASCII, so the replacement is refused")
+    still = {t for _, t in correction_lines(out.decode("ascii"))}
+    lost = [t for _, t in old if t not in still]
+    if lost:
+        refuse("correction_not_carried", "dated correction line not present in the new page: %s" % lost[0][:60])
+    return out, len(missing), len(old)
+
+
+def promote(files, names, todo, out_dir):
+    """Stage the complete set in a fresh sibling directory, verify it, back up the originals,
+    then os.replace each changed file in one pass; on any failure restore the originals from
+    the staging backup. Returns the names written."""
+    out_dir = os.path.abspath(out_dir)
+    parent = os.path.dirname(out_dir)
+    os.makedirs(parent, exist_ok=True)
+    created_dir = not os.path.isdir(out_dir)
+    stage = tempfile.mkdtemp(prefix=os.path.basename(out_dir) + ".stage-", dir=parent)
+    keep_stage = False
+    newd, bak = os.path.join(stage, "new"), os.path.join(stage, "backup")
+    os.makedirs(newd)
+    os.makedirs(bak)
+    try:
+        print("staging the complete three-file set in %s" % newd)
+        for name in names:
+            with open(os.path.join(newd, name), "wb") as fh:
+                fh.write(files[name])
+        for name in names:  # verify the staged set before anything in out-dir is touched
+            got = read_bytes(os.path.join(newd, name))
+            if got != files[name] or sha(got) != sha(files[name]) or len(got) != len(files[name]):
+                refuse("stage_verify_failed", "staged %s does not match the rebuilt bytes" % name)
+            print("  staged %s %d bytes sha256 %s" % (name, len(got), sha(got)))
+        roles = collections.Counter("index.html" if n == "index.html" else n.split("_")[0] for n in names)
+        if sorted(roles) != ["domains", "index.html", "segments"] or any(v != 1 for v in roles.values()) or len(names) != 3:
+            refuse("stage_verify_failed", "the staged set is not exactly one index.html, one domains_*.csv and one segments_*.csv: %s" % ", ".join(names))
+        for name in names:
+            files[name].decode("ascii")
+        originals = {}
+        for name in todo:  # back up every original that will be replaced
+            dest = os.path.join(out_dir, name)
+            if os.path.exists(dest):
+                data = read_bytes(dest)
+                with open(os.path.join(bak, name), "wb") as fh:
+                    fh.write(data)
+                if read_bytes(os.path.join(bak, name)) != data:
+                    refuse("stage_verify_failed", "backup of %s does not match the original" % name)
+                originals[name] = sha(data)
+        os.makedirs(out_dir, exist_ok=True)
+        done = []
+        try:
+            for name in todo:  # single pass; nothing else runs between the replaces
+                os.replace(os.path.join(newd, name), os.path.join(out_dir, name))
+                done.append(name)
+        except BaseException as exc:
+            problems = []
+            for name in reversed(done):
+                dest = os.path.join(out_dir, name)
+                try:
+                    if name in originals:
+                        os.replace(os.path.join(bak, name), dest)
+                    else:
+                        os.remove(dest)
+                except OSError as e2:
+                    problems.append("%s: %s" % (name, e2))
+            ok = [n for n in done if n in originals and os.path.exists(os.path.join(out_dir, n)) and sha(read_bytes(os.path.join(out_dir, n))) == originals[n]]
+            for n in ok:
+                print("  rollback verified: %s is back to its original sha256 %s" % (n, originals[n]))
+            if created_dir:
+                try:
+                    os.rmdir(out_dir)
+                except OSError:
+                    pass
+            if problems:
+                keep_stage = True
+                refuse("promote_failed_rollback_incomplete", "replace failed (%s) and restoring failed for %s; originals are in %s" % (exc, "; ".join(problems), bak))
+            if isinstance(exc, Exception):
+                refuse("promote_failed_rolled_back", "replace failed (%s: %s) after %d of %d file(s); every original was restored and no published file changed" % (type(exc).__name__, exc, len(done), len(todo)))
+            raise
+        return todo
+    finally:
+        if not keep_stage:
+            shutil.rmtree(stage, ignore_errors=True)
+
+
 def publish(files, out_dir, replace, reason):
-    """Compare against the out-dir, refuse or replace, write all three or none."""
+    """Compare against the out-dir, refuse or replace; all three files or none (see promote)."""
     names = sorted(files)
     stale = stale_files(out_dir, names)
     if stale:
@@ -543,22 +724,7 @@ def publish(files, out_dir, replace, reason):
     if not todo:
         print("outputs identical to the files in %s; nothing written" % out_dir)
         return []
-    os.makedirs(out_dir, exist_ok=True)
-    tmp_paths = []
-    try:
-        for name in todo:  # write every temp file first
-            tp = os.path.join(out_dir, "%s.tmp%d" % (name, os.getpid()))
-            with open(tp, "wb") as fh:
-                fh.write(files[name])
-            tmp_paths.append((tp, os.path.join(out_dir, name)))
-        for tp, dest in tmp_paths:  # replace only after all three are built and written
-            os.replace(tp, dest)
-        tmp_paths = []
-    finally:
-        for tp, _ in tmp_paths:
-            if os.path.exists(tp):
-                os.remove(tp)
-    return todo
+    return promote(files, names, todo, out_dir)
 
 
 def check_only(files, out_dir):
@@ -581,7 +747,7 @@ def check_only(files, out_dir):
     return 0 if ok else 1
 
 
-def run_build(a):
+def run_build(a, roster=None):
     for flag, val in (("--monitor-live-read", a.monitor_live_read), ("--wall-read", a.wall_read)):
         if not val:
             refuse("missing_flag", "%s DATE is required: the page prints a claim a script cannot verify, so a person supplies the date they checked it" % flag)
@@ -604,12 +770,17 @@ def run_build(a):
     else:
         stamp = scd.now_ct().replace(" CT", "")
     with tempfile.TemporaryDirectory(prefix="study_page_build_") as tmp:
-        res, files = build_files(a.corpus, a.start, a.end, stamp, monitor, wall)
+        res, files = build_files(a.corpus, a.start, a.end, stamp, monitor, wall, roster)
         built = {}
         for name, data in files.items():  # build all three in the temp dir first
             with open(os.path.join(tmp, name), "wb") as fh:
                 fh.write(data)
             built[name] = read_bytes(os.path.join(tmp, name))
+        old_idx = os.path.join(out_dir, "index.html")
+        if os.path.exists(old_idx):  # dated corrections in the published page are carried into the rebuilt page (read only)
+            built["index.html"], copied, found = carry_corrections(built["index.html"], read_bytes(old_idx))
+            if found or a.replace_published:
+                print("dated corrections in the published page: %d, copied into the new page: %d; rule: %s" % (found, copied, CORRECTION_RULE))
         if a.check_only:
             if not os.path.isdir(out_dir):
                 print("MISSING out-dir %s" % out_dir)
@@ -668,8 +839,15 @@ def selftest():
             swrite(p, rows, **kw)
             return p
 
-        def build(rows, start="2026-11-01", end="2026-11-02", **kw):
-            return build_files(corpus(rows, **kw), start, end, STAMP, LIVE, LIVE)
+        def build(rows, start="2026-11-01", end="2026-11-02", roster="auto", **kw):
+            # The selftest fixtures are small, so their roster is the question set of the fixture itself;
+            # the explicit-roster tests below pass roster=QS or use the real 21-question roster.
+            if roster == "auto":
+                roster = sorted({r["niche"].strip() for r in rows})
+            return build_files(corpus(rows, **kw), start, end, STAMP, LIVE, LIVE, roster)
+
+        def run_build_t(ns_, roster=QS):
+            return run_build(ns_, roster)
 
         def refused(rows, needle, name, start="2026-11-01", end="2026-11-02"):
             c.refusal(lambda: build(rows, start, end), needle, name)
@@ -751,6 +929,38 @@ def selftest():
         c.refusal(lambda: build(sbase(), "2027-01-01", "2027-01-31"), "REFUSE empty_window", "window with no rows refused with empty_window")
         c.refusal(lambda: build(sbase(), "2026-11-30", "2026-11-01"), "REFUSE reversed_window", "reversed window refused")
 
+        # Explicit question roster (Counter J1202-31 cut 1): the set is checked against a hard-coded
+        # list, so a question removed from every day cannot shrink the grid and pass.
+        c.check(len(QUESTION_ROSTER) == 21 and len(set(QUESTION_ROSTER)) == 21 and all(q.startswith("segment_") for q in QUESTION_ROSTER), "published roster is 21 distinct questions")
+        rows21 = sbase(niches=list(QUESTION_ROSTER), gemini=False)
+        r21, _ = build_files(corpus(rows21), "2026-11-01", "2026-11-02", STAMP, LIVE, LIVE)
+        c.check(r21["segments"] == 21 and r21["n"] == 42, "a 21-question corpus builds against the real roster")
+        rows20 = [r for r in rows21 if r["niche"] != "segment_dental_charlotte"]
+        c.refusal(lambda: build_files(corpus(rows20), "2026-11-01", "2026-11-02", STAMP, LIVE, LIVE), "REFUSE question_roster_mismatch", "one of 21 questions removed from every day refused")
+        c.refusal(lambda: build_files(corpus(sbase()), "2026-11-01", "2026-11-02", STAMP, LIVE, LIVE), "REFUSE question_roster_mismatch", "4-question corpus refused against the real roster")
+        rows_q3 = sbase(niches=QS[:3])
+        c.refusal(lambda: build(rows_q3, roster=QS), "REFUSE question_roster_mismatch", "question removed from every day refused against an explicit roster")
+        rows_q5 = sbase(niches=QS + ["segment_hvac_tampa"])
+        c.refusal(lambda: build(rows_q5, roster=QS), "REFUSE question_roster_mismatch", "extra classified question refused against an explicit roster")
+        c.check(build(sbase(), roster=QS)[0]["segments"] == 4, "the exact roster builds")
+
+        # Preset flag is matched as a complete token (cut 1).
+        for bad_flag in ("pplx:agent-fast-v2", "xpplx:agent-fast", "pplx:agent-fast2"):
+            rows_pv = sbase()
+            rows_pv[0]["flags"] = bad_flag
+            refused(rows_pv, "REFUSE preset_flag_missing", "preset flag %s refused" % bad_flag)
+        rows_pok = sbase()
+        rows_pok[0]["flags"] = "pplx:agent-fast; note"
+        c.check(build(rows_pok)[0]["n"] == 8, "complete preset token beside another token is accepted")
+
+        # Gemini FAILED rows must record HTTP status 402 exactly (cut 3).
+        for bad_flag in ("FAILED: HTTP Error 500; request 402", "FAILED: HTTP Error 4020: odd", "FAILED: request 402", "FAILED: HTTP Error 402: Payment Required; HTTP Error 500"):
+            rows_h = sbase()
+            for r in rows_h:
+                if r["engine"] == "gemini" and r["date_utc"] == "2026-11-02":
+                    r["flags"], r["sources_cited"] = bad_flag, ""
+            refused(rows_h, "REFUSE gemini_failure_not_billing", "Gemini FAILED %s is not a 402" % bad_flag[:34])
+
         # Justia outside the law topic: a normal-run refusal that python -O keeps.
         rows_j = sbase()
         for r in rows_j:
@@ -762,7 +972,9 @@ def selftest():
         for src, needle, nm in (("https:///x; https://forbes.com/y", "REFUSE malformed_source", "blank host refused"),
                                 ("https://[bad; https://forbes.com/y", "REFUSE malformed_source", "unparsable URL refused"),
                                 ("https://nodot/x; https://forbes.com/y", "REFUSE malformed_source", "host with no dot refused"),
-                                ("https://.gov/x; https://forbes.com/y", "REFUSE malformed_source", "https://.gov refused")):
+                                ("https://.gov/x; https://forbes.com/y", "REFUSE malformed_source", "https://.gov refused"),
+                                ("https://example.com:bad/x; https://forbes.com/y", "REFUSE malformed_source", "non-numeric port refused as malformed"),
+                                ("https://example.com:99999/x; https://forbes.com/y", "REFUSE malformed_source", "out-of-range port refused as malformed")):
             rows_u = sbase()
             for r in rows_u:
                 if r["niche"] == "segment_hvac_atlanta" and r["engine"] == "perplexity":
@@ -772,6 +984,11 @@ def selftest():
         for r in rows_s:
             if r["niche"] == "segment_hvac_atlanta" and r["engine"] == "perplexity":
                 r["sources_cited"] = "https://a.com/1;https://shop.example.co.kr/a; https://example.co.kr/b; https://other.co.kr/c"
+        rows_pt = sbase()
+        for r in rows_pt:
+            if r["niche"] == "segment_hvac_atlanta" and r["engine"] == "perplexity":
+                r["sources_cited"] = "https://example.com:8080/x; https://forbes.com/y"
+        c.check("example.com" in build(rows_pt)[0]["cite"], "a valid port still counts as a source")
         res_s, _ = build(rows_s)
         c.check(res_s["urls"] == build(sbase())[0]["urls"] + 4 and "a.com" in res_s["cite"], "no-space semicolon splits into two URLs")
         c.check("example.co.kr" in res_s["cite"] and "co.kr" not in res_s["cite"] and "other.co.kr" in res_s["cite"] and res_s["cite"]["example.co.kr"] == 2, "shop.example.co.kr and example.co.kr are one site; other.co.kr is another")
@@ -804,7 +1021,7 @@ def selftest():
         # Unverifiable claims need the dated flags.
         ns = argparse.Namespace(corpus=corpus(sbase()), start="2026-11-01", end="2026-11-02", out_dir=os.path.join(tmp, "o_noflag"),
                                 counted_at=STAMP, monitor_live_read=None, wall_read=None, check_only=False, replace_published=False, reason=None)
-        c.refusal(lambda: run_build(ns), "REFUSE missing_flag", "build refuses without --monitor-live-read and --wall-read")
+        c.refusal(lambda: run_build_t(ns), "REFUSE missing_flag", "build refuses without --monitor-live-read and --wall-read")
         c.check(not os.path.exists(os.path.join(tmp, "o_noflag")), "refused build wrote nothing")
 
         # Single domain, no listable site, 13 law questions, number words.
@@ -839,9 +1056,9 @@ def selftest():
         # CRLF and BOM corpus: same counts, hash is of the exact bytes.
         rows = sbase()
         pl, pc, pb = corpus(rows), corpus(rows, crlf=True), corpus(rows, bom=True)
-        rl_, _ = build_files(pl, "2026-11-01", "2026-11-02", STAMP, LIVE, LIVE)
-        rc_, _ = build_files(pc, "2026-11-01", "2026-11-02", STAMP, LIVE, LIVE)
-        rb_, _ = build_files(pb, "2026-11-01", "2026-11-02", STAMP, LIVE, LIVE)
+        rl_, _ = build_files(pl, "2026-11-01", "2026-11-02", STAMP, LIVE, LIVE, QS)
+        rc_, _ = build_files(pc, "2026-11-01", "2026-11-02", STAMP, LIVE, LIVE, QS)
+        rb_, _ = build_files(pb, "2026-11-01", "2026-11-02", STAMP, LIVE, LIVE, QS)
         c.check(rl_["n"] == rc_["n"] == rb_["n"] == 8, "LF, CRLF and BOM corpora give the same counts")
         c.check(rl_["sha"] == sha(read_bytes(pl)) and rc_["sha"] == sha(read_bytes(pc)) and rb_["sha"] == sha(read_bytes(pb)) and len({rl_["sha"], rc_["sha"], rb_["sha"]}) == 3, "printed hash is the hash of the exact bytes read")
 
@@ -854,27 +1071,85 @@ def selftest():
 
         pc1 = corpus(sbase())
         out = os.path.join(tmp, "pub")
-        c.check(run_build(ns_for(pc1, out)) == 0 and len(os.listdir(out)) == 3, "first build writes exactly the three files")
+        c.check(run_build_t(ns_for(pc1, out)) == 0 and len(os.listdir(out)) == 3, "first build writes exactly the three files")
         before = {f: read_bytes(os.path.join(out, f)) for f in os.listdir(out)}
-        c.check(run_build(ns_for(pc1, out)) == 0 and {f: read_bytes(os.path.join(out, f)) for f in os.listdir(out)} == before, "identical rerun is accepted")
-        c.check(run_build(ns_for(pc1, out, check_only=True)) == 0, "check-only exits 0 on identical bytes")
+        c.check(run_build_t(ns_for(pc1, out)) == 0 and {f: read_bytes(os.path.join(out, f)) for f in os.listdir(out)} == before, "identical rerun is accepted")
+        c.check(run_build_t(ns_for(pc1, out, check_only=True)) == 0, "check-only exits 0 on identical bytes")
         rows_ch = sbase()
         rows_ch[0]["sources_cited"] = "https://forbes.com/changed"
         pc2 = corpus(rows_ch)
-        c.refusal(lambda: run_build(ns_for(pc2, out)), "REFUSE published_files_differ", "different bytes refused without --replace-published")
+        c.refusal(lambda: run_build_t(ns_for(pc2, out)), "REFUSE published_files_differ", "different bytes refused without --replace-published")
         c.check({f: read_bytes(os.path.join(out, f)) for f in os.listdir(out)} == before, "refusal left the published files untouched")
-        c.check(run_build(ns_for(pc2, out, check_only=True)) == 1, "check-only exits 1 on different bytes")
-        c.refusal(lambda: run_build(ns_for(pc2, out, replace_published=True)), "REFUSE reason_required", "--replace-published without --reason refused")
-        c.refusal(lambda: run_build(ns_for(pc2, out, reason="x")), "REFUSE reason_without_replace", "--reason without --replace-published refused")
-        c.check(run_build(ns_for(pc2, out, replace_published=True, reason="selftest correction")) == 0 and {f: read_bytes(os.path.join(out, f)) for f in os.listdir(out)} != before, "--replace-published with a reason replaces the files")
+        c.check(run_build_t(ns_for(pc2, out, check_only=True)) == 1, "check-only exits 1 on different bytes")
+        c.refusal(lambda: run_build_t(ns_for(pc2, out, replace_published=True)), "REFUSE reason_required", "--replace-published without --reason refused")
+        c.refusal(lambda: run_build_t(ns_for(pc2, out, reason="x")), "REFUSE reason_without_replace", "--reason without --replace-published refused")
+        c.check(run_build_t(ns_for(pc2, out, replace_published=True, reason="selftest correction")) == 0 and {f: read_bytes(os.path.join(out, f)) for f in os.listdir(out)} != before, "--replace-published with a reason replaces the files")
         c.check(not [f for f in os.listdir(out) if ".tmp" in f], "no temp files left in the out-dir")
+
+        # Atomic, safe --replace-published (cut 4). Corpus A and corpus B differ in all three outputs.
+        def snap(d):
+            return {f: read_bytes(os.path.join(d, f)) for f in sorted(os.listdir(d))}
+
+        def stage_dirs():
+            return [f for f in os.listdir(tmp) if ".stage-" in f]
+
+        rows_b = sbase()
+        rows_b[0]["sources_cited"] = "https://forbes.com/changed; https://yelp.com/changed"
+        for r in rows_b:
+            if r["niche"] == "segment_roofing_dallas" and r["date_utc"] == "2026-11-02" and r["engine"] == "perplexity":
+                r["sources_cited"] = ""
+        pcb = corpus(rows_b)
+        out_a = os.path.join(tmp, "atomic")
+        run_build_t(ns_for(pc1, out_a))
+        orig = snap(out_a)
+        new_b = {}
+        out_b = os.path.join(tmp, "atomic_b")
+        run_build_t(ns_for(pcb, out_b))
+        new_b = snap(out_b)
+        c.check(sorted(orig) == sorted(new_b) and all(orig[f] != new_b[f] for f in orig), "corpus B changes the domain CSV, the page and the segments CSV")
+        parent_before = sorted(os.listdir(tmp))
+        mtimes = {f: os.stat(os.path.join(out_a, f)).st_mtime_ns for f in orig}
+        c.check(run_build_t(ns_for(pcb, out_a, check_only=True)) == 1 and snap(out_a) == orig and sorted(os.listdir(tmp)) == parent_before
+                and {f: os.stat(os.path.join(out_a, f)).st_mtime_ns for f in orig} == mtimes, "check-only on changed corpus writes nothing (no files, no stage dir, same mtimes)")
+        real_replace = os.replace
+        for locked_prefix in ("segments_", "index.html", "domains_"):
+            def locked(src, dst, *a_, _p=locked_prefix, **k_):
+                if os.path.basename(str(dst)).startswith(_p) and os.sep + "new" + os.sep in str(src):
+                    raise PermissionError(13, "simulated lock", str(dst))
+                return real_replace(src, dst, *a_, **k_)
+            os.replace = locked
+            try:
+                c.refusal(lambda: run_build_t(ns_for(pcb, out_a, replace_published=True, reason="selftest lock")), "REFUSE promote_failed_rolled_back", "locked %s: replace refused with a rollback message" % locked_prefix.strip("_."))
+            finally:
+                os.replace = real_replace
+            c.check(snap(out_a) == orig, "locked %s: domain CSV, page and segments CSV unchanged after the failure" % locked_prefix.strip("_."))
+            c.check(not stage_dirs() and not [f for f in os.listdir(out_a) if ".tmp" in f or ".stage" in f], "locked %s: no staging directory or temp file left" % locked_prefix.strip("_."))
+        c.check(run_build_t(ns_for(pcb, out_a, replace_published=True, reason="selftest promote")) == 0 and snap(out_a) == new_b and not stage_dirs(), "unlocked replace promotes the verified three-file set and removes staging")
+
+        # Dated corrections are carried forward, never dropped (cut 4).
+        CORR = "<p>2026-12-05 Correction: the HVAC count above was off by one.</p>"
+        ix = os.path.join(out_a, "index.html")
+        with_corr = read_bytes(ix).replace(b"</div>\n</main>", CORR.encode("ascii") + b"\n</div>\n</main>")
+        with open(ix, "wb") as fh:
+            fh.write(with_corr)
+        run_build_t(ns_for(pc1, out_a, replace_published=True, reason="selftest carry"))
+        page_c = read_bytes(ix).decode("ascii")
+        c.check(CORR in page_c and "<h3>Corrections</h3>" in page_c and snap(out_a)["index.html"] != orig["index.html"], "replace carries the dated correction line into the new page")
+        c.check(run_build_t(ns_for(pc1, out_a, check_only=True)) == 0, "check-only is identical for a page whose corrections were carried")
+        c.check(len(correction_lines(page_c)) == 1 and not correction_lines("<p>Corrections to this page are added and dated, never removed.</p><p>2026-12-05 note</p><p>Correction 2026-12-05</p>"), "only a YYYY-MM-DD then Correction line counts as a dated correction")
+        with_bad = read_bytes(ix).replace(b"</div>\n</main>", "<p>2026-12-06 Correction: caf\u00e9 was misspelled.</p>\n</div>\n</main>".encode("utf-8"))
+        with open(ix, "wb") as fh:
+            fh.write(with_bad)
+        held = snap(out_a)
+        c.refusal(lambda: run_build_t(ns_for(pcb, out_a, replace_published=True, reason="selftest drop")), "REFUSE correction_not_carried", "a correction that cannot be carried blocks promotion")
+        c.check(snap(out_a) == held and not stage_dirs(), "refused promotion left all three published files untouched")
         out2 = os.path.join(tmp, "stale")
         os.makedirs(out2)
         with open(os.path.join(out2, "domains_perplexity_2026-10-01_to_2026-10-31.csv"), "w") as fh:
             fh.write("old\n")
-        c.refusal(lambda: run_build(ns_for(pc1, out2)), "REFUSE stale_study_files", "stale study CSV with another name refused")
+        c.refusal(lambda: run_build_t(ns_for(pc1, out2)), "REFUSE stale_study_files", "stale study CSV with another name refused")
         c.check(os.listdir(out2) == ["domains_perplexity_2026-10-01_to_2026-10-31.csv"], "stale refusal wrote nothing")
-        c.check(run_build(ns_for(pc1, os.path.join(tmp, "nodir"), check_only=True)) == 1, "check-only on a missing out-dir exits 1")
+        c.check(run_build_t(ns_for(pc1, os.path.join(tmp, "nodir"), check_only=True)) == 1, "check-only on a missing out-dir exits 1")
 
         # No assert statements in either script.
         c.check(scd._no_assert_in_source(os.path.abspath(__file__)) and scd._no_assert_in_source(os.path.join(HERE, "study_cited_domains.py")), "no assert statement in either script")
@@ -884,10 +1159,10 @@ def selftest():
         scd.ZoneInfo = None
         try:
             ns_z = ns_for(pc1, os.path.join(tmp, "oz"), counted_at=None)
-            c.refusal(lambda: run_build(ns_z), "REFUSE zoneinfo_unavailable", "missing zoneinfo refuses the build, no UTC stamp")
+            c.refusal(lambda: run_build_t(ns_z), "REFUSE zoneinfo_unavailable", "missing zoneinfo refuses the build, no UTC stamp")
         finally:
             scd.ZoneInfo = saved
-        c.refusal(lambda: run_build(ns_for(pc1, out, counted_at="2026-12-01 25:99")), "REFUSE bad_counted_at", "bad --counted-at refused")
+        c.refusal(lambda: run_build_t(ns_for(pc1, out, counted_at="2026-12-01 25:99")), "REFUSE bad_counted_at", "bad --counted-at refused")
         tmp_seen = tmp
     c.check(not os.path.exists(tmp_seen), "selftest removed its temp directory")
 

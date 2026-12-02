@@ -144,7 +144,8 @@ def read_sources(cell):
     Returns dict(urls=[(url, host, domain)], dropped=[token], malformed=[token]).
     domain is UNRESOLVED for a Gemini grounding redirect. A token that does not start
     with http(s):// is dropped; a token whose URL cannot be parsed, has a blank host,
-    a host with no dot, an IP address or another invalid hostname is malformed. Both are
+    a non-numeric or out-of-range port, a host with no dot, an IP address or another
+    invalid hostname is malformed. Both are
     counted by the caller, never silently merged into a domain.
     """
     urls, dropped, malformed = [], [], []
@@ -158,6 +159,7 @@ def read_sources(cell):
         try:
             sp = urlsplit(tok)
             host = sp.hostname
+            sp.port  # urlsplit defers port validation to this access; a bad or out-of-range port raises ValueError
         except ValueError:
             malformed.append(tok)
             continue
@@ -199,6 +201,29 @@ def type_of(domain):
 
 def is_failed(flag):
     return (flag or "").strip().upper().startswith("FAILED")
+
+
+# The recorded failure text is "FAILED: HTTP Error <status>: <reason phrase>", for example
+# "FAILED: HTTP Error 402: Payment Required". The status is the number directly after
+# "HTTP Error"; nothing else in the flag text is a status.
+_HTTP_STATUS_RE = re.compile(r"^FAILED:[ \t]*HTTP Error (\d{3})(?::[^;]*)?$")
+
+
+def http_status(flag):
+    """HTTP status recorded in a FAILED flag as an int, or None when the flag is not exactly
+    'FAILED: HTTP Error <3 digits>' with an optional ': reason' (no semicolon). So
+    'FAILED: HTTP Error 500; request 402' is None (it is not a clean 402 record) and so is
+    '...Error 4020...'; only a clean 'FAILED: HTTP Error 402[: reason]' returns 402."""
+    m = _HTTP_STATUS_RE.match((flag or "").strip())
+    return int(m.group(1)) if m else None
+
+
+_FLAG_SPLIT_RE = re.compile(r"[;,|\s]+")
+
+
+def flag_tokens(flag):
+    """The flags column as a list of complete tokens (split on semicolon, comma, pipe, space)."""
+    return [t for t in _FLAG_SPLIT_RE.split((flag or "").strip()) if t]
 
 
 def safe_cell(v):
@@ -692,6 +717,15 @@ def selftest():
     info = read_sources("https:///x; https://[bad; https://nodot/x; https://a.com/ok; ftp://x.com/y; https://1.2.3.4/z")
     c.check([u[2] for u in info["urls"]] == ["a.com"], "only the valid URL survives")
     c.check(len(info["malformed"]) == 4 and len(info["dropped"]) == 1, "four malformed and one dropped token counted")
+    for bad in ("https://example.com:bad/x", "https://example.com:99999/x", "https://example.com:-1/x"):
+        ib = read_sources(bad + "; https://forbes.com/y")
+        c.check([u[2] for u in ib["urls"]] == ["forbes.com"] and ib["malformed"] == [bad], "bad port is malformed, not a source: %s" % bad.split("/")[2])
+    ip = read_sources("https://example.com:8080/x; https://example.com:/y; https://example.com:443/z")
+    c.check([u[2] for u in ip["urls"]] == ["example.com"] * 3 and not ip["malformed"], "valid, empty and standard ports still count")
+    c.check(http_status("FAILED: HTTP Error 402: Payment Required") == 402 and http_status("FAILED: HTTP Error 402") == 402, "real 402 flag text parses to 402")
+    c.check(http_status("FAILED: HTTP Error 500: Internal Server Error") == 500 and http_status("FAILED: HTTP Error 500; request 402") != 402, "a 402 later in the text is not the HTTP status")
+    c.check(all(http_status(x) is None for x in ("FAILED: HTTP Error 500; request 402", "FAILED: HTTP Error 4020: x", "FAILED: request 402", "FAILED: HTTP Error 402: a; HTTP Error 500", "", "pplx:agent-fast")), "other texts have no HTTP status")
+    c.check(flag_tokens("pplx:agent-fast") == ["pplx:agent-fast"] and "pplx:agent-fast" not in flag_tokens("pplx:agent-fast-v2") and "pplx:agent-fast" in flag_tokens("a; pplx:agent-fast"), "flag tokens match whole values only")
     rr = read_sources("https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc; https://forbes.com/x")
     c.check([u[2] for u in rr["urls"]] == [UNRESOLVED, "forbes.com"], "redirect pattern is unresolved, plain forbes is not")
     c.check(safe_cell("=1+1") == "'=1+1" and safe_cell("+x") == "'+x" and safe_cell("-x") == "'-x" and safe_cell("@x") == "'@x"
