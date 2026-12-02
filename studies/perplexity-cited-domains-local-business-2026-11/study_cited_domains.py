@@ -159,7 +159,9 @@ def read_sources(cell):
         try:
             sp = urlsplit(tok)
             host = sp.hostname
-            sp.port  # urlsplit defers port validation to this access; a bad or out-of-range port raises ValueError
+            port = sp.port  # urlsplit defers port validation to this access; a bad or out-of-range port raises ValueError
+            if port is not None and not 1 <= port <= 65535:
+                raise ValueError("port out of range 1 to 65535")  # urlsplit lets port 0 through
         except ValueError:
             malformed.append(tok)
             continue
@@ -717,7 +719,7 @@ def selftest():
     info = read_sources("https:///x; https://[bad; https://nodot/x; https://a.com/ok; ftp://x.com/y; https://1.2.3.4/z")
     c.check([u[2] for u in info["urls"]] == ["a.com"], "only the valid URL survives")
     c.check(len(info["malformed"]) == 4 and len(info["dropped"]) == 1, "four malformed and one dropped token counted")
-    for bad in ("https://example.com:bad/x", "https://example.com:99999/x", "https://example.com:-1/x"):
+    for bad in ("https://example.com:bad/x", "https://example.com:99999/x", "https://example.com:-1/x", "https://example.com:0/x"):
         ib = read_sources(bad + "; https://forbes.com/y")
         c.check([u[2] for u in ib["urls"]] == ["forbes.com"] and ib["malformed"] == [bad], "bad port is malformed, not a source: %s" % bad.split("/")[2])
     ip = read_sources("https://example.com:8080/x; https://example.com:/y; https://example.com:443/z")

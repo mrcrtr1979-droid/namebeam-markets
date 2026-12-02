@@ -712,6 +712,8 @@ def publish(files, out_dir, replace, reason):
     differing = []
     for name in names:
         p = os.path.join(out_dir, name)
+        if os.path.exists(p) and not os.path.isfile(p):
+            refuse("published_not_a_file", "%s in out-dir exists but is not a regular file" % name)
         if os.path.exists(p) and read_bytes(p) != files[name]:
             differing.append(name)
     if differing and not replace:
@@ -974,7 +976,8 @@ def selftest():
                                 ("https://nodot/x; https://forbes.com/y", "REFUSE malformed_source", "host with no dot refused"),
                                 ("https://.gov/x; https://forbes.com/y", "REFUSE malformed_source", "https://.gov refused"),
                                 ("https://example.com:bad/x; https://forbes.com/y", "REFUSE malformed_source", "non-numeric port refused as malformed"),
-                                ("https://example.com:99999/x; https://forbes.com/y", "REFUSE malformed_source", "out-of-range port refused as malformed")):
+                                ("https://example.com:99999/x; https://forbes.com/y", "REFUSE malformed_source", "out-of-range port refused as malformed"),
+                                ("https://example.com:0/x; https://forbes.com/y", "REFUSE malformed_source", "port 0 refused as malformed")):
             rows_u = sbase()
             for r in rows_u:
                 if r["niche"] == "segment_hvac_atlanta" and r["engine"] == "perplexity":
