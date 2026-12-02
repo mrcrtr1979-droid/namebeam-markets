@@ -145,7 +145,7 @@ def build(corpus, start, end, out_dir):
                 w.writerow([c["city"], c["topic"], c["answers"], TOO_FEW, "", "", ""])
                 continue
             if not c["ranked"]:
-                w.writerow([c["city"], c["topic"], c["answers"], "no classified site", "", "", ""])
+                w.writerow([c["city"], c["topic"], c["answers"], "no site on our hand list", "", "", ""])
             for d, k in c["ranked"]:
                 w.writerow([c["city"], c["topic"], c["answers"], d, scd.type_of(d), k, "%.4f" % (k / c["answers"])])
     for name in ("study_cited_domains_by_city.py", "study_cited_domains.py"):
@@ -196,9 +196,9 @@ def render(res):
     a('<p>A cell is one city and one topic, for example HVAC in Atlanta. From %s to %s, on each of the %d run days, the record collected one Perplexity answer per question, so a cell holds about %d answers for each question in it. We chose the questions. They are not a sample of all searches.</p>'
       % (first, last, res["run_days"], res["run_days"]))
     a('<h2>Most-listed sites eligible to be named, by city and topic</h2>')
-    a('<p>Each cell counts the answers that listed a site at least once, divided by the answers in that cell, %s to %s. Each cell shows up to three of the most-listed sites eligible to be named, which are the sites we could classify as a directory, publisher, review site or government site; individual business websites are counted but not named here. A cell with fewer than %d answers prints \'%s\' and no share.</p>' % (first, last, MIN_CELL, TOO_FEW))
+    a('<p>Each cell counts the answers that listed a site at least once, divided by the answers in that cell, %s to %s. Each cell shows up to three of the most-listed sites eligible to be named, which are the sites we could classify as a directory, publisher, review site or government site; individual business websites are counted but not named here. Sites that are not on our hand list, including individual business sites, can be listed in as many answers as the named sites or more, so the named sites in a cell are not always the most-listed sites in it. A cell with fewer than %d answers prints \'%s\' and no share.</p>' % (first, last, MIN_CELL, TOO_FEW))
     a('<table>')
-    a('<thead><tr><th>City</th><th>Topic</th><th>Questions</th><th>Answers in cell</th><th>Most listed site</th><th>Second</th><th>Third</th></tr></thead>')
+    a('<thead><tr><th>City</th><th>Topic</th><th>Questions</th><th>Answers in cell</th><th>Most-listed eligible site</th><th>Second eligible site</th><th>Third eligible site</th></tr></thead>')
     a('<tbody>')
     for c in cells:
         if not c["printed"]:
@@ -206,7 +206,7 @@ def render(res):
         else:
             cs = ["%s, %d of %d (%s)" % (esc(d), k, c["answers"], pct(k, c["answers"])) for d, k in c["top3"]]
             while len(cs) < 3:
-                cs.append("no classified site" if not cs else "")
+                cs.append("no site on our hand list" if not cs else "")
         a('<tr><td>%s</td><td>%s</td><td>%d</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>'
           % (esc(c["city"]), esc(c["topic"]), c["questions"], c["answers"], cs[0], cs[1], cs[2]))
     a('</tbody>')
@@ -215,7 +215,7 @@ def render(res):
       % (first, last, res["run_days"], res["calendar_days"], res["missing_days"], res["stamp"]))
     a('')
     a('<h2>What the table covers</h2>')
-    a('<p>The %d questions that name a city account for %d of the %d Perplexity answers with a source list, %s to %s. The other %d questions ask about consumer products and name no city, so they are not in this table; the all-questions page covers them.</p>'
+    a('<p>The %d questions that name a city account for %d of the %d Perplexity answers with a source list, %s to %s. The other %d questions ask about consumer products and name no city, so they are not in this table.</p>'
       % (res["city_questions"], res["city_answers"], res["n"], first, last, res["product_questions"]))
     a('<p><a href="cell_counts_perplexity_%s.csv">Cell counts (CSV)</a> | <a href="#limits">Limits</a></p>' % res["window_tag"])
     a('<p>For %s to %s, the CSV lists every site eligible to be named in each cell that has at least %d answers, with its count and share; cells with fewer print \'%s\'. Individual business sites are counted but not named. namebeam.ai, Namebeam\'s own site, is left out of these tables.</p>' % (first, last, MIN_CELL, TOO_FEW))
@@ -228,9 +228,11 @@ def render(res):
     a('<h3>Which engines</h3>')
     a('<p>This page covers Perplexity only. Gemini answers in the same collection list their sources as redirect links from Google, so the collection does not identify the destination sites: %d Gemini answers were redirect-only, %s to %s. Gemini calls also failed with a billing error from %s, which left %d failed rows. No Gemini site share can be computed, and a zero for Gemini would mean unreadable, not none.</p>'
       % (res["gem_redirect"], res["gem_first"], res["gem_last"], res["gem_fail_first"], res["gem_failed"]))
+    lo, hi = min(c["answers"] for c in cells), max(c["answers"] for c in cells)
+    size_txt = "A cell of %d answers" % lo if lo == hi else "A cell of %d to %d answers" % (lo, hi)
     a('<h3>Questions and sample</h3>')
-    a('<p>From %s to %s, on each of the %d run days, the record asked %d fixed questions and collected one Perplexity answer per question. A cell is about %d answers for each question in it, and the %d city questions have %d to %d answers each. We chose the questions. They are not a sample of all searches or all markets, and shares would differ with other questions or other days. A cell of %d to %d answers is small, so read a difference of a few answers between two sites in a cell with care.</p>'
-      % (first, last, res["run_days"], res["all_questions"], res["run_days"], res["city_questions"], res["per_q_min"], res["per_q_max"], (min(c["answers"] for c in cells)), max(c["answers"] for c in cells)))
+    a('<p>From %s to %s, on each of the %d run days, the record asked %d fixed questions and collected one Perplexity answer per question. A cell is about %d answers for each question in it, and the %d city questions have %d to %d answers each. We chose the questions. They are not a sample of all searches or all markets, and shares would differ with other questions or other days. %s is small, so read a difference of a few answers between two sites in a cell with care.</p>'
+      % (first, last, res["run_days"], res["all_questions"], res["run_days"], res["city_questions"], res["per_q_min"], res["per_q_max"], size_txt))
     a('<h3>Run days and the engine setting</h3>')
     a('<p>There are %d run days out of %d calendar days in the window; no run on %s. Perplexity answers come from the Agent API with the fast preset since 2026-09-27, and rows from that setting are all kept. One answer per question per day means a day-to-day change in a share can reflect run-to-run variation. We did not measure that variation for this series.</p>'
       % (res["run_days"], res["calendar_days"], res["missing_days"]))
@@ -239,7 +241,7 @@ def render(res):
     a('<h3>Site types</h3>')
     a('<p>Types come from a hand list built from the sites seen in this window. A site not on the list is not classified and can be a directory or a publisher we did not label. Individual business websites sit in the unclassified remainder and are not named. Listicle and lead-generation sites are counted under directory or publisher by our judgment.</p>')
     a('<h3>Counting rules</h3>')
-    a('<p>A site is counted once per answer however many of its pages appear. Sites are grouped by registrable domain with www removed. Only answers with a non-empty source list count (%d of %d Perplexity answers in the window). The raw source lists stay private under our release policy, so the table cannot be recounted from public rows; the CSV file carries counts only and the method scripts are linked below. Personal injury and family law are one topic, so Denver family law is a Denver cell of its own topic group. CC BY 4.0, credit Namebeam, covers this compilation and its derived columns. Provider answers and search-result rows are outside that license.</p>'
+    a('<p>A site is counted once per answer however many of its pages appear. Sites are grouped by registrable domain with www removed. Only answers with a non-empty source list count (%d of %d Perplexity answers in the window). The raw source lists stay private under our release policy, so the table cannot be recounted from public rows; the CSV file carries counts only and the method scripts are linked below. CC BY 4.0, credit Namebeam, covers this compilation and its derived columns. Provider answers and search-result rows are outside that license.</p>'
       % (res["n"], res["perp_rows"]))
     a('<p>Source: Namebeam citation collection, %s to %s; corpus file sha256 %s. Method scripts: <a href="study_cited_domains_by_city.py">study_cited_domains_by_city.py</a> and <a href="study_cited_domains.py">study_cited_domains.py</a> (counting helpers). Corrections to this page are added and dated, never removed.</p>'
       % (first, last, res["sha"]))
