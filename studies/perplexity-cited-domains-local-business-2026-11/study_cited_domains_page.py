@@ -164,6 +164,8 @@ def render(res):
     a('<p>Perplexity listed a namebeam.ai address in %d of %d answers (%s), on %d of %d run days, %s to %s. Namebeam publishes this record, so this is a count of our own appearances, not an independent signal.</p>' % (res["nb_answers"], n, pct(res["nb_answers"], n), res["nb_days"], res["run_days"], res["first"], res["last"]))
     a('<p><a href="domains_perplexity_%s.csv">Domain counts (CSV)</a> | <a href="segments_perplexity_%s.csv">Question mix (CSV)</a> | <a href="#limits">Limits</a></p>' % (res["window_tag"], res["window_tag"]))
     a('<p class="nb-check" id="nb-check"><a class="btn" href="https://check.namebeam.ai/?utm_source=study&amp;utm_medium=page&amp;utm_content=cited_domains_1201">Check your own city and trade, free</a> <a href="/record/">Record pages, by market</a>.</p>')
+    a('<p>The Namebeam public record is free and the same for everyone. It never takes money, and no payment changes it. The Namebeam Monitor is a separate paid tool for private tracking: <a href="https://namebeam.ai/monitor/?utm_source=study&amp;utm_medium=page&amp;utm_campaign=monitor_from_study_1201">namebeam.ai/monitor/</a>, live 2026-12-01.</p>')
+    a('<p>Source: wall text printed on namebeam.ai/monitor/, read 2026-12-01.</p>')
     a('')
     a('<h2 id="limits">What these counts do not show</h2>')
     a('<p>Window of every figure on this page: %s to %s.</p>' % (res["first"], res["last"]))
