@@ -148,7 +148,7 @@ def build(corpus, start, end, out_dir):
                 w.writerow([c["city"], c["topic"], c["answers"], "no site on our hand list", "", "", ""])
             for d, k in c["ranked"]:
                 w.writerow([c["city"], c["topic"], c["answers"], d, scd.type_of(d), k, "%.4f" % (k / c["answers"])])
-    for name in ("study_cited_domains_by_city.py", "study_cited_domains.py"):
+    for name in ("study_cited_domains_by_city.py", "study_cited_domains_page.py", "study_cited_domains.py"):
         shutil.copyfile(os.path.join(HERE, name), os.path.join(out_dir, name))
     return res
 
@@ -160,6 +160,11 @@ def render(res):
     cells = res["cells"]
     printed = [c for c in cells if c["printed"]]
     few = [c for c in cells if not c["printed"]]
+    csizes = sorted({c["answers"] for c in cells})
+    if len(csizes) == 1 and not few:
+        cells_txt = "All %d cells have %d answers. The table shows up to three listed sites per cell that meet our naming rules." % (len(cells), csizes[0])
+    else:
+        cells_txt = "%d cells have at least %d answers and print their most-listed sites; %d cells have fewer and print no share." % (len(printed), MIN_CELL, len(few))
     L = []
     a = L.append
     title = "Which websites did Perplexity list as sources in each city, by topic, %s to %s?" % (first, last)
@@ -191,8 +196,8 @@ def render(res):
     a('<main>')
     a('<div class="pv-wrap">')
     a('<h1>%s</h1>' % esc(title))
-    a('<p>We counted the websites Perplexity listed as sources in %d answers to %d fixed questions that name a city, %s to %s, and split the counts by city and topic. There are %d cities and %d city and topic cells. %d cells have at least %d answers and print their most-listed sites; %d cells have fewer and print no share. All counts are Perplexity only. Gemini, the other engine in this collection, lists its sources as redirect links that do not name the site (see limits).</p>'
-      % (res["city_answers"], res["city_questions"], first, last, len(res["cities"]), len(cells), len(printed), MIN_CELL, len(few)))
+    a('<p>We counted the websites Perplexity listed as sources in %d answers to %d fixed questions that name a city, %s to %s, and split the counts by city and topic. There are %d cities and %d city and topic cells. %s All counts are Perplexity only. Gemini, the other engine in this collection, lists its sources as redirect links that do not name the site (see limits).</p>'
+      % (res["city_answers"], res["city_questions"], first, last, len(res["cities"]), len(cells), cells_txt))
     a('<p>A cell is one city and one topic, for example HVAC in Atlanta. From %s to %s, on each of the %d run days, the record collected one Perplexity answer per question, so a cell holds about %d answers for each question in it. We chose the questions. They are not a sample of all searches.</p>'
       % (first, last, res["run_days"], res["run_days"]))
     a('<h2>Most-listed sites eligible to be named, by city and topic</h2>')
@@ -220,30 +225,34 @@ def render(res):
     a('<p><a href="cell_counts_perplexity_%s.csv">Cell counts (CSV)</a> | <a href="#limits">Limits</a></p>' % res["window_tag"])
     a('<p>For %s to %s, the CSV lists every site eligible to be named in each cell that has at least %d answers, with its count and share; cells with fewer print \'%s\'. Individual business sites are counted but not named. namebeam.ai, Namebeam\'s own site, is left out of these tables.</p>' % (first, last, MIN_CELL, TOO_FEW))
     a('<p class="nb-check" id="nb-check"><a class="btn" href="https://check.namebeam.ai/?utm_source=study&amp;utm_medium=page&amp;utm_content=city_sites_1202">Check your own city and trade, free</a> <a href="/record/">Record pages, by market</a>.</p>')
-    a('<p>The Namebeam public record is free and the same for everyone. It never takes money, and no payment changes it. The Namebeam Monitor is a separate paid tool for private tracking: <a href="https://namebeam.ai/monitor/?utm_source=study&amp;utm_medium=page&amp;utm_campaign=monitor_from_city_study_1202">namebeam.ai/monitor/</a>, live 2026-12-01.</p>')
-    a('<p>Source: wall text printed on namebeam.ai/monitor/, read 2026-12-01.</p>')
+    a('<p>The Namebeam public record is free and the same for everyone. It never takes money, and no payment changes it. The separate Namebeam Monitor is planned as a paid tool for private tracking. <a href="https://namebeam.ai/monitor/?utm_source=study&amp;utm_medium=page&amp;utm_campaign=monitor_from_city_study_1202">Join the Monitor waitlist</a>.</p>')
+    a('<p>Source: the Monitor waitlist page at namebeam.ai/monitor/, read 2026-12-02 3:20AM CT.</p>')
     a('')
     a('<h2 id="limits">What these counts do not show</h2>')
     a('<p>Window of every figure on this page: %s to %s.</p>' % (first, last))
     a('<h3>Which engines</h3>')
-    a('<p>This page covers Perplexity only. Gemini answers in the same collection list their sources as redirect links from Google, so the collection does not identify the destination sites: %d Gemini answers were redirect-only, %s to %s. Gemini calls also failed with a billing error from %s, which left %d failed rows. No Gemini site share can be computed, and a zero for Gemini would mean unreadable, not none.</p>'
+    a('<p>This page covers Perplexity only. Gemini answers in the same collection list their sources as redirect links from Google, so the collection does not identify the destination sites: %d Gemini answers were redirect-only, %s to %s. Gemini calls also returned HTTP 402 (Payment Required) from %s, which left %d failed rows. No Gemini site share can be computed, and a zero for Gemini would mean unreadable, not none.</p>'
       % (res["gem_redirect"], res["gem_first"], res["gem_last"], res["gem_fail_first"], res["gem_failed"]))
     lo, hi = min(c["answers"] for c in cells), max(c["answers"] for c in cells)
     size_txt = "A cell of %d answers" % lo if lo == hi else "A cell of %d to %d answers" % (lo, hi)
+    if res["per_q_min"] == res["per_q_max"]:
+        q_txt = "Each city question has %d answers." % res["per_q_min"]
+    else:
+        q_txt = "A cell is about %d answers for each question in it, and the %d city questions have %d to %d answers each." % (res["run_days"], res["city_questions"], res["per_q_min"], res["per_q_max"])
     a('<h3>Questions and sample</h3>')
-    a('<p>From %s to %s, on each of the %d run days, the record asked %d fixed questions and collected one Perplexity answer per question. A cell is about %d answers for each question in it, and the %d city questions have %d to %d answers each. We chose the questions. They are not a sample of all searches or all markets, and shares would differ with other questions or other days. %s is small, so read a difference of a few answers between two sites in a cell with care.</p>'
-      % (first, last, res["run_days"], res["all_questions"], res["run_days"], res["city_questions"], res["per_q_min"], res["per_q_max"], size_txt))
+    a('<p>From %s to %s, on each of the %d run days, the record asked %d fixed questions and collected one Perplexity answer per question. %s We chose the questions. They are not a sample of all searches or all markets, and shares would differ with other questions or other days. %s is small, so read a difference of a few answers between two sites in a cell with care.</p>'
+      % (first, last, res["run_days"], res["all_questions"], q_txt, size_txt))
     a('<h3>Run days and the engine setting</h3>')
     a('<p>There are %d run days out of %d calendar days in the window; no run on %s. Perplexity answers come from the Agent API with the fast preset since 2026-09-27, and rows from that setting are all kept. One answer per question per day means a day-to-day change in a share can reflect run-to-run variation. We did not measure that variation for this series.</p>'
       % (res["run_days"], res["calendar_days"], res["missing_days"]))
     a('<h3>What "listed as a source" means</h3>')
     a('<p>The count is of sites returned in the answer\'s source list. We did not test which of them the answer text quotes or links. A listing does not show that the site influenced the answer, that a person visited it, or that its owner paid for or asked for the listing. Nothing here rates a site or a business.</p>')
     a('<h3>Site types</h3>')
-    a('<p>Types come from a hand list built from the sites seen in this window. A site not on the list is not classified and can be a directory or a publisher we did not label. Individual business websites sit in the unclassified remainder and are not named. Listicle and lead-generation sites are counted under directory or publisher by our judgment.</p>')
+    a('<p>Types come from a hand list built from the sites seen in this window. A site not on the list is not classified and can be a directory or a publisher we did not label. Individual business websites sit in the unclassified remainder and are not named. We classify some listicle and lead-generation sites on our hand list as directories or publishers.</p>')
     a('<h3>Counting rules</h3>')
     a('<p>A site is counted once per answer however many of its pages appear. Sites are grouped by registrable domain with www removed. Only answers with a non-empty source list count (%d of %d Perplexity answers in the window). The raw source lists stay private under our release policy, so the table cannot be recounted from public rows; the CSV file carries counts only and the method scripts are linked below. CC BY 4.0, credit Namebeam, covers this compilation and its derived columns. Provider answers and search-result rows are outside that license.</p>'
       % (res["n"], res["perp_rows"]))
-    a('<p>Source: Namebeam citation collection, %s to %s; corpus file sha256 %s. Method scripts: <a href="study_cited_domains_by_city.py">study_cited_domains_by_city.py</a> and <a href="study_cited_domains.py">study_cited_domains.py</a> (counting helpers). Corrections to this page are added and dated, never removed.</p>'
+    a('<p>Source: Namebeam citation collection, %s to %s; corpus file sha256 %s. Method scripts: <a href="study_cited_domains_by_city.py">study_cited_domains_by_city.py</a>, <a href="study_cited_domains_page.py">study_cited_domains_page.py</a> (shared page helpers) and <a href="study_cited_domains.py">study_cited_domains.py</a> (counting helpers). Corrections to this page are added and dated, never removed.</p>'
       % (first, last, res["sha"]))
     a('</div>')
     a('</main>')
