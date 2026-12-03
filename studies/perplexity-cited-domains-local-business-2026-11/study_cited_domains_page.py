@@ -74,7 +74,11 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True  # importing the helper must not drop a __pycache__ into the study folder
-_spec = importlib.util.spec_from_file_location("scd", os.path.join(HERE, "study_cited_domains.py"))
+_helper_path = os.path.join(HERE, "study_cited_domains.py")
+if not os.path.isfile(_helper_path):
+    sys.stderr.write("REFUSE linked_script_missing: " + _helper_path + " is not next to this script, so nothing was built or written\n")
+    sys.exit(1)
+_spec = importlib.util.spec_from_file_location("scd", _helper_path)
 scd = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(scd)
 refuse = scd.refuse
