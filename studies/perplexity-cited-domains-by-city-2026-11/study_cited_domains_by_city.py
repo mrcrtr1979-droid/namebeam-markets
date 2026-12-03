@@ -16,7 +16,10 @@ compared byte for byte with --out-dir (--check-only), and replaced only with
 --replace-published --reason, all or none, with every original restored on a failure.
 Dated correction lines in the published index.html are carried into the rebuilt page.
 The three linked scripts are committed files in the study folder; this builder never
-copies them, and refuses when they are missing from --out-dir.
+copies them, and refuses when they are missing from --out-dir or are not byte-identical
+to the scripts that are running. --expect-corpus-sha256 and --expect-no-run-days (a comma list
+of the days with no run, or none) are required, so a changed corpus or a deleted run day
+refuses by name.
 
 Run from any working directory with absolute quoted paths; there are no defaults:
 
@@ -24,6 +27,7 @@ Run from any working directory with absolute quoted paths; there are no defaults
   python3 -I "$STUDY/study_cited_domains_by_city.py" --selftest
   python3 -I "$STUDY/study_cited_domains_by_city.py" --corpus "/path/to/citation_corpus.csv" \\
       --expect-corpus-sha256 "<64 hex of the pinned corpus snapshot>" \\
+      --expect-no-run-days 2026-11-23,2026-11-25 \\
       --start 2026-11-01 --end 2026-11-30 --out-dir "$STUDY" \\
       --counted-at "2026-12-02 07:37" --monitor-waitlist-read "2026-12-02 3:20AM CT" --check-only
 
@@ -36,6 +40,7 @@ import datetime
 import importlib.util
 import os
 import re
+import shutil
 import sys
 import tempfile
 
@@ -147,7 +152,7 @@ def analyze(corpus, start, end, expect_sha=None, roster=None):
     per_q = sorted(k for q, k in m["segs"] if q in city_qs)
     return {
         "n": m["n"], "first": m["first"], "last": m["last"], "run_days": m["run_days"], "calendar_days": m["calendar_days"],
-        "missing_days": m["missing_days"], "cells": table, "cities": sorted({k[0] for k in cells}),
+        "missing_days": m["missing_days"], "missing_day_list": m["missing_day_list"], "cells": table, "cities": sorted({k[0] for k in cells}),
         "city_answers": sum(len(c["answers"]) for c in cells.values()), "city_questions": len(city_qs),
         "all_questions": m["segments"], "product_questions": m["segments"] - len(city_qs),
         "per_q_min": per_q[0], "per_q_max": per_q[-1], "sha": m["sha"], "perp_rows": m["perp_rows"],
@@ -298,6 +303,12 @@ def run_build(a, roster=None):
         refuse("missing_flag", "--monitor-waitlist-read \"YYYY-MM-DD H:MMAM CT\" is required: the page prints the time someone read the Monitor waitlist page, which a script cannot verify")
     if not READ_STAMP_RE.match(a.monitor_waitlist_read):
         refuse("bad_monitor_read", "--monitor-waitlist-read %r is not 'YYYY-MM-DD H:MMAM CT'" % a.monitor_waitlist_read)
+    try:
+        read_at = datetime.datetime.strptime(a.monitor_waitlist_read[:-3], "%Y-%m-%d %I:%M%p")
+    except ValueError:
+        refuse("bad_monitor_read", "--monitor-waitlist-read %r is not a real date and time" % a.monitor_waitlist_read)
+    if read_at.strftime("%Y-%m-%d %H:%M") > scd.now_ct()[:16]:
+        refuse("date_in_future", "--monitor-waitlist-read %s is after the Central clock now" % a.monitor_waitlist_read)
     if a.replace_published and not (a.reason or "").strip():
         refuse("reason_required", "--replace-published needs --reason \"<text>\"")
     if a.reason and not a.replace_published:
@@ -311,6 +322,10 @@ def run_build(a, roster=None):
     missing = [n for n in LINKED_SCRIPTS if not os.path.isfile(os.path.join(out_dir, n))]
     if missing:
         refuse("linked_script_missing", "the page links %s, which %s not in %s" % (", ".join(missing), "is" if len(missing) == 1 else "are", out_dir))
+    # The linked scripts must be the very scripts running now: an empty placeholder or an older copy cannot reproduce the page.
+    differ = [n for n in LINKED_SCRIPTS if scdp.sha(scdp.read_bytes(os.path.join(out_dir, n))) != scdp.sha(scdp.read_bytes(os.path.join(HERE, n)))]
+    if differ:
+        refuse("linked_script_mismatch", "%s in out-dir %s not byte-identical to the script that is running" % (", ".join(differ), "is" if len(differ) == 1 else "are"))
     if a.counted_at:
         stamp = scdp.parse_stamp(a.counted_at)
     elif a.check_only:
@@ -318,14 +333,21 @@ def run_build(a, roster=None):
         m = re.search(r"Counted (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) CT by", scdp.read_bytes(idx).decode("utf-8", "replace")) if os.path.exists(idx) else None
         if not m:
             refuse("counted_at_required", "--check-only needs --counted-at when the out-dir has no index.html with a Counted stamp")
-        stamp = m.group(1)
+        stamp = scdp.parse_stamp(m.group(1))
     else:
         stamp = scd.now_ct().replace(" CT", "")
     res, files = build_files(a.corpus, a.start, a.end, stamp, a.monitor_waitlist_read, a.expect_corpus_sha256, roster)
+    if getattr(a, "expect_no_run_days", None) is not None:
+        want = [] if a.expect_no_run_days.strip().lower() == "none" else sorted(x.strip() for x in a.expect_no_run_days.split(",") if x.strip())
+        if want != sorted(res["missing_day_list"]):
+            refuse("no_run_days_mismatch", "the data has no run on %s but --expect-no-run-days says %s" % (", ".join(res["missing_day_list"]) or "no day", ", ".join(want) or "none"))
     built = dict(files)
     old_idx = os.path.join(out_dir, "index.html")
+    expected_old = {}
     if os.path.exists(old_idx):  # dated corrections in the published page are carried into the rebuilt page (read only)
-        built["index.html"], copied, found = scdp.carry_corrections(built["index.html"], scdp.read_bytes(old_idx))
+        old_bytes = scdp.read_bytes(old_idx)
+        expected_old["index.html"] = scdp.sha(old_bytes)
+        built["index.html"], copied, found = scdp.carry_corrections(built["index.html"], old_bytes)
         if found or a.replace_published:
             print("dated corrections in the published page: %d, copied into the new page: %d; rule: %s" % (found, copied, scdp.CORRECTION_RULE))
     if a.check_only:
@@ -333,7 +355,7 @@ def run_build(a, roster=None):
             print("MISSING out-dir %s" % out_dir)
             return 1
         return scdp.check_only(built, out_dir)
-    wrote = scdp.publish(built, out_dir, a.replace_published, (a.reason or "").strip())
+    wrote = scdp.publish(built, out_dir, a.replace_published, (a.reason or "").strip(), expected_old)
     pr = sum(1 for c in res["cells"] if c["printed"])
     print("wrote %s answers %d cells %d printed %d too_few %d run_days %d files %s" % (
         out_dir, res["n"], len(res["cells"]), pr, len(res["cells"]) - pr, res["run_days"], ",".join(wrote) if wrote else "none"))
@@ -409,8 +431,7 @@ def selftest():
         out = os.path.join(tmp, "study")
         os.makedirs(out)
         for name in LINKED_SCRIPTS:
-            with open(os.path.join(out, name), "wb") as fh:
-                fh.write(b"# linked script placeholder\n")
+            shutil.copyfile(os.path.join(HERE, name), os.path.join(out, name))
         good = corpus(scdp.sbase(days21, qs))
         c.check(run_build(_ns(good, out), qs) == 0 and len(os.listdir(out)) == 5, "a fresh build writes index.html and one cell csv beside the scripts")
         c.check(run_build(_ns(good, out, check_only=True), qs) == 0, "check-only is identical right after a build")
@@ -432,6 +453,13 @@ def selftest():
         os.remove(os.path.join(out, "cell_counts_perplexity_2026-10-01_to_2026-10-02.csv"))
         os.remove(os.path.join(out, "study_cited_domains.py"))
         c.refusal(lambda: run_build(_ns(good, out), qs), "linked_script_missing", "a missing linked script refuses")
+        with open(os.path.join(out, "study_cited_domains.py"), "wb") as fh:
+            fh.write(b"# linked script placeholder\n")
+        c.refusal(lambda: run_build(_ns(good, out), qs), "linked_script_mismatch", "an empty placeholder in place of a linked script refuses")
+        shutil.copyfile(os.path.join(HERE, "study_cited_domains.py"), os.path.join(out, "study_cited_domains.py"))
+        c.refusal(lambda: run_build(_ns(good, out, monitor_waitlist_read="2099-01-01 3:20AM CT"), qs), "date_in_future", "a future Monitor read time refuses")
+        c.refusal(lambda: run_build(_ns(good, out, monitor_waitlist_read="2026-13-45 3:20AM CT"), qs), "bad_monitor_read", "an impossible Monitor read date refuses")
+        c.refusal(lambda: run_build(_ns(good, out, expect_no_run_days="2026-11-03"), qs), "no_run_days_mismatch", "a wrong list of no-run days refuses")
         c.refusal(lambda: run_build(_ns(good, out, monitor_waitlist_read=None), qs), "missing_flag", "the monitor read time is required")
         c.refusal(lambda: run_build(_ns(good, out, monitor_waitlist_read="yesterday"), qs), "bad_monitor_read", "the monitor read time has a fixed form")
         c.refusal(lambda: run_build(_ns(good, out, check_only=True, replace_published=True, reason="x"), qs), "conflicting_flags", "check-only and replace conflict")
@@ -440,8 +468,7 @@ def selftest():
         out2 = os.path.join(tmp, "study2")
         os.makedirs(os.path.join(out2, "index.html"))
         for name in LINKED_SCRIPTS:
-            with open(os.path.join(out2, name), "wb") as fh:
-                fh.write(b"# linked script placeholder\n")
+            shutil.copyfile(os.path.join(HERE, name), os.path.join(out2, name))
         c.refusal(lambda: run_build(_ns(good, out2, replace_published=True, reason="selftest"), qs), "published_not_a_file", "a directory in place of index.html refuses")
     for path in (os.path.join(HERE, "study_cited_domains_by_city.py"),):
         with open(path, encoding="utf-8") as fh:
@@ -460,6 +487,7 @@ def main(argv):
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--corpus", help="path to citation_corpus.csv (required)")
     ap.add_argument("--expect-corpus-sha256", help="refuse unless the corpus bytes hash to this value (pins the snapshot)")
+    ap.add_argument("--expect-no-run-days", help="comma list of the run days that had no run (the page prints them), or none; the build refuses if the data differs (required)")
     ap.add_argument("--start", help="first run day, YYYY-MM-DD; must equal the first run day in the data (required)")
     ap.add_argument("--end", help="last run day or the day after it, YYYY-MM-DD (required)")
     ap.add_argument("--out-dir", help="the study folder: index.html, the cell csv and the three linked scripts (required)")
@@ -471,7 +499,7 @@ def main(argv):
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
-    for name in ("corpus", "start", "end", "out_dir"):
+    for name in ("corpus", "start", "end", "out_dir", "expect_corpus_sha256", "expect_no_run_days"):
         if not getattr(a, name):
             ap.error("--%s is required" % name.replace("_", "-"))
     return run_build(a)

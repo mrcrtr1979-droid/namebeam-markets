@@ -20,6 +20,7 @@ no defaults that depend on the current directory:
 
   # Rebuild the published page and prove it is unchanged (exit 0 identical, 1 not):
   python3 -I "$STUDY/study_cited_domains_page.py" --corpus "/path/to/citation_corpus.csv" \
+      --expect-corpus-sha256 "<64 hex of the pinned corpus snapshot>" --expect-no-run-days 2026-11-23,2026-11-25 \
       --start 2026-11-01 --end 2026-11-30 --out-dir "$STUDY" \
       --counted-at "2026-12-01 22:40" --monitor-live-read 2026-12-01 --wall-read 2026-12-01 \
       --check-only
@@ -179,6 +180,10 @@ def city_key(niche, markets):
     return rest
 
 
+# The selftest turns this off for small fixtures that have no Gemini rows; real builds leave it on.
+REQUIRE_GEMINI = True
+
+
 def analyze(corpus, start, end, roster=None):
     """Read the corpus once, enforce row integrity, return the model for the page.
 
@@ -214,6 +219,16 @@ def analyze(corpus, start, end, roster=None):
     kept = [r for r in pw if not scd.is_failed(r["flags"])]
     if not kept:
         refuse("empty_window", "no kept Perplexity rows between %s and %s" % (start, end))
+    if REQUIRE_GEMINI and not gem:
+        refuse("gemini_rows_missing", "no Gemini rows between %s and %s; the page states what Gemini returned, and a renamed or missing engine would drop those checks" % (start, end))
+    # check_id names the question: one non-blank id per question slug and one slug per id, both engines.
+    id_of, slug_of = {}, {}
+    for r in kept + gem:
+        cid = r["check_id"].strip()
+        if not cid:
+            refuse("check_id_blank", "corpus line %d has a blank check_id" % r["_line"])
+        if id_of.setdefault(r["_niche"], cid) != cid or slug_of.setdefault(cid, r["_niche"]) != r["_niche"]:
+            refuse("check_id_mismatch", "corpus line %d: check_id %s and question %s are not one-to-one across the window" % (r["_line"], cid, r["_niche"]))
 
     # One kept answer per (date, question); the question set comes from the data.
     keys = collections.Counter((r["_day"], r["_niche"]) for r in kept)
@@ -362,6 +377,7 @@ def analyze(corpus, start, end, roster=None):
         "top_listed": top_listed, "groups": groups, "segment_mix": "; ".join(seg_mix_parts),
         "run_days": len(run_days), "calendar_days": len(allday),
         "missing_days": (missing_days[0] if len(missing_days) == 1 else ", ".join(missing_days[:-1]) + " or " + missing_days[-1]) if missing_days else "none",
+        "missing_day_list": list(missing_days),
         "nb_answers": nb_answers, "nb_days": len(nb_days),
         "window_tag": "%s_to_%s" % (first, last), "sha": sha, "perp_rows": len(kept), "empty": empty,
         "preset_since": preset_since,
@@ -416,7 +432,11 @@ def render(res):
     else:
         listed_clause = "Perplexity returned a source list for %d of its %d answers" % (n, res["perp_rows"])
     if top:
-        most = "The most often listed site was %s, in %d of %d answers (%s)." % (esc(top[0][0]), top[0][1], n, pct(top[0][1], n))
+        overall = res["domain_rows"][0] if res["domain_rows"] else None
+        if overall is not None and (overall[0] != top[0][0] and overall[1] > top[0][1]):
+            most = "The most often listed site that could be named was %s, in %d of %d answers (%s)." % (esc(top[0][0]), top[0][1], n, pct(top[0][1], n))
+        else:
+            most = "The most often listed site was %s, in %d of %d answers (%s)." % (esc(top[0][0]), top[0][1], n, pct(top[0][1], n))
     else:
         most = "No site in this window could be classified as a directory, publisher, review site or government site, so none is named."
     gem_intro = " Gemini, the other engine in this collection, lists its sources as redirect links that do not name the site (see limits)." if res["gem_redirect"] else ""
@@ -555,9 +575,12 @@ def read_bytes(path):
 
 def parse_day(value, what):
     try:
-        return datetime.date.fromisoformat(value).isoformat()
+        day = datetime.date.fromisoformat(value).isoformat()
     except (TypeError, ValueError):
         refuse("bad_date_argument", "%s %r is not YYYY-MM-DD" % (what, value))
+    if day > scd.now_ct()[:10]:
+        refuse("date_in_future", "%s %s is after today's date on the Central clock" % (what, day))
+    return day
 
 
 def parse_stamp(value):
@@ -567,6 +590,8 @@ def parse_stamp(value):
         datetime.datetime.strptime(value, "%Y-%m-%d %H:%M")
     except ValueError:
         refuse("bad_counted_at", "--counted-at %r is not a real time" % value)
+    if value > scd.now_ct()[:16]:
+        refuse("date_in_future", "--counted-at %s is after the Central clock now" % value)
     return value
 
 
@@ -579,7 +604,7 @@ def stale_files(out_dir, names):
     if not os.path.isdir(out_dir):
         return []
     return sorted(f for f in os.listdir(out_dir)
-                  if f.startswith(STALE_PREFIXES) and f.endswith(".csv") and f not in names)
+                  if f.lower().startswith(STALE_PREFIXES) and f.lower().endswith(".csv") and f not in names)
 
 
 # Dated corrections. The page says "Corrections to this page are added and dated, never
@@ -598,17 +623,34 @@ _CORRECTION_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\b[ :,.\-]*correction\b", re.I)
 _PAGE_END = "</div>\n</main>"
 
 
+def _norm_raw(raw):
+    """The element html with whitespace collapsed: two lines with equal text but different links differ."""
+    return " ".join(raw.split())
+
+
 def _plain(inner):
     return " ".join(html.unescape(re.sub(r"<[^>]*>", " ", inner)).split())
 
 
+_LOOSE_RE = re.compile(r"\d{4}-\d{2}-\d{2}\b[ :,.\-]*correction\b", re.I)
+_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+
+
 def correction_lines(page_text):
-    """[(raw element html, normalized text)] for every dated correction line in a page."""
+    """[(raw element html, normalized text)] for every dated correction line in a page.
+    Refuses when a dated correction hides in an HTML comment or sits outside a <p> or <li>,
+    because such a line would be dropped or revived without anyone noticing."""
+    for cm in _COMMENT_RE.finditer(page_text):
+        if _LOOSE_RE.search(_plain(cm.group(0)[4:-3])):
+            refuse("correction_in_comment", "a dated correction sits inside an HTML comment; remove the comment or make it a visible <p> or <li> line")
+    live = _COMMENT_RE.sub("", page_text)
     out = []
-    for m in _ELEMENT_RE.finditer(page_text):
+    for m in _ELEMENT_RE.finditer(live):
         txt = _plain(m.group(2))
         if _CORRECTION_RE.match(txt):
             out.append((m.group(0), txt))
+    if len(_LOOSE_RE.findall(_plain(live))) != len(out):
+        refuse("correction_outside_element", "a dated correction is not a plain <p> or <li> line (for example it sits in a <div>, a table cell or nested markup), so a rebuild could not carry it")
     return out
 
 
@@ -619,8 +661,8 @@ def carry_corrections(new_bytes, old_bytes):
     if not old:
         return new_bytes, 0, 0
     page = new_bytes.decode("utf-8")
-    have = {t for _, t in correction_lines(page)}
-    missing = [(raw, t) for raw, t in old if t not in have]
+    have = {_norm_raw(raw) for raw, _ in correction_lines(page)}
+    missing = [(raw, t) for raw, t in old if _norm_raw(raw) not in have]
     if missing:
         paras = [raw for raw, _ in missing if not raw.lower().startswith("<li")]
         items = [raw for raw, _ in missing if raw.lower().startswith("<li")]
@@ -632,14 +674,14 @@ def carry_corrections(new_bytes, old_bytes):
         out = page.encode("ascii")
     except UnicodeEncodeError:
         refuse("correction_not_carried", "a dated correction line holds non-ASCII text; the page must stay ASCII, so the replacement is refused")
-    still = {t for _, t in correction_lines(out.decode("ascii"))}
-    lost = [t for _, t in old if t not in still]
+    still = {_norm_raw(raw) for raw, _ in correction_lines(out.decode("ascii"))}
+    lost = [t for raw, t in old if _norm_raw(raw) not in still]
     if lost:
         refuse("correction_not_carried", "dated correction line not present in the new page: %s" % lost[0][:60])
     return out, len(missing), len(old)
 
 
-def promote(files, names, todo, out_dir):
+def promote(files, names, todo, out_dir, expected_old=None):
     """Stage the complete set in a fresh sibling directory, verify it, back up the originals,
     then os.replace each changed file in one pass; on any failure restore the originals from
     the staging backup. Returns the names written."""
@@ -677,6 +719,8 @@ def promote(files, names, todo, out_dir):
                 if read_bytes(os.path.join(bak, name)) != data:
                     refuse("stage_verify_failed", "backup of %s does not match the original" % name)
                 originals[name] = sha(data)
+                if expected_old and name in expected_old and expected_old[name] != originals[name]:
+                    refuse("published_changed_during_build", "%s in out-dir changed after its dated corrections were read (read sha256 %s, now %s); nothing was replaced; rebuild" % (name, expected_old[name], originals[name]))
         os.makedirs(out_dir, exist_ok=True)
         done = []
         try:
@@ -695,6 +739,9 @@ def promote(files, names, todo, out_dir):
                 except OSError as e2:
                     problems.append("%s: %s" % (name, e2))
             ok = [n for n in done if n in originals and os.path.exists(os.path.join(out_dir, n)) and sha(read_bytes(os.path.join(out_dir, n))) == originals[n]]
+            for n in done:
+                if n in originals and n not in ok:
+                    problems.append("%s: restored bytes do not match the original sha256 %s" % (n, originals[n]))
             for n in ok:
                 print("  rollback verified: %s is back to its original sha256 %s" % (n, originals[n]))
             if created_dir:
@@ -714,7 +761,7 @@ def promote(files, names, todo, out_dir):
             shutil.rmtree(stage, ignore_errors=True)
 
 
-def publish(files, out_dir, replace, reason):
+def publish(files, out_dir, replace, reason, expected_old=None):
     """Compare against the out-dir, refuse or replace; all three files or none (see promote)."""
     names = sorted(files)
     stale = stale_files(out_dir, names)
@@ -723,7 +770,7 @@ def publish(files, out_dir, replace, reason):
     differing = []
     for name in names:
         p = os.path.join(out_dir, name)
-        if os.path.exists(p) and not os.path.isfile(p):
+        if os.path.lexists(p) and not os.path.isfile(p):
             refuse("published_not_a_file", "%s in out-dir exists but is not a regular file" % name)
         if os.path.exists(p) and read_bytes(p) != files[name]:
             differing.append(name)
@@ -737,7 +784,7 @@ def publish(files, out_dir, replace, reason):
     if not todo:
         print("outputs identical to the files in %s; nothing written" % out_dir)
         return []
-    return promote(files, names, todo, out_dir)
+    return promote(files, names, todo, out_dir, expected_old)
 
 
 def check_only(files, out_dir):
@@ -749,6 +796,8 @@ def check_only(files, out_dir):
         ok = False
     for name in names:
         p = os.path.join(out_dir, name)
+        if os.path.lexists(p) and not os.path.isfile(p):
+            refuse("published_not_a_file", "%s in out-dir exists but is not a regular file (a directory or a dangling link)" % name)
         if not os.path.exists(p):
             print("MISSING %s" % name)
             ok = False
@@ -783,19 +832,30 @@ def run_build(a, roster=None):
         m = re.search(r"Counted (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) CT by", read_bytes(idx).decode("utf-8", "replace")) if os.path.exists(idx) else None
         if not m:
             refuse("counted_at_required", "--check-only needs --counted-at when the out-dir has no index.html with a Counted stamp")
-        stamp = m.group(1)
+        stamp = parse_stamp(m.group(1))
     else:
         stamp = scd.now_ct().replace(" CT", "")
     with tempfile.TemporaryDirectory(prefix="study_page_build_") as tmp:
         res, files = build_files(a.corpus, a.start, a.end, stamp, monitor, wall, roster)
+        pin = getattr(a, "expect_corpus_sha256", None)
+        if pin and res["sha"] != pin.strip().lower():
+            refuse("corpus_sha_mismatch", "corpus sha256 is %s but --expect-corpus-sha256 is %s" % (res["sha"], pin.strip().lower()))
+        nrd = getattr(a, "expect_no_run_days", None)
+        if nrd is not None:
+            want = [] if nrd.strip().lower() == "none" else sorted(x.strip() for x in nrd.split(",") if x.strip())
+            if want != sorted(res["missing_day_list"]):
+                refuse("no_run_days_mismatch", "the data has no run on %s but --expect-no-run-days says %s" % (", ".join(res["missing_day_list"]) or "no day", ", ".join(want) or "none"))
         built = {}
         for name, data in files.items():  # build all three in the temp dir first
             with open(os.path.join(tmp, name), "wb") as fh:
                 fh.write(data)
             built[name] = read_bytes(os.path.join(tmp, name))
         old_idx = os.path.join(out_dir, "index.html")
+        expected_old = {}
         if os.path.exists(old_idx):  # dated corrections in the published page are carried into the rebuilt page (read only)
-            built["index.html"], copied, found = carry_corrections(built["index.html"], read_bytes(old_idx))
+            old_bytes = read_bytes(old_idx)
+            expected_old["index.html"] = sha(old_bytes)
+            built["index.html"], copied, found = carry_corrections(built["index.html"], old_bytes)
             if found or a.replace_published:
                 print("dated corrections in the published page: %d, copied into the new page: %d; rule: %s" % (found, copied, CORRECTION_RULE))
         if a.check_only:
@@ -803,7 +863,7 @@ def run_build(a, roster=None):
                 print("MISSING out-dir %s" % out_dir)
                 return 1
             return check_only(built, out_dir)
-        wrote = publish(built, out_dir, a.replace_published, (a.reason or "").strip())
+        wrote = publish(built, out_dir, a.replace_published, (a.reason or "").strip(), expected_old)
     print("wrote %s answers %d domains %d run_days %d files %s" % (out_dir, res["n"], len(res["cite"]), res["run_days"], ",".join(wrote) if wrote else "none"))
     return 0
 
@@ -822,7 +882,7 @@ QSRC = {
 
 
 def srow(d, niche, eng, src, flags="", variant="1", run="1", market=""):
-    return dict(zip(SCOLS, [d, "CIT-1", "", niche, market, eng, variant, run, "false", "", src, "api", flags]))
+    return dict(zip(SCOLS, [d, "CIT-" + hashlib.sha1(niche.encode("ascii", "replace")).hexdigest()[:6], "", niche, market, eng, variant, run, "false", "", src, "api", flags]))
 
 
 def sbase(days=("2026-11-01", "2026-11-02"), niches=QS, gemini=True):
@@ -845,6 +905,8 @@ def swrite(path, rows, crlf=False, bom=False):
 
 
 def selftest():
+    global REQUIRE_GEMINI
+    REQUIRE_GEMINI = False  # small fixtures have no Gemini rows; one case below turns it back on
     c = scd.Checks()
     STAMP, LIVE = "2026-12-01 22:40", "2026-12-01"
     with tempfile.TemporaryDirectory(prefix="study_page_selftest_") as tmp:
@@ -1185,6 +1247,49 @@ def selftest():
         finally:
             scd.ZoneInfo = saved
         c.refusal(lambda: run_build_t(ns_for(pc1, out, counted_at="2026-12-01 25:99")), "REFUSE bad_counted_at", "bad --counted-at refused")
+        # Counter J1203-13 round 2 controls.
+        REQUIRE_GEMINI = True
+        try:
+            c.refusal(lambda: build(sbase(gemini=False)), "gemini_rows_missing", "a window with no Gemini rows refuses (a renamed engine would drop its controls)")
+        finally:
+            REQUIRE_GEMINI = False
+        blank = sbase()
+        blank[0]["check_id"] = ""
+        refused(blank, "check_id_blank", "a blank check_id refuses")
+        swapped = sbase()
+        swapped[0]["check_id"] = swapped[2]["check_id"]
+        refused(swapped, "check_id_mismatch", "a check_id shared by two questions refuses")
+        c.refusal(lambda: run_build_t(ns_for(pc1, os.path.join(tmp, "ofut"), counted_at="2099-01-01 00:00")), "REFUSE date_in_future", "a future --counted-at refuses")
+        c.refusal(lambda: run_build_t(ns_for(pc1, os.path.join(tmp, "ofut2"), monitor_live_read="2099-01-01")), "REFUSE date_in_future", "a future read date refuses")
+        pin_out = os.path.join(tmp, "pin")
+        c.refusal(lambda: run_build_t(ns_for(pc1, pin_out, expect_corpus_sha256="0" * 64)), "REFUSE corpus_sha_mismatch", "a wrong pinned corpus hash refuses")
+        c.refusal(lambda: run_build_t(ns_for(pc1, pin_out, expect_no_run_days="2026-11-02")), "REFUSE no_run_days_mismatch", "a wrong list of no-run days refuses")
+        c.check(not os.path.exists(pin_out), "pin refusals wrote nothing")
+        c.check(run_build_t(ns_for(pc1, pin_out, expect_corpus_sha256=sha(read_bytes(pc1)), expect_no_run_days="none")) == 0, "the right pins build")
+        up = os.path.join(tmp, "upper")
+        os.makedirs(up)
+        with open(os.path.join(up, "DOMAINS_OLD.CSV"), "w") as fh:
+            fh.write("old\n")
+        c.refusal(lambda: run_build_t(ns_for(pc1, up)), "REFUSE stale_study_files", "an upper-case stale CSV name refuses")
+        dcsv = os.path.join(tmp, "dircsv")
+        shutil.copytree(out, dcsv)
+        victim = [f for f in os.listdir(dcsv) if f.endswith(".csv")][0]
+        os.remove(os.path.join(dcsv, victim))
+        os.makedirs(os.path.join(dcsv, victim))
+        c.refusal(lambda: run_build_t(ns_for(pc1, dcsv, check_only=True)), "REFUSE published_not_a_file", "a directory in place of a CSV refuses under check-only")
+        base_html = files["index.html"].decode("ascii")
+        old_c = base_html.replace(_PAGE_END, "<h3>Corrections</h3>\n<p>2026-12-03 Correction: x <a href=\"https://a.example/1\">s</a></p>\n" + _PAGE_END)
+        new_c = base_html.replace(_PAGE_END, "<h3>Corrections</h3>\n<p>2026-12-03 Correction: x <a href=\"https://b.example/2\">s</a></p>\n" + _PAGE_END)
+        merged, copied, found = carry_corrections(new_c.encode("ascii"), old_c.encode("ascii"))
+        c.check(copied == 1 and b"a.example/1" in merged and b"b.example/2" in merged, "equal text with a different source link is not collapsed")
+        cm = base_html.replace(_PAGE_END, "<!-- <p>2026-12-03 Correction: hidden</p> -->\n" + _PAGE_END)
+        c.refusal(lambda: carry_corrections(base_html.encode("ascii"), cm.encode("ascii")), "correction_in_comment", "a dated correction inside a comment refuses")
+        dv = base_html.replace(_PAGE_END, "<div>2026-12-03 Correction: lost</div>\n" + _PAGE_END)
+        c.refusal(lambda: carry_corrections(base_html.encode("ascii"), dv.encode("ascii")), "correction_outside_element", "a dated correction outside a p or li refuses")
+        racef = os.path.join(tmp, "race")
+        shutil.copytree(out, racef)
+        c.refusal(lambda: publish(dict(files_raw := {f: read_bytes(os.path.join(out, f)) + b"\n" for f in os.listdir(out)}), racef, True, "selftest", {"index.html": "0" * 64}), "published_changed_during_build", "an index.html that changed after the corrections were read blocks the replace")
+        c.check(all(read_bytes(os.path.join(racef, f)) == read_bytes(os.path.join(out, f)) for f in os.listdir(out)), "the blocked replace left every published file untouched")
         tmp_seen = tmp
     c.check(not os.path.exists(tmp_seen), "selftest removed its temp directory")
 
@@ -1199,6 +1304,8 @@ def main(argv):
     ap = argparse.ArgumentParser(description="Perplexity cited-domains page builder; see the module docstring for the quoted-path commands.")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--corpus", help="path to citation_corpus.csv (required)")
+    ap.add_argument("--expect-corpus-sha256", help="refuse unless the corpus bytes hash to this value (pins the snapshot; required)")
+    ap.add_argument("--expect-no-run-days", help="comma list of the run days that had no run (the page prints them), or none; refuses if the data differs (required)")
     ap.add_argument("--start", help="first run day, YYYY-MM-DD; must equal the first run day in the data (required)")
     ap.add_argument("--end", help="last run day or the day after it, YYYY-MM-DD (required)")
     ap.add_argument("--out-dir", help="folder that holds index.html and the two CSVs (required)")
@@ -1211,7 +1318,7 @@ def main(argv):
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
-    for name in ("corpus", "start", "end", "out_dir"):
+    for name in ("corpus", "start", "end", "out_dir", "expect_corpus_sha256", "expect_no_run_days"):
         if not getattr(a, name):
             ap.error("--%s is required" % name.replace("_", "-"))
     return run_build(a)

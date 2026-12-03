@@ -51,6 +51,7 @@ SHARED_HOSTING_SUFFIXES = {
     "blogspot.com", "github.io", "herokuapp.com", "netlify.app", "vercel.app", "pages.dev",
     "web.app", "firebaseapp.com", "wixsite.com", "weebly.com", "azurewebsites.net",
     "s3.amazonaws.com", "wordpress.com", "substack.com",
+    "uk.com", "us.com", "eu.com", "de.com", "co.com", "ru.com", "cn.com", "gb.com", "za.com",
 }
 
 # Two-level public suffixes (small embedded table, no network). A host ending in one of
@@ -80,7 +81,7 @@ MULTI_PART_SUFFIXES = {
 HOST_RE = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$")
 # Public .gov allowlist: a valid hostname ending .gov with at least one label before it.
 GOV_RE = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+gov$")
-DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:T[0-9:.]+Z?)?$")
+DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?Z?)?$")
 
 # Type rule (printed in FINDINGS.md). Order matters: first match wins.
 DIRECTORY = {"yelp.com", "bbb.org", "angi.com", "angieslist.com", "thumbtack.com",
@@ -150,7 +151,8 @@ def registrable(host):
 
 def is_redirect_url(sp):
     host = (sp.hostname or "").lower()
-    return host in REDIRECT_HOSTS and (sp.path or "").startswith(REDIRECT_PATH_PREFIX)
+    path = sp.path or ""
+    return host in REDIRECT_HOSTS and path.startswith(REDIRECT_PATH_PREFIX) and len(path) > len(REDIRECT_PATH_PREFIX)
 
 
 def read_sources(cell):
@@ -171,6 +173,9 @@ def read_sources(cell):
         if not tok.lower().startswith(("http://", "https://")):
             dropped.append(tok)
             continue
+        if re.search(r"[\x00-\x20\x7f-\x9f]", tok):  # urlsplit silently deletes tabs and newlines inside a host
+            malformed.append(tok)
+            continue
         try:
             sp = urlsplit(tok)
             host = sp.hostname
@@ -185,6 +190,9 @@ def read_sources(cell):
             continue
         if is_redirect_url(sp):
             urls.append((tok, host, UNRESOLVED))
+            continue
+        if host.lower() in REDIRECT_HOSTS:  # a Vertex host with no real redirect path is not a source site
+            malformed.append(tok)
             continue
         dom = registrable(host)
         if dom is None:
@@ -216,16 +224,19 @@ def type_of(domain):
     return "other (business sites and unlisted)"
 
 
+_FAILED_RE = re.compile(r"^FAILED\b", re.I)
+
+
 def is_failed(flag):
     """True when ANY flag segment (split on semicolon, comma, pipe) starts with FAILED, so
     'retry; FAILED: HTTP 500' is a failed row, not only a flags cell that starts with FAILED."""
-    return any(s.strip().upper().startswith("FAILED") for s in re.split(r"[;,|]", flag or ""))
+    return any(_FAILED_RE.match(s.strip()) for s in re.split(r"[;,|]", flag or ""))
 
 
 # The recorded failure text is "FAILED: HTTP Error <status>: <reason phrase>", for example
 # "FAILED: HTTP Error 402: Payment Required". The status is the number directly after
 # "HTTP Error"; nothing else in the flag text is a status.
-_HTTP_STATUS_RE = re.compile(r"^FAILED:[ \t]*HTTP Error (\d{3})(?::[^;]*)?$")
+_HTTP_STATUS_RE = re.compile(r"^FAILED:[ \t]*HTTP Error (\d{3})(?::[ \t]*[A-Za-z ]*)?$")
 
 
 def http_status(flag):
@@ -248,7 +259,7 @@ def flag_tokens(flag):
 def safe_cell(v):
     """Neutralize spreadsheet formulas: a text cell starting with = + - @ tab or CR gets a
     leading single quote. Numbers are not text and pass through untouched."""
-    if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r"):
+    if isinstance(v, str) and (v[:1] in ("=", "+", "-", "@", "\t", "\r", "\n") or v.lstrip(" \t\r\n\f\v")[:1] in ("=", "+", "-", "@")):
         return "'" + v
     return v
 
@@ -274,6 +285,8 @@ def day_of(value):
         return None
     try:
         datetime.date.fromisoformat(m.group(1))
+        if m.group(2):  # a time part must be a real time of day (T99:99 is not)
+            datetime.time.fromisoformat(m.group(2)[1:].rstrip("Z"))
     except ValueError:
         return None
     return m.group(1)
@@ -309,9 +322,11 @@ def read_corpus(path):
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
         refuse("corpus_not_utf8", "corpus bytes are not valid UTF-8")
-    reader = csv.DictReader(io.StringIO(text, newline=""))
+    reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
     try:
         cols = reader.fieldnames or []
+        if len(set(cols)) != len(cols):
+            refuse("duplicate_column", "corpus header repeats a column name, so a value would be read from the wrong one")
         missing = [c for c in REQUIRED_COLUMNS if c not in cols]
         if missing:
             refuse("missing_column", "corpus header lacks %s" % ",".join(missing))
@@ -327,6 +342,7 @@ def read_corpus(path):
 
 def run(corpus, start, end, out_dir):
     start, end = check_window(start, end)
+    generated = now_ct()  # read the Central clock before any file is written; no tz data refuses here
     corpus_sha, all_rows = read_corpus(corpus)
     win = []
     for line, r in all_rows:
@@ -469,7 +485,7 @@ def run(corpus, start, end, out_dir):
     L = []
     L.append("# Which websites do AI engines cite when asked about local businesses")
     L.append("")
-    L.append("Generated %s by study_cited_domains.py (stdlib only)." % now_ct())
+    L.append("Generated %s by study_cited_domains.py (stdlib only)." % generated)
     L.append("Source: citation corpus CSV, sha256 %s (hash of the exact bytes read)." % corpus_sha)
     L.append("Window: %s to %s (date_utc)." % (start, end))
     L.append("")
@@ -737,6 +753,21 @@ def selftest():
     c.check(registrable("co.kr") is None and registrable("com") is None and registrable("1.2.3.4") is None, "public suffix, no-dot and IP hosts have no registrable domain")
     c.check(is_failed("FAILED: HTTP Error 402: Payment Required") and is_failed("retry; FAILED: HTTP 500") and is_failed("pplx:agent-fast; failed: x") and not is_failed("pplx:agent-fast") and not is_failed("") and not is_failed(None), "a FAILED segment anywhere in the flags marks the row failed")
     c.check(registrable("a.blogspot.com") == "a.blogspot.com" and registrable("www.b.blogspot.com") == "b.blogspot.com" and registrable("blogspot.com") is None, "shared-hosting tenants are separate sites")
+    c.check(not is_failed("FAILEDOVER") and http_status("FAILED: HTTP Error 402: x | FAILED: HTTP Error 500") is None and http_status("FAILED: HTTP Error 402: Payment Required") == 402, "FAILED needs a word boundary and a 402 record has one failure and a plain reason")
+    c.check(safe_cell("\n=1+1").startswith("'") and safe_cell(" =1+1").startswith("'") and safe_cell("plain") == "plain", "spreadsheet neutralizer sees a formula after a newline or space")
+    c.check(day_of("2026-11-01T99:99") is None and day_of("2026-11-01T12:30:05Z") == "2026-11-01" and day_of("2026-11-01") == "2026-11-01", "a date_utc time part must be a real time of day")
+    c.check(registrable("a.uk.com") != registrable("b.uk.com") and registrable("uk.com") is None, "uk.com style tenants are separate sites")
+    c.check(read_sources("https://vertexaisearch.cloud.google.com/grounding-api-redirect/")["malformed"] and read_sources("https://vertexaisearch.cloud.google.com/x")["malformed"] and not read_sources("https://vertexaisearch.cloud.google.com/grounding-api-redirect/AAA")["malformed"], "a Vertex host needs a real redirect path with a token")
+    c.check(read_sources("https://ya\thoo.com/x")["malformed"] and not read_sources("https://yahoo.com/x")["malformed"], "a control character inside a URL is malformed, not silently removed")
+    with tempfile.TemporaryDirectory(prefix="study_selftest_h_") as tmp:
+        dup_h = os.path.join(tmp, "dup_header.csv")
+        with open(dup_h, "wb") as fh:
+            fh.write(b"date_utc,check_id,niche,market,engine,prompt_variant,run,sources_cited,flags,engine\n2026-11-01,X,n,m,gemini,1,1,,,perplexity\n")
+        c.refusal(lambda: read_corpus(dup_h), "duplicate_column", "a repeated header name refuses")
+        unterminated = os.path.join(tmp, "unterminated.csv")
+        with open(unterminated, "wb") as fh:
+            fh.write(b"date_utc,check_id,niche,market,engine,prompt_variant,run,sources_cited,flags\n2026-11-01,X,n,m,gemini,1,1,\"https://a.com,\n")
+        c.refusal(lambda: read_corpus(unterminated), "csv_error", "an unterminated quoted field refuses")
     c.check(type_of("city.gov") == "government (.gov)" and type_of("healthcare.gov") == "government (.gov)", "valid gov type")
     c.check(all(type_of(x) != "government (.gov)" for x in (".gov", "..gov", "gov", "-a.gov", "a b.gov", "a..gov")), "malformed gov names not admitted")
     c.check(type_of("yelp.com") == "directory", "directory type")
