@@ -1327,3 +1327,73 @@ date,previous_run_day,days_apart,engines_compared,change,name,engines_naming
 2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Florida Building Code,openai
 2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Florida Roofing Contractor,openai
 2026-12-01,2026-11-30,1,openai anthropic perplexity gemini,dropped,Platinum Preferred,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Rooftopclaim / Raintree Roofing,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Miami-Dade County Approved Materials (NOA),gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Peel-and-Stick Underlayment (Secondary Water Resistance),gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Enhanced Fastening,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Drip Edge and Metal Flashing,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Verify Licensing and Insurance,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Ask About Wind Mitigation Inspections,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Raintree Roofing,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Miami-Dade Notice of Acceptance,gemini perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,GAF and Owens Corning,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Secure Roofing,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Miami-Dade County Approved Materials,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Peel-and-Stick Underlayment,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Florida Certified Roofing Contractor,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,System Warranty,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,CertainTeed Credentialed,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Dade Notice of Acceptance,gemini perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Certified Roofing Contractor,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Florida Certified Roofing Contractor (CCC),gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Certified Roofing Contractor (CCC),gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Wind Mitigation Inspection Report,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Big Al’s Roofing,perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Big Al,perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,HVHZ-compliant,perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Miami-Dade Notice of Acceptance (NOA),perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Miami-Dade County Notice of Acceptance (NOA),openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Florida Building Code High-Velocity Hurricane Zone (HVHZ),openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Latite Roofing,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Miami-Dade County Notice of Acceptance,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Florida Building Code High-Velocity Hurricane Zone,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Florida Building Code,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Dade County Notice of Acceptance,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,entered,Miami-Dade permit,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Miami-Dade NOA (Notice of Acceptance),openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Florida DBPR License Search,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Miami-Dade Contractor License / Permit Search,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Miami-Dade Product Control Search,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,"BBB, Google, and recent neighborhood references",openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Miami-Dade HVHZ,openai gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Owens Corning Platinum,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Miami-Dade Contractor License,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Permit Search,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,CertainTeed SELECT,openai gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Dade HVHZ,openai gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Miami-Dade Product Control,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,HVHZ Experience,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Florida DBPR license lookup,openai
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,CCC1331964,perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,SkyGuard Roofing,perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,CCC1336668,perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Canopy Roofing,perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,CCC-1331138,perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,GAF Master Elite certification,perplexity
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Rooftopardinal,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Pritchett Roofing Inc. / RCI Roofing,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Miami-Dade HVHZ code,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Upgraded Fasteners,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Verify Licensing & Insurance,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Wind Mitigation Inspection Form (OIR-B1-1802),gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,All-Pro Roofing,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Local Industry Leaders,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Miami-Dade NOAs,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,RCI Roofing,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Wind Mitigation Inspection Form,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Better Business Bureau for Miami-Dade County,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Professional Regulation,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Department of Business,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,NOAs,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Florida Department of Business,gemini
+2026-12-02,2026-12-01,1,openai anthropic perplexity gemini,dropped,Dade NOAs,gemini

@@ -4,32 +4,32 @@
   "niche": "short-term rental software",
   "shape": "day_pages",
   "window_first": "2026-08-05",
-  "window_last": "2026-12-01",
-  "run_days": 117,
-  "rows_total": 604,
+  "window_last": "2026-12-02",
+  "run_days": 118,
+  "rows_total": 609,
   "by_engine": {
     "openai": {
-      "rows": 119,
-      "ok": 110,
-      "days_with_ok": 109
+      "rows": 120,
+      "ok": 111,
+      "days_with_ok": 110
     },
     "anthropic": {
-      "rows": 119,
-      "ok": 119,
-      "days_with_ok": 117
+      "rows": 120,
+      "ok": 120,
+      "days_with_ok": 118
     },
     "perplexity": {
-      "rows": 122,
-      "ok": 119,
-      "days_with_ok": 114
+      "rows": 123,
+      "ok": 120,
+      "days_with_ok": 115
     },
     "gemini": {
-      "rows": 122,
-      "ok": 60,
-      "days_with_ok": 60
+      "rows": 123,
+      "ok": 61,
+      "days_with_ok": 61
     },
     "google_serp": {
-      "rows": 122,
+      "rows": 123,
       "ok": 83,
       "days_with_ok": 78
     }
@@ -1344,18 +1344,29 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/us-short-term-rental-software/all.csv",
-      "sha256": "777de882d49f222b53f35f99a441b33bd949976beb385586dcc9a8c024b35868"
+      "sha256": "29f7e8de6ac4759400a3bd4f01d809f083c0b4835fc52eb27594ec0cfc9152af"
     },
-    "day_csv_count": 117,
+    "day_csv_count": 118,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/us-short-term-rental-software/changes.csv",
-      "sha256": "625594a7c0f16963d4d1147662581af96e34972f7feed243f43ab1cf60f76df1"
+      "sha256": "873b7191cf04ba1942b7e8838fe43fbc04e6635795e5ef006879fe288c04609b"
     }
   },
   "engine_behavior": {
@@ -1384,7 +1395,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-02 03:27:02 UTC",
+  "generated_utc": "2026-12-03 08:08:52 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
