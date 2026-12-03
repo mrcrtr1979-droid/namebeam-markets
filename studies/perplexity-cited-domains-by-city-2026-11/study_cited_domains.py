@@ -217,7 +217,9 @@ def type_of(domain):
 
 
 def is_failed(flag):
-    return (flag or "").strip().upper().startswith("FAILED")
+    """True when ANY flag segment (split on semicolon, comma, pipe) starts with FAILED, so
+    'retry; FAILED: HTTP 500' is a failed row, not only a flags cell that starts with FAILED."""
+    return any(s.strip().upper().startswith("FAILED") for s in re.split(r"[;,|]", flag or ""))
 
 
 # The recorded failure text is "FAILED: HTTP Error <status>: <reason phrase>", for example
@@ -733,6 +735,7 @@ def selftest():
                     "x.example.gov.uk": "example.gov.uk", "x.example.com": "example.com"}
     c.check(all(registrable(h) == v for h, v in suffix_cases.items()), "eight suffix cases (au jp nz br org.uk ac.uk gov.uk com)")
     c.check(registrable("co.kr") is None and registrable("com") is None and registrable("1.2.3.4") is None, "public suffix, no-dot and IP hosts have no registrable domain")
+    c.check(is_failed("FAILED: HTTP Error 402: Payment Required") and is_failed("retry; FAILED: HTTP 500") and is_failed("pplx:agent-fast; failed: x") and not is_failed("pplx:agent-fast") and not is_failed("") and not is_failed(None), "a FAILED segment anywhere in the flags marks the row failed")
     c.check(registrable("a.blogspot.com") == "a.blogspot.com" and registrable("www.b.blogspot.com") == "b.blogspot.com" and registrable("blogspot.com") is None, "shared-hosting tenants are separate sites")
     c.check(type_of("city.gov") == "government (.gov)" and type_of("healthcare.gov") == "government (.gov)", "valid gov type")
     c.check(all(type_of(x) != "government (.gov)" for x in (".gov", "..gov", "gov", "-a.gov", "a b.gov", "a..gov")), "malformed gov names not admitted")
