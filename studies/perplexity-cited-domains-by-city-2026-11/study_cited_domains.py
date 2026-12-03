@@ -44,6 +44,15 @@ except ImportError:  # pragma: no cover
 # use ";_ylt=" inside a URL (semicolon, no space, no scheme next), so they stay intact.
 SEP_RE = re.compile(r";\s+|;(?=https?://)", re.I)
 
+# Shared-hosting suffixes: every tenant is a different site (a.blogspot.com and b.blogspot.com
+# are two sites, not one). Merged into MULTI_PART_SUFFIXES below. None occurs in the pinned
+# 2026-11 corpus, so no published count depends on this list.
+SHARED_HOSTING_SUFFIXES = {
+    "blogspot.com", "github.io", "herokuapp.com", "netlify.app", "vercel.app", "pages.dev",
+    "web.app", "firebaseapp.com", "wixsite.com", "weebly.com", "azurewebsites.net",
+    "s3.amazonaws.com", "wordpress.com", "substack.com",
+}
+
 # Two-level public suffixes (small embedded table, no network). A host ending in one of
 # these keeps three labels: shop.example.co.kr -> example.co.kr, not co.kr.
 MULTI_PART_SUFFIXES = {
@@ -117,6 +126,9 @@ def norm_engine(raw):
 
 def valid_host(h):
     return bool(h) and len(h) <= 253 and HOST_RE.match(h) is not None
+
+
+MULTI_PART_SUFFIXES = MULTI_PART_SUFFIXES | SHARED_HOSTING_SUFFIXES
 
 
 def registrable(host):
@@ -721,6 +733,7 @@ def selftest():
                     "x.example.gov.uk": "example.gov.uk", "x.example.com": "example.com"}
     c.check(all(registrable(h) == v for h, v in suffix_cases.items()), "eight suffix cases (au jp nz br org.uk ac.uk gov.uk com)")
     c.check(registrable("co.kr") is None and registrable("com") is None and registrable("1.2.3.4") is None, "public suffix, no-dot and IP hosts have no registrable domain")
+    c.check(registrable("a.blogspot.com") == "a.blogspot.com" and registrable("www.b.blogspot.com") == "b.blogspot.com" and registrable("blogspot.com") is None, "shared-hosting tenants are separate sites")
     c.check(type_of("city.gov") == "government (.gov)" and type_of("healthcare.gov") == "government (.gov)", "valid gov type")
     c.check(all(type_of(x) != "government (.gov)" for x in (".gov", "..gov", "gov", "-a.gov", "a b.gov", "a..gov")), "malformed gov names not admitted")
     c.check(type_of("yelp.com") == "directory", "directory type")
