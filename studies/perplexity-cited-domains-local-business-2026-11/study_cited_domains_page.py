@@ -761,6 +761,10 @@ def run_build(a, roster=None):
     if a.check_only and a.replace_published:
         refuse("conflicting_flags", "--check-only never writes; do not combine it with --replace-published")
     out_dir = os.path.abspath(a.out_dir)
+    for name in ("index.html",):  # a directory (or anything else) in place of a published file refuses before it is read
+        pth = os.path.join(out_dir, name)
+        if os.path.exists(pth) and not os.path.isfile(pth):
+            refuse("published_not_a_file", "%s in out-dir exists but is not a regular file" % name)
     if a.counted_at:
         stamp = parse_stamp(a.counted_at)
     elif a.check_only:
@@ -1078,6 +1082,10 @@ def selftest():
         before = {f: read_bytes(os.path.join(out, f)) for f in os.listdir(out)}
         c.check(run_build_t(ns_for(pc1, out)) == 0 and {f: read_bytes(os.path.join(out, f)) for f in os.listdir(out)} == before, "identical rerun is accepted")
         c.check(run_build_t(ns_for(pc1, out, check_only=True)) == 0, "check-only exits 0 on identical bytes")
+        out_dir_idx = os.path.join(tmp, "pub_idx_dir")
+        os.makedirs(os.path.join(out_dir_idx, "index.html"))
+        c.refusal(lambda: run_build_t(ns_for(pc1, out_dir_idx, check_only=True)), "REFUSE published_not_a_file", "a directory named index.html refuses under check-only")
+        c.refusal(lambda: run_build_t(ns_for(pc1, out_dir_idx, replace_published=True, reason="selftest")), "REFUSE published_not_a_file", "a directory named index.html refuses under replace")
         rows_ch = sbase()
         rows_ch[0]["sources_cited"] = "https://forbes.com/changed"
         pc2 = corpus(rows_ch)
