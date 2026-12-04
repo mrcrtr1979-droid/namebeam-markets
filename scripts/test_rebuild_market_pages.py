@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_rebuild_market_pages.py: tests for scripts/rebuild_market_pages.py (J1203-76 head 3). Run from the repo root: py -3 -I -B scripts/test_rebuild_market_pages.py
+"""test_rebuild_market_pages.py: tests for scripts/rebuild_market_pages.py (J1203-76 head 4). Run from the repo root: py -3 -I -B scripts/test_rebuild_market_pages.py
 Works on a temp copy; the repo is not touched. Stdlib only, zero network."""
 import json, os, shutil, subprocess, sys, tempfile, glob, hashlib, copy
 ROOT = os.getcwd()
@@ -76,5 +76,60 @@ def extra(d):
             p['top_businesses'][0]['by_engine']['extra'] = {'named': 50, 'asked': 50}; return
 v = variant(t6, 'extra.json', extra); rc, out = run(t6, v, '2026-12-04')
 check('extra engine key refused, nothing written', rc != 0 and 'REFUSED' in out and snap(t6) == before, out)
+# 7 head 4: names that are not businesses are set apart by exact name, with the reason, and the data file is untouched
+import re
+t7 = setup(); rc, out = run(t7, DATA, '2026-12-03')
+check('head4 baseline exit 0', rc == 0, out)
+d7 = json.load(open(os.path.join(t7, DATA), encoding='utf-8'))
+src = open(os.path.join(ROOT, 'scripts', 'rebuild_market_pages.py'), encoding='utf-8').read()
+ns = {}
+exec(compile(src[src.index('NOT_BUSINESS = {'):src.index('\ndef section(p):')], 'nb', 'exec'), ns)
+NB = ns['NOT_BUSINESS']
+check('NOT_BUSINESS holds the four names the Counter named', all(n in NB for n in ('Computer-Guided Surgery', 'D CBCT', 'College of Dentistry', 'Coral Gables')))
+check('NOT_BUSINESS has no empty reason', all(isinstance(v, str) and v for v in NB.values()))
+PGS = {'Atlanta GA': 'market_atlanta.html', 'Charlotte NC': 'market_charlotte.html', 'Chicago IL': 'market_chicago.html', 'Dallas TX': 'market_dallas.html', 'Denver CO': 'market_denver.html', 'Houston TX': 'market_houston.html', 'Kansas City MO': 'market_kansas-city.html', 'Miami FL': 'market_miami.html', 'Phoenix AZ': 'market_phoenix.html', 'US nationwide': 'market_us-nationwide.html'}
+tablerows = 0; apart_total = 0; bad = []
+import html as _h
+for mk, f in PGS.items():
+    pg = rd(t7, f)
+    for p in d7['pairs']:
+        if p['market'] != mk: continue
+        names = [b['business'] for b in p['top_businesses']]
+        gone = [n for n in names if n in NB]
+        sec = pg[pg.index(_h.escape(p['niche'], quote=False) + ', ' + p['window_start']):]
+        nxt = sec.find('<h3', 10); sec = sec[:nxt] if nxt > 0 else sec
+        shown = [_h.unescape(x) for x in re.findall(r'<tr><td class="seq">\d+</td><td>(.*?)</td>', sec)]
+        tablerows += len(shown); apart_total += len(gone)
+        if any(n in shown for n in gone): bad.append((mk, p['niche'], 'excluded name shown'))
+        if len(shown) != len(names) - len(gone): bad.append((mk, p['niche'], 'row count'))
+        if gone and ('Set apart, not businesses (%d of the %d rows' % (len(gone), len(names))) not in sec: bad.append((mk, p['niche'], 'note missing'))
+        if not gone and 'Set apart' in sec: bad.append((mk, p['niche'], 'note without names'))
+        if [int(x) for x in re.findall(r'<td class="seq">(\d+)</td>', sec)] != list(range(1, len(shown) + 1)): bad.append((mk, p['niche'], 'numbering'))
+        for n in gone:
+            if (_h.escape(n, quote=False) + ' (' + NB[n] + ')') not in sec: bad.append((mk, p['niche'], 'name or reason missing ' + n))
+check('every section: excluded names not in table, note and reasons present, rows renumbered 1..k, no note on a clean section', not bad, str(bad[:5]))
+check('head 4 sets apart at least the four named names in the real data', apart_total >= 4, str(apart_total))
+check('data file bytes unchanged by the build', hashlib.sha256(open(os.path.join(t7, DATA), 'rb').read()).hexdigest() == hashlib.sha256(open(os.path.join(ROOT, DATA), 'rb').read()).hexdigest())
+s7 = snap(t7); run(t7, DATA, '2026-12-03'); check('head 4 rerun is byte identical', snap(t7) == s7)
+
+# 8 a name that is not in the list is shown (the list is exact, case-sensitive, not a substring match)
+def addnames(d):
+    for p in d['pairs']:
+        if p['market'] == 'Atlanta GA' and p['niche'] == 'dentists':
+            b = copy.deepcopy(p['top_businesses'][0]); b['business'] = 'Computer-Guided Surgery Associates'; p['top_businesses'].append(b)
+            b2 = copy.deepcopy(p['top_businesses'][0]); b2['business'] = 'd cbct'; p['top_businesses'].append(b2)
+t8 = setup(); v = variant(t8, 'add.json', addnames); rc, out = run(t8, v, '2026-12-03'); a8 = rd(t8, 'market_atlanta.html')
+check('exact match only: a longer name and a lower-case name stay in the table', rc == 0 and '<td>Computer-Guided Surgery Associates</td>' in a8 and '<td>d cbct</td>' in a8, out)
+check('exact match: the listed name is still set apart in the same section', 'D CBCT (imaging term)' in a8)
+
+# 9 a section whose every row is set apart prints the note and no empty table
+def allgone(d):
+    for p in d['pairs']:
+        if p['market'] == 'Atlanta GA' and p['niche'] == 'dentists':
+            p['top_businesses'] = [b for b in p['top_businesses'] if b['business'] in ('D CBCT', 'Computer-Guided Surgery')]
+t9 = setup(); v = variant(t9, 'allgone.json', allgone); rc, out = run(t9, v, '2026-12-03'); a9 = rd(t9, 'market_atlanta.html')
+sec9 = a9[a9.index('dentists, 2026-10-08'):]; sec9 = sec9[:sec9.index('<h3', 10)]
+check('all rows set apart: exit 0, note says 2 of the 2, no table in that section', rc == 0 and 'Set apart, not businesses (2 of the 2 rows' in sec9 and '<table>' not in sec9, out)
+
 print('FAILED %d' % len(fails) if fails else 'ALL PASSED')
 sys.exit(1 if fails else 0)

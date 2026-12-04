@@ -15,6 +15,9 @@ names the Perplexity text limit; pages with no pair in the data file are labelle
 2026-12-03 (head 3): each page without a pair is decided on its own (a page rebuilt earlier that drops out is relabelled with its own previous date; Tampa and US are relabelled only
 when the data file holds no pair for that market, and a data file holding a pair for a market this generator has no page template for is refused before any write);
 rows are summed and counted over the four displayed engine keys only and any other engine key is refused.
+2026-12-03 (head 4): NOT_BUSINESS names (a place, a procedure or topic term, a generic phrase, a program or tier label, a product name, a government office, a school named without its institution)
+are set apart from each table by exact name, with the reason printed under the table; the data file is not touched and the set-apart names are listed, never hidden. The
+proper fix stays upstream (namebeam-site guards, then a data rebuild); this list is a page-level stopgap and never adds back a name the data file cut below its top rows.
 Usage (repo root): python3 -I -B scripts/rebuild_market_pages.py [DATA_FILE] [BUILT | --built YYYY-MM-DD]
   DATA_FILE default data/explorer_data_2026-10-22.json; BUILT default today (UTC)."""
 import json, re, sys, html, datetime, argparse
@@ -63,23 +66,47 @@ METHOD = 'method/index.html'
 M_OLD = 'Page built 2026-11-26. Namebeam, a Carter Enterprise property.'
 M_NEW = 'Page built 2026-11-26. Dated statements on this page (As of 2026-11-24) were last checked on that date and not re-checked in this build. Namebeam, a Carter Enterprise property.'
 
+# Names the data file lists among a niche's top rows that are not businesses. Exact match (same capital letters), applied to every table on every page; the reason is printed.
+# Rule for this list: the name cannot identify one organization or one person (a place, a topic, a generic phrase, a tier or program label, a product, an office).
+# Names that are truncated or doubtful but could still identify an organization or a person are KEPT.
+NOT_BUSINESS = {
+    'Computer-Guided Surgery': 'procedure term', 'D CBCT': 'imaging term', 'Full-Mouth Restoration': 'procedure term', 'Full Mouth Restoration': 'procedure term',
+    'College of Dentistry': 'school named without its institution', 'School of Dentistry': 'school named without its institution',
+    'Coral Gables': 'place name', 'Coconut Grove': 'place name', 'Preston Hollow': 'place name', 'Lake Highlands': 'place name', 'Sugar Land': 'place name',
+    'River Oaks': 'place name', 'Old Fourth Ward': 'place name', 'Intown Atlanta': 'place name', 'Magnificent Mile': 'place name', 'Gold Coast': 'place name',
+    'Highlands Ranch': 'place name', "Lee's Summit": 'place name',
+    'Self-Employed Health Insurance Deduction': 'tax or insurance topic', 'Pre-Existing Conditions': 'tax or insurance topic',
+    'Charlotte Offices': 'generic phrase', 'Cosmetic Dentists': 'generic phrase', 'Dental Center': 'generic phrase', 'Implant Centers': 'generic phrase',
+    'Car Accident Lawyer': 'generic phrase', 'Lawyer for Your Case': 'generic phrase', 'Dentist for You': 'generic phrase', 'Orthodontist for You': 'generic phrase',
+    'One for You': 'generic phrase', 'Mid-Market Companies': 'generic phrase', 'Full-Service Creative': 'generic phrase',
+    'Invisalign Tier': 'program or tier label', 'Invisalign I': 'program or tier label', 'Provider Tier': 'program or tier label', 'VIP Diamond': 'program or tier label',
+    'VIP Diamond Plus': 'program or tier label', 'AAO Find': 'program or tier label',
+    'Happy Meal': 'product name', 'Florida CFO': 'government office', 'Florida DFS': 'government office',
+}
+
 def section(p):
     a = p['asked_by_engine']
     s = '<h3 style="font-size:16px;margin:26px 0 8px;">%s, %s to %s</h3>\n' % (E(p['niche']), p['window_start'], p['window_end'])
     s += P13 + 'Answers recorded (status OK): ' + ', '.join('%s %d' % (l, a[k]) for k, l in ENG if k in a) + '.</p>\n'
-    tb = sorted(p['top_businesses'], key=lambda b: (-sum(b['by_engine'][k]['named'] for k, _ in ENG), -sum(1 for k, _ in ENG if b['by_engine'][k]['named']), b['business'].casefold(), b['business']))
-    if not tb:
+    allr = sorted(p['top_businesses'], key=lambda b: (-sum(b['by_engine'][k]['named'] for k, _ in ENG), -sum(1 for k, _ in ENG if b['by_engine'][k]['named']), b['business'].casefold(), b['business']))
+    if not allr:
         return s + P13 + E(p['finding']) + '</p>\n'
-    s += '<table><thead><tr><th class="seq">No.</th><th>Business</th>' + ''.join('<th class="num">%s</th>' % l for k, l in ENG) + '</tr></thead><tbody>\n'
-    for i, b in enumerate(tb, 1):
-        s += '<tr><td class="seq">%d</td><td>%s</td>' % (i, E(b['business']))
-        for k, l in ENG:
-            c = b['by_engine'][k]
-            s += '<td class="num">%d/%d</td>' % (c['named'], c['asked'])
-        s += '</tr>\n'
-    s += '</tbody></table>\n'
-    more = p['businesses_named_total'] - len(tb)
-    s += P13 + '%d businesses named in this niche and window; the top %d by highest count on any one engine are shown, ordered by total namings summed across the four engines (used only to order the rows; ties go to the business named by more engines, then by name). This is a count, not a ranking and not an endorsement.' % (p['businesses_named_total'], len(tb)) + '</p>\n'
+    tb = [b for b in allr if b['business'] not in NOT_BUSINESS]
+    apart = [b for b in allr if b['business'] in NOT_BUSINESS]
+    if tb:
+        s += '<table><thead><tr><th class="seq">No.</th><th>Business</th>' + ''.join('<th class="num">%s</th>' % l for k, l in ENG) + '</tr></thead><tbody>\n'
+        for i, b in enumerate(tb, 1):
+            s += '<tr><td class="seq">%d</td><td>%s</td>' % (i, E(b['business']))
+            for k, l in ENG:
+                c = b['by_engine'][k]
+                s += '<td class="num">%d/%d</td>' % (c['named'], c['asked'])
+            s += '</tr>\n'
+        s += '</tbody></table>\n'
+    if apart:
+        s += P13 + "Set apart, not businesses (%d of the %d rows the data file lists for this niche): %s. The table shows the other %d, numbered in order. The data file is unchanged, and no name was added from below the data file's top %d." % (
+            len(apart), len(allr), '; '.join('%s (%s)' % (E(b['business']), NOT_BUSINESS[b['business']]) for b in apart), len(tb), len(allr)) + '</p>\n'
+    shown = ('the data file lists the top %d by highest count on any one engine; the table shows those rows minus the names set apart in the note under it' % len(allr)) if apart else ('the top %d by highest count on any one engine are shown' % len(allr))
+    s += P13 + '%d businesses named in this niche and window; %s, ordered by total namings summed across the four engines (used only to order the rows; ties go to the business named by more engines, then by name). This is a count, not a ranking and not an endorsement.' % (p['businesses_named_total'], shown) + '</p>\n'
     if p['guarded_not_ranked']:
         s += P13 + '%d generic phrases (directories, review sites, certifications, topic words) were set apart and are not counted as businesses.' % p['guarded_not_ranked'] + '</p>\n'
     return s
