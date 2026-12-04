@@ -9,6 +9,9 @@ businesses table, niche list) and the two footer lines that named the old file a
 Pages whose market is not in the data file are left unchanged and listed. Zero model calls, stdlib only.
 2026-11-11 (LB40): the build date is an argument, default today in UTC; the data-source footer line names the file passed in and
 its window end, so a later copy of explorer_data.json rebuilds the pages with a current stamp and footer.
+2026-12-03 (J1203-76, CORR-1203-001 head 2): As of is the newest evidence date (the newest window end among the page's niches), Page built is the build date,
+separate stamps; rows are ordered by total namings summed across engines, then engines naming, then name; the count line says Answers recorded (OK) and
+names the Perplexity text limit; pages with no pair in the data file are labelled not refreshed; the method page stamp states its dated text.
 Usage (repo root): python3 -I -B scripts/rebuild_market_pages.py [DATA_FILE] [BUILT | --built YYYY-MM-DD]
   DATA_FILE default data/explorer_data_2026-10-22.json; BUILT default today (UTC)."""
 import json, re, sys, html, datetime, argparse
@@ -26,13 +29,13 @@ PAGES = {'Atlanta GA': 'market_atlanta.html', 'Charlotte NC': 'market_charlotte.
          'Kansas City MO': 'market_kansas-city.html', 'Miami FL': 'market_miami.html', 'Phoenix AZ': 'market_phoenix.html',
          'US nationwide': 'market_us-nationwide.html'}
 ENG = [('perplexity', 'Perplexity'), ('openai', 'OpenAI'), ('anthropic', 'Anthropic'), ('gemini', 'Gemini')]
-E = html.escape
+def E(x): return html.escape(x, quote=False)   # text nodes only, so an apostrophe prints as an apostrophe
 P13 = '<p style="font-size:13px;color:#666;">'
-RULE = ('Counts read "answers naming it / answers that returned text", per engine. Counting rule: a business counts for an engine when its '
+RULE = ('Counts read "answers naming it / answers recorded (status OK)", per engine. Counting rule: a business counts for an engine when its '
         'full name, written with the same capital letters, appears in that engine\'s saved answer text, so a count means named in the answer '
         'text. The matching is the homepage explorer\'s name matching with an added capital-letter check on each word of the name, run over '
         'each niche\'s own window and counted per answer. A business listed as an example counts, and a count does not mean the engine picked '
-        'it. Rows overlap (a chain and its locations are separate rows), so rows are not added together.')
+        'it. Perplexity answer text has been private since 2026-10-25, so after that date a Perplexity answer is recorded but its text cannot be searched for names; Perplexity counts can only come from answers saved before then, and its figures are understated against its recorded answers. Rows overlap (a chain and its locations are separate rows), so rows are not added together.')
 DQ5 = ('Until 2026-10-21 this page counted from the extracted business lists, which under-counted plain-text mentions by different amounts per '
        'engine (DQ-5). Details: <a href="https://markets.namebeam.ai/method/#dq-5">Method, DQ-5</a>.')
 OLD_F1 = 'Data source: NameBeam AI Visibility Index corpus (citation_corpus.csv), collection rows read for this run.'
@@ -43,11 +46,19 @@ NEW_F1 = None   # set after the data file is read (names the file and its window
 OLD_F2 = re.compile(r'Counts above are computed at generation time from the corpus file read for this run and can be reproduced by running gen_market_pages\.py again against the same file\.')
 NEW_F2 = 'Counts above are computed from the data file named above and can be reproduced by running scripts/rebuild_market_pages.py against the same file.'
 
+# a market with no pair in the data file is not rebuilt; its stamp is relabelled so a stale date does not read as current
+STALE_RX = re.compile(r'<p>As of (\d{4}-\d{2}-\d{2})\.</p>')
+STALE_FMT = '<p>Not refreshed. Last evidence %s. This page has not been rebuilt on the 2026-12-02 data window and its figures are not current.</p>'
+# the method page is not rebuilt here; its stamp is made to state the date of its dated text
+METHOD = 'method/index.html'
+M_OLD = 'Page built 2026-11-26. Namebeam, a Carter Enterprise property.'
+M_NEW = 'Page built 2026-11-26. Dated statements on this page (As of 2026-11-24) were last checked on that date and not re-checked in this build. Namebeam, a Carter Enterprise property.'
+
 def section(p):
     a = p['asked_by_engine']
     s = '<h3 style="font-size:16px;margin:26px 0 8px;">%s, %s to %s</h3>\n' % (E(p['niche']), p['window_start'], p['window_end'])
-    s += P13 + 'Answers that returned text: ' + ', '.join('%s %d' % (l, a[k]) for k, l in ENG if k in a) + '.</p>\n'
-    tb = p['top_businesses']
+    s += P13 + 'Answers recorded (status OK): ' + ', '.join('%s %d' % (l, a[k]) for k, l in ENG if k in a) + '.</p>\n'
+    tb = sorted(p['top_businesses'], key=lambda b: (-sum(c['named'] for c in b['by_engine'].values()), -sum(1 for c in b['by_engine'].values() if c['named']), b['business'].casefold(), b['business']))
     if not tb:
         return s + P13 + E(p['finding']) + '</p>\n'
     s += '<table><thead><tr><th class="seq">No.</th><th>Business</th>' + ''.join('<th class="num">%s</th>' % l for k, l in ENG) + '</tr></thead><tbody>\n'
@@ -59,7 +70,7 @@ def section(p):
         s += '</tr>\n'
     s += '</tbody></table>\n'
     more = p['businesses_named_total'] - len(tb)
-    s += P13 + '%d businesses named in this niche and window; the top %d are shown, ordered by total namings across the engines (used only to order the rows). This is a count, not a ranking and not an endorsement.' % (p['businesses_named_total'], len(tb)) + '</p>\n'
+    s += P13 + '%d businesses named in this niche and window; the top %d by highest count on any one engine are shown, ordered by total namings summed across the four engines (used only to order the rows; ties go to the business named by more engines, then by name). This is a count, not a ranking and not an endorsement.' % (p['businesses_named_total'], len(tb)) + '</p>\n'
     if p['guarded_not_ranked']:
         s += P13 + '%d generic phrases (directories, review sites, certifications, topic words) were set apart and are not counted as businesses.' % p['guarded_not_ranked'] + '</p>\n'
     return s
@@ -70,10 +81,10 @@ def build(t, city, pairs):
     foot = t[t.index('<div class="footer">'):]
     foot = foot.replace(OLD_F1, NEW_F1); foot = F1_RX.sub(NEW_F1, foot); foot = OLD_F2.sub(NEW_F2, foot)
     ws = min(p['window_start'] for p in pairs); we = max(p['window_end'] for p in pairs)
-    meta = ('<div class="meta">\n<p>As of %s. Page built %s.</p>\n<p>%d niche%s for this market, 4 engines asked per niche.</p>\n'
+    meta = ('<div class="meta">\n<p>As of %s (newest evidence date). Page built %s.</p>\n<p>%d niche%s for this market, 4 engines asked per niche.</p>\n'
             '<p>Windows run from each niche\'s earliest to its latest row date, within %s to %s.</p>\n</div>\n') % (
-            BUILT, BUILT, len(pairs), '' if len(pairs) == 1 else 's', ws, we)
-    body = '<h2>Engine coverage</h2>\n<p>Each niche below was asked of Perplexity, OpenAI, Anthropic and Gemini on its own days; the answers that returned text per engine are stated with each niche.</p>\n'
+            we, BUILT, len(pairs), '' if len(pairs) == 1 else 's', ws, we)
+    body = '<h2>Engine coverage</h2>\n<p>Each niche below was asked of Perplexity, OpenAI, Anthropic and Gemini on its own days; the answers recorded (status OK) per engine are stated with each niche.</p>\n'
     body += '<h2>Businesses named, by engine</h2>\n<p style="font-size:13px;color:#666;">' + RULE + '</p>\n<p style="font-size:13px;color:#666;">' + DQ5 + '</p>\n'
     body += ''.join(section(p) for p in pairs)
     body += '<h2>Markets and query segments covered</h2>\n' + P13 + 'Niches rolled into this market page: ' + ', '.join(E(p['niche']) for p in pairs) + '.</p>\n'
@@ -87,5 +98,13 @@ for mk, f in PAGES.items():
     if not pairs: left.append(f); continue
     t = open(f, encoding='utf-8').read()
     open(f, 'w', encoding='utf-8', newline='').write(build(t, mk, pairs)); changed.append(f)
-import glob
-print('rebuilt', len(changed), changed); print('unchanged (market not in data file)', sorted(set(glob.glob('market_*.html')) - set(changed)))
+import glob, os
+# pages of markets with no pair in the data file (Tampa, bare US): the stamp is relabelled, nothing else changes
+for f in ('market_tampa.html', 'market_us.html'):
+    if not os.path.exists(f) or any(p['market'] in ('Tampa FL', 'Tampa', 'US') for p in d['pairs']): continue
+    t = open(f, encoding='utf-8', newline='').read()
+    if STALE_RX.search(t): open(f, 'w', encoding='utf-8', newline='').write(STALE_RX.sub(lambda m: STALE_FMT % m.group(1), t, count=1))
+if os.path.exists(METHOD):
+    mt = open(METHOD, encoding='utf-8', newline='').read()
+    if M_OLD in mt: open(METHOD, 'w', encoding='utf-8', newline='').write(mt.replace(M_OLD, M_NEW))
+print('rebuilt', len(changed), changed); print('not in data file, stamp relabelled not refreshed (no other change)', sorted(set(glob.glob('market_*.html')) - set(changed)))
