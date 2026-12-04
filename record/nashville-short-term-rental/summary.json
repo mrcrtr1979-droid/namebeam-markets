@@ -4,32 +4,32 @@
   "niche": "short-term rental / Airbnb",
   "shape": "day_pages",
   "window_first": "2026-08-05",
-  "window_last": "2026-12-02",
-  "run_days": 118,
-  "rows_total": 609,
+  "window_last": "2026-12-03",
+  "run_days": 119,
+  "rows_total": 614,
   "by_engine": {
     "openai": {
-      "rows": 120,
-      "ok": 111,
-      "days_with_ok": 110
+      "rows": 121,
+      "ok": 112,
+      "days_with_ok": 111
     },
     "anthropic": {
-      "rows": 120,
-      "ok": 120,
-      "days_with_ok": 118
+      "rows": 121,
+      "ok": 121,
+      "days_with_ok": 119
     },
     "perplexity": {
-      "rows": 123,
-      "ok": 119,
-      "days_with_ok": 114
+      "rows": 124,
+      "ok": 120,
+      "days_with_ok": 115
     },
     "gemini": {
-      "rows": 123,
-      "ok": 58,
-      "days_with_ok": 57
+      "rows": 124,
+      "ok": 59,
+      "days_with_ok": 58
     },
     "google_serp": {
-      "rows": 123,
+      "rows": 124,
       "ok": 72,
       "days_with_ok": 69
     }
@@ -1340,18 +1340,29 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/nashville-short-term-rental/all.csv",
-      "sha256": "53eb2532e52b2da8e158280ca8c51f57f93851da787cfeb71f111c9338efc9a2"
+      "sha256": "4711871220ce73d1cd869e46cb589bf7bb972d766588c5c38f41782e77cc4d57"
     },
-    "day_csv_count": 118,
+    "day_csv_count": 119,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/nashville-short-term-rental/changes.csv",
-      "sha256": "ca2fd9af15d96cb6df47d76314f10c545a1e5484a2e2b91533778d51d42f73f1"
+      "sha256": "31bfdb3be8ae4e352f184a322678a03ffc65f6c6b8f51bb25f1b10a21e166f9f"
     }
   },
   "engine_behavior": {
@@ -1380,7 +1391,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-03 08:08:50 UTC",
+  "generated_utc": "2026-12-04 15:18:08 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

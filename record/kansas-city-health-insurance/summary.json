@@ -4,34 +4,34 @@
   "niche": "health insurance brokers",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-12-02",
-  "run_days": 114,
-  "rows_total": 577,
+  "window_last": "2026-12-03",
+  "run_days": 115,
+  "rows_total": 582,
   "by_engine": {
     "openai": {
-      "rows": 115,
-      "ok": 110,
-      "days_with_ok": 109
+      "rows": 116,
+      "ok": 111,
+      "days_with_ok": 110
     },
     "anthropic": {
-      "rows": 115,
-      "ok": 115,
-      "days_with_ok": 114
+      "rows": 116,
+      "ok": 116,
+      "days_with_ok": 115
     },
     "perplexity": {
-      "rows": 115,
-      "ok": 112,
-      "days_with_ok": 111
+      "rows": 116,
+      "ok": 113,
+      "days_with_ok": 112
     },
     "gemini": {
-      "rows": 117,
-      "ok": 57,
-      "days_with_ok": 57
+      "rows": 118,
+      "ok": 58,
+      "days_with_ok": 58
     },
     "google_serp": {
-      "rows": 115,
-      "ok": 77,
-      "days_with_ok": 76
+      "rows": 116,
+      "ok": 78,
+      "days_with_ok": 77
     }
   },
   "by_date": [
@@ -1303,18 +1303,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/kansas-city-health-insurance/all.csv",
-      "sha256": "cde49a588f350f01a3bd659acffed6e36d0404f59d6ede5f297bf3d76d0060db"
+      "sha256": "3ebc4be936aa1266d4b39b03341f99a82f940fd7bc204f625c210caa3a46c637"
     },
-    "day_csv_count": 114,
+    "day_csv_count": 115,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/kansas-city-health-insurance/changes.csv",
-      "sha256": "bee62ece7168c0359eca1fce4a52c5340e6bb1a1e15adb3e601c8ff5fc8b55b0"
+      "sha256": "d6d96b1ae268f9349f701e7902b3ce7847487c243f4d2310c02c5c8e6a31f99b"
     }
   },
   "engine_behavior": {
@@ -1343,7 +1355,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-03 08:08:50 UTC",
+  "generated_utc": "2026-12-04 15:18:08 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
