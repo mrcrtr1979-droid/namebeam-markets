@@ -9,13 +9,17 @@ businesses table, niche list) and the two footer lines that named the old file a
 Pages whose market is not in the data file are left unchanged and listed. Zero model calls, stdlib only.
 2026-11-11 (LB40): the build date is an argument, default today in UTC; the data-source footer line names the file passed in and
 its window end, so a later copy of explorer_data.json rebuilds the pages with a current stamp and footer.
-Usage (repo root): python3 -I -B scripts/rebuild_market_pages.py [DATA_FILE] [BUILT | --built YYYY-MM-DD]
+2026-12-01 (J1201-76): the free-check body line is written by this script, once per page, directly under the dated meta block, tagged
+utm_source=markets&utm_medium=body (it was an untagged footer line, so a click from it read as direct traffic). --body-link-only moves
+just that line on every market_*.html and touches nothing else; a full rebuild keeps it in the same place.
+Usage (repo root): python3 -I -B scripts/rebuild_market_pages.py [DATA_FILE] [BUILT | --built YYYY-MM-DD] | --body-link-only
   DATA_FILE default data/explorer_data_2026-10-22.json; BUILT default today (UTC)."""
 import json, re, sys, html, datetime, argparse
 _ap = argparse.ArgumentParser()
 _ap.add_argument('data', nargs='?', default='data/explorer_data_2026-10-22.json')
 _ap.add_argument('built_pos', nargs='?', default=None, metavar='BUILT')
 _ap.add_argument('--built', default=None, help='YYYY-MM-DD stamp for "Page built"; default today in UTC')
+_ap.add_argument('--body-link-only', action='store_true', help='only place the tagged free-check body line on every market_*.html')
 _a = _ap.parse_args()
 DATA = _a.data
 BUILT = _a.built or _a.built_pos or datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
@@ -42,6 +46,17 @@ F1_RX = re.compile(r'Data source: Namebeam public record, data/explorer_data_\d{
 NEW_F1 = None   # set after the data file is read (names the file and its window end)
 OLD_F2 = re.compile(r'Counts above are computed at generation time from the corpus file read for this run and can be reproduced by running gen_market_pages\.py again against the same file\.')
 NEW_F2 = 'Counts above are computed from the data file named above and can be reproduced by running scripts/rebuild_market_pages.py against the same file.'
+
+BODY_LINK = '<p>Get your own free check: <a href="https://check.namebeam.ai/?utm_source=markets&amp;utm_medium=body">https://check.namebeam.ai</a></p>\n'
+BODY_RX = re.compile(r'<p>Get your own free check: <a href="https://check\.namebeam\.ai[^"]*">https://check\.namebeam\.ai/?</a></p>\n?')
+META_RX = re.compile(r'<div class="meta">.*?</div>\n', re.S)
+
+def place_body_link(t):
+    """One free-check body line, tagged, directly under the dated meta block; any earlier copy (footer line, tagged or not) is removed first."""
+    t = BODY_RX.sub('', t)
+    m = META_RX.search(t)
+    if not m: raise SystemExit('no <div class="meta"> block: cannot place the body link')
+    return t[:m.end()] + BODY_LINK + t[m.end():]
 
 def section(p):
     a = p['asked_by_engine']
@@ -77,8 +92,17 @@ def build(t, city, pairs):
     body += '<h2>Businesses named, by engine</h2>\n<p style="font-size:13px;color:#666;">' + RULE + '</p>\n<p style="font-size:13px;color:#666;">' + DQ5 + '</p>\n'
     body += ''.join(section(p) for p in pairs)
     body += '<h2>Markets and query segments covered</h2>\n' + P13 + 'Niches rolled into this market page: ' + ', '.join(E(p['niche']) for p in pairs) + '.</p>\n'
-    return h + meta + disc + '\n' + body + foot
+    return place_body_link(h + meta + disc + '\n' + body + foot)
 
+if _a.body_link_only:
+    import glob as _g
+    done = []
+    for f in sorted(_g.glob('market_*.html')):
+        t = open(f, encoding='utf-8').read()
+        u = place_body_link(t)
+        if u != t: open(f, 'w', encoding='utf-8', newline='').write(u)
+        done.append(f)
+    print('body link placed on', len(done), done); sys.exit(0)
 d = json.load(open(DATA, encoding='utf-8'))
 NEW_F1 = F1_FMT % (DATA.replace('\\', '/'), d['window_end'])
 changed, left = [], []
@@ -88,4 +112,7 @@ for mk, f in PAGES.items():
     t = open(f, encoding='utf-8').read()
     open(f, 'w', encoding='utf-8', newline='').write(build(t, mk, pairs)); changed.append(f)
 import glob
-print('rebuilt', len(changed), changed); print('unchanged (market not in data file)', sorted(set(glob.glob('market_*.html')) - set(changed)))
+for f in sorted(set(glob.glob('market_*.html')) - set(changed)):   # pages this data file does not rebuild keep their body, and still get the one tagged line
+    t = open(f, encoding='utf-8').read(); u = place_body_link(t)
+    if u != t: open(f, 'w', encoding='utf-8', newline='').write(u)
+print('rebuilt', len(changed), changed); print('unchanged except the body link (market not in data file)', sorted(set(glob.glob('market_*.html')) - set(changed)))
