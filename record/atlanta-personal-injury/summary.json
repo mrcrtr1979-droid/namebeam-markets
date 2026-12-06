@@ -4,34 +4,34 @@
   "niche": "personal injury attorneys",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-12-04",
-  "run_days": 116,
-  "rows_total": 585,
+  "window_last": "2026-12-05",
+  "run_days": 117,
+  "rows_total": 590,
   "by_engine": {
     "openai": {
-      "rows": 117,
-      "ok": 112,
-      "days_with_ok": 111
+      "rows": 118,
+      "ok": 113,
+      "days_with_ok": 112
     },
     "anthropic": {
-      "rows": 117,
-      "ok": 117,
-      "days_with_ok": 116
+      "rows": 118,
+      "ok": 118,
+      "days_with_ok": 117
     },
     "perplexity": {
-      "rows": 117,
-      "ok": 114,
-      "days_with_ok": 113
+      "rows": 118,
+      "ok": 115,
+      "days_with_ok": 114
     },
     "gemini": {
-      "rows": 117,
-      "ok": 66,
-      "days_with_ok": 66
+      "rows": 118,
+      "ok": 67,
+      "days_with_ok": 67
     },
     "google_serp": {
-      "rows": 117,
-      "ok": 74,
-      "days_with_ok": 74
+      "rows": 118,
+      "ok": 75,
+      "days_with_ok": 75
     }
   },
   "by_date": [
@@ -1329,18 +1329,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/atlanta-personal-injury/all.csv",
-      "sha256": "164ec1243f9fbbcb681c90fb62983f05114044f511e135bb5feb736f7c5cbad0"
+      "sha256": "a234a977ec69fc222d68d48b9c965197610399ccdeff6e740b197f5a84fa816b"
     },
-    "day_csv_count": 116,
+    "day_csv_count": 117,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/atlanta-personal-injury/changes.csv",
-      "sha256": "f71034b0cee2915ca95515ecb2cdf3bdac2a3c4484ce68f27f1500df03d72c0f"
+      "sha256": "d24b4cae14f91a5981257fd005c3f439dfef00b6f96586979b0509cad6f2bf2b"
     }
   },
   "engine_behavior": {
@@ -1369,7 +1381,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-05 15:54:13 UTC",
+  "generated_utc": "2026-12-06 15:56:10 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
