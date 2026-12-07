@@ -30,7 +30,7 @@
 <p>In each of the 7 cells in the table, 2026-08-26 to 2026-11-10, every engine's answers fall on distinct dates: the record files hold as many dates as answers, and each engine's answers equal its total in the data file.</p>
 <p>Source: record/charlotte-tanning-salons/all.csv and the 6 other record files for these cells, rows with status OK, counted 2026-12-07 by study_national_brands_by_engine.py.</p>
 <h2>How the rows were chosen</h2>
-<p>The script lists every business name the data file holds for each local cell, which is every cell whose market is not US nationwide, with up to 10 names per cell, 2026-08-05 to 2026-11-10. It keeps the cells with the window 2026-08-26 to 2026-11-10; cells with other windows are not published here. From those names we kept the chains with locations in more than one state. Brands were picked by hand from the names in the data file; the list is in the script. We kept the bare brand name only. A name with a branch or city added is not a row here, and location-specific strings are counted separately in the record. A chain outside a cell's list of 10 names is not in this table. A name we could not confirm as a chain with locations in more than one state was left out.</p>
+<p>The script lists every business name the data file holds for each local cell, which excludes market labels that start with US nationwide, with up to 10 names per cell, 2026-08-05 to 2026-11-10. It keeps the cells with the window 2026-08-26 to 2026-11-10; cells with other windows are not published here. From those names we kept the chains with locations in more than one state. Brands were picked by hand from the names in the data file; the list is in the script. We kept the bare brand name only. A name with a branch or city added is not a row here, and location-specific strings are counted separately in the record. A chain outside a cell's list of 10 names is not in this table. A name we could not confirm as a chain with locations in more than one state was left out.</p>
 <p>Rows run by trade, then market, then brand name, and the order carries no meaning about which brand is named more often.</p>
 <h2>Brands named, cells with the window 2026-08-26 to 2026-11-10</h2>
 <p>Window of every row: 2026-08-26 to 2026-11-10. Each count is the number of the engine's answers whose text names the brand, out of all of the engine's answers in the cell.</p>
@@ -74,7 +74,7 @@
 <h3>Markets</h3>
 <p>The table covers selected questions in Charlotte NC, Columbus OH and Pleasanton CA. This is a few metros, not the country.</p>
 <h3>What named means</h3>
-<p>The data file states its rule this way: "Text-mention rule: a business counts for an engine on every answer day whose saved answer text names it (whole words, full name); each engine is divided by its own answer days." The note says answer day; the record rows show the unit is a saved answer, as defined above. The count is not a recommendation by the engine and is not our view of any business. A shorter form of a name, or a name with a branch or city added, is a different string and is counted separately.</p>
+<p>The data file states its rule this way: "Text-mention rule: a business counts for an engine on every answer day whose saved answer text names it (whole words, full name); each engine is divided by its own answer days." Here each count is out of the engine’s saved OK answers for the question. The source applies its text-mention rule to the displayed name. A mention does not establish a recommendation or identify a particular branch.</p>
 <h3>Answers by engine</h3>
 <p>Each engine is divided by its own answers. In the table, 2026-08-26 to 2026-11-10, the cells hold 70 to 71 answers for OpenAI, 76 for Anthropic (Claude), 37 to 42 for Gemini and 72 to 73 for Perplexity. Counts from different engines have different totals, so each count is read against its own total.</p>
 <h3>Engines and models</h3>
@@ -127,7 +127,7 @@
     </nav>
     <div class="ce-legal">Carter Enterprise LLC &middot; 30 N Gould St, Ste 65270, Sheridan, WY 82801</div>
     <div class="ce-copy">&copy; 2026 Carter Enterprise LLC. Real numbers. No hype. Receipts. Education, not financial advice.</div>
-    <div class="ce-fine">Namebeam is an educational and marketing service. Not a guarantee of rankings, traffic, or bookings, and not financial, legal, or tax advice. AI answers vary from run to run and can change without notice. Confirm current results with the dated source linked in each entry.</div>
+    <div class="ce-fine">Namebeam is an educational and marketing service. Not a guarantee of rankings, traffic, or bookings, and not financial, legal, or tax advice. AI answers vary from run to run and can change without notice.</div>
   </div>
 <p class="fine" style="margin:8px 0 0;font-size:13px">Namebeam, a Carter Enterprise property. This is the first leg.</p></footer>
 </body>
