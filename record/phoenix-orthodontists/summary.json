@@ -4,32 +4,32 @@
   "niche": "orthodontists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-12-05",
-  "run_days": 58,
-  "rows_total": 273,
+  "window_last": "2026-12-06",
+  "run_days": 59,
+  "rows_total": 278,
   "by_engine": {
     "anthropic": {
-      "rows": 58,
-      "ok": 57,
-      "days_with_ok": 57
-    },
-    "gemini": {
-      "rows": 58,
-      "ok": 42,
-      "days_with_ok": 42
-    },
-    "openai": {
-      "rows": 58,
-      "ok": 53,
-      "days_with_ok": 53
-    },
-    "perplexity": {
-      "rows": 58,
+      "rows": 59,
       "ok": 58,
       "days_with_ok": 58
     },
+    "gemini": {
+      "rows": 59,
+      "ok": 43,
+      "days_with_ok": 43
+    },
+    "openai": {
+      "rows": 59,
+      "ok": 54,
+      "days_with_ok": 54
+    },
+    "perplexity": {
+      "rows": 59,
+      "ok": 59,
+      "days_with_ok": 59
+    },
     "google_serp": {
-      "rows": 41,
+      "rows": 42,
       "ok": 31,
       "days_with_ok": 31
     }
@@ -681,19 +681,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/phoenix-orthodontists/rows.csv",
-      "sha256": "6eb8a47668fc16468a299ac9fee4da57d7b4f27ed45090aae3c49e4a736509ee"
+      "sha256": "6b20d39947264524520dd2ea6c18a3f22662d4294345c56cf440dd7c91558e36"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-12-06 15:56:12 UTC",
+  "generated_utc": "2026-12-07 20:08:56 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best orthodontist in Phoenix for braces or Invisalign?"
