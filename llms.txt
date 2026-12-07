@@ -1,6 +1,6 @@
 # Namebeam markets
 
-> The dated record of which businesses AI engines name, one page per US market and trade, each with a free CSV. Every run day four AI engines and Google are asked the same fixed questions; each answer is saved with a SHA-256 hash. Records are counts of names on a date, not scores and not endorsements. The Edition 1 compilation is CC BY 4.0; provider answer text is outside that license. A Carter Enterprise LLC brand.
+> The dated record of which businesses AI engines name, one page per US market and trade, each with a free CSV. Namebeam asks fixed questions on scheduled run days. See the method for engine coverage and Edition 1 for the raw-answer file hashes. Records are counts of names on a date, not scores and not endorsements. The Edition 1 compilation is CC BY 4.0; provider answer text is outside that license. A Carter Enterprise LLC brand.
 
 Source: https://markets.namebeam.ai/, read 2026-12-07.
 
@@ -18,7 +18,6 @@ Source: the pages linked above, read 2026-12-07.
 ## Quotable facts, each with its date and denominator
 
 - Persistence, Perplexity, 2026-09-01 to 2026-09-27: 2,398 of 5,486 business-day namings (43.7 percent) were returned again the next day. After the Perplexity method change on 2026-09-27, 2026-09-28 to 2026-10-13: 27.1 percent (382 of 1,411). The two windows are not one trend.
-- Same-day overlap of two engines' raw name lists, 2026-09-01 to 2026-09-27: OpenAI with Perplexity 1.1 percent (779 days).
 - Citations of our own domains, 2026-09-01 to 2026-10-13: Perplexity answers that cite a Namebeam owned domain 26 of 2,130; Google organic result pages listing one 0 of 2,010; Google AI Overviews with reference links that cite one 0 of 506 (that field exists from 2026-10-03). OpenAI, Anthropic and Gemini return no source list.
 - Limits: API calls, not phone apps; only Perplexity searches the web in the Edition 1 setup.
 
@@ -27,16 +26,16 @@ Source: https://markets.namebeam.ai/edition-1/, read 2026-12-07.
 ## Files
 
 - [explorer_data.json](https://namebeam.ai/data/explorer_data.json): answer-day counts by engine for OpenAI, Perplexity, Gemini and Anthropic, 92 market-and-niche cells across 27 markets. In the snapshot read on 2026-11-23 its window fields were 2026-08-05 and 2026-11-22.
-- [latest.json](https://markets.namebeam.ai/data/latest.json): run days, total rows and OK rows by market-and-niche record and by engine, regenerated each run day. In the file generated 2026-12-06T15:56:13Z the latest run day is 2026-12-05, with 33 records, 16,892 rows and 14,171 OK rows.
+- [latest.json](https://markets.namebeam.ai/data/latest.json): run days, total rows and OK rows by market-and-niche record and by engine, regenerated each run day. In the file generated 2026-12-06T15:56:13Z the latest run day is 2026-12-05, with 14,171 OK rows out of 16,892 rows in that file.
 - Both files above need no key or account (checked 2026-11-23).
-- [citation_index.json](https://namebeam.ai/data/citation_index.json): the businesses AI engines named. As of 2026-12-03 (generated 2026-12-03T07:58:10Z): 19,010 businesses, 6,147 corroborated, meaning Perplexity or Google search cited the business or two or more engines named it.
-- Each market page links its free CSV at the page address followed by all.csv (27 pages) or rows.csv (6 pages).
+- [citation_index.json](https://namebeam.ai/data/citation_index.json): the businesses AI engines named. In that file, generated 2026-12-03T07:58:10Z, 6,147 of 19,010 businesses were corroborated, meaning Perplexity or Google search cited the business or two or more engines named it. The file's first-seen and last-seen dates are 2026-09-01 and 2026-12-02.
+- Each market record links its CSV.
 
-Source: https://markets.namebeam.ai/data/, data/latest.json and the home page, read 2026-12-07.
+Source: the linked JSON files and https://markets.namebeam.ai/data/, read 2026-12-07.
 
 ## Market records
 
-- 33 market pages: 27 with a page per run day (3,013 day pages), 6 with a CSV and summary only.
+- Market records link to their CSVs. Some also have day pages.
 - All market records: https://markets.namebeam.ai/record/
 - Atlanta GA, dentists: https://markets.namebeam.ai/record/atlanta-dentists/
 - Atlanta GA, hvac repair and replacement: https://markets.namebeam.ai/record/atlanta-hvac/
@@ -85,7 +84,7 @@ Source: the pages linked above, read 2026-12-07.
 
 ## Cite
 
-Cite as: Carter Enterprise LLC (Namebeam). Namebeam AI Visibility Record, Edition 1 (2026). Coverage 2026-09-01 to 2026-10-13. https://markets.namebeam.ai/edition-1/ DOI https://doi.org/10.5281/zenodo.23626831 (version edition-1, published 2026-10-24).
+Cite as: Carter Enterprise LLC (Namebeam). Namebeam AI Visibility Record, Edition 1 (2026). Coverage 2026-09-01 to 2026-10-13. https://markets.namebeam.ai/edition-1/ DOI https://doi.org/10.5281/zenodo.23626831.
 
 Source: https://markets.namebeam.ai/method/, read 2026-12-07.
 
