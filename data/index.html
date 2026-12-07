@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Data and API | Namebeam</title>
 <meta name="description" content="Free CSVs, Edition 1 and per-call rows.">
+<link rel="canonical" href="https://markets.namebeam.ai/data/">
 <link rel="stylesheet" href="/site.css">
 <script src="/posthog.js" defer></script>
 <script type="application/ld+json">
@@ -23,6 +24,82 @@
   "temporalCoverage": "2026-09-01/2026-10-13",
   "url": "https://markets.namebeam.ai/data/",
   "description": "Dated record of which businesses AI answer engines name for local questions in US markets, with the sources the engines returned. Edition 1 covers 2026-09-01 to 2026-10-13 (42 run days). The data pack holds 12180 answer rows (one per raw answer file, with the names each engine returned and the SHA-256 of the raw file), 45637 source URL rows, 28 rows from a Siri panel run by hand, and a metrics table that gives the denominator of every figure. Perplexity, OpenAI, Anthropic and Gemini were called through their programming interfaces, and Google results pages were read. Every file is listed in a SHA-256 manifest and a verify script checks the pack. Licensed CC BY 4.0. CC BY 4.0 covers the compilation (selection, arrangement and structure of the tables), the code, annotations, derived columns and documentation. The raw answer text returned by OpenAI, Anthropic, Google Gemini and Perplexity, and the search result rows, are published as dated factual records and are not licensed by Namebeam; provider terms may apply."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "@id": "https://markets.namebeam.ai/data/#catalog",
+  "name": "Data and API",
+  "url": "https://markets.namebeam.ai/data/",
+  "description": "Files from the Namebeam dated record of which businesses AI engines name. See each dataset for its license scope.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Carter Enterprise LLC",
+    "alternateName": "Namebeam",
+    "url": "https://namebeam.ai/"
+  },
+  "dataset": [
+    {
+      "@type": "Dataset",
+      "@id": "https://markets.namebeam.ai/edition-1/#dataset",
+      "name": "Namebeam AI Visibility Record, Edition 1",
+      "url": "https://markets.namebeam.ai/edition-1/",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.23626831",
+        "url": "https://doi.org/10.5281/zenodo.23626831"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://namebeam.ai/data/explorer_data.json#dataset",
+      "name": "explorer_data.json (schema v3)",
+      "description": "Answer-day counts by engine for OpenAI, Perplexity, Gemini and Anthropic, with up to ten counted business names per market-and-niche cell. A business counts for an engine on each answer day whose saved text mentions its full name as whole words; each share uses that engine's own answer days as the denominator. In the snapshot read on 2026-11-23, the file's window fields were 2026-08-05 and 2026-11-22, and it held 92 market-and-niche cells across 27 markets.",
+      "url": "https://namebeam.ai/data/explorer_data.json",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "creator": {
+        "@type": "Organization",
+        "name": "Carter Enterprise LLC",
+        "alternateName": "Namebeam",
+        "url": "https://namebeam.ai/"
+      },
+      "temporalCoverage": "2026-08-05/..",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://namebeam.ai/data/explorer_data.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://markets.namebeam.ai/data/latest.json#dataset",
+      "name": "latest.json",
+      "description": "Run days, total rows and OK rows by market-and-niche record and by engine. Regenerated each run day.",
+      "url": "https://markets.namebeam.ai/data/latest.json",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "creator": {
+        "@type": "Organization",
+        "name": "Carter Enterprise LLC",
+        "alternateName": "Namebeam",
+        "url": "https://namebeam.ai/"
+      },
+      "temporalCoverage": "2026-08-05/..",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://markets.namebeam.ai/data/latest.json"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
