@@ -56,7 +56,7 @@ class DataTeamsPage(unittest.TestCase):
         for w in HYPE:
             self.assertNotIn(w, low)
         self.assertIsNone(RETIRED.search(self.s))
-        self.assertIn("There is no paid product, no price and no paid licence yet.", self.t)
+        self.assertIn("We currently offer no paid data-team product or licence.", self.t)
 
     def test_the_wall_is_printed_once(self):
         self.assertEqual(self.t.count(WALL), 1)
@@ -81,7 +81,7 @@ class DataTeamsPage(unittest.TestCase):
             "OpenAI name-based figures start on 2026-09-06.",
             "from 2026-10-25 Perplexity answer text is held privately",
             "https://doi.org/10.5281/zenodo.23626831",
-            "(version edition-1, published 2026-10-24)",
+            "(version edition-1). The Edition 1 page says it was released on 2026-10-15; its page data lists a modified date of 2026-10-24.",
         ):
             self.assertIn(needle, self.t, needle)
         self.assertEqual(1830 + 6330, 8160)
@@ -94,14 +94,16 @@ class DataTeamsPage(unittest.TestCase):
         sec = text_of(self.s[a:self.s.index("<h2>Tell us what you need</h2>")])
         for needle in (
             "data/prompts.csv, which lists all 73 questions in the exact words asked",
-            "prompt_text field",
             "in a record CSV, one row is one engine on one day",
             "one row is one raw answer file, with its source_file name and SHA-256",
             "its check_id column is the raw answer file name without .json",
             "The Edition 1 README does not name a join key, so treat the README as the reference.",
-            "licensed under CC BY 4.0, which allows commercial use if you give credit",
-            "needs a separate commercial license from Carter Enterprise LLC; none is on offer yet, so ask us.",
-            "are not stated yet; ask us.",
+            "CC BY 4.0 allows commercial reuse of Namebeam's Edition 1 compilation when you follow the licence terms, including attribution.",
+            "Ask us about reusing our compilation without attribution.",
+            "Check the applicable rights before reusing engine-written text or material from linked sites.",
+            "The Edition 1 raw answer files, in corpus/e1",
+            "each carry their question in the prompt_text field.",
+            "For the daily record, the method page says to read prompt_text in each dated file.",
         ):
             self.assertIn(needle, sec, needle)
         self.assertEqual(len(re.findall(r"Source: .*?Read 2026-\d\d-\d\d", self.s[a:self.s.index("<h2>Tell us what you need</h2>")], re.S)), 1)

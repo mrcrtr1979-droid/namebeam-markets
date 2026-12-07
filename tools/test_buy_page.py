@@ -87,14 +87,47 @@ class BuyPage(unittest.TestCase):
             "Every pack uses Edition 1 of the Namebeam public record, covering September 1 through October 13, 2026.",
             "We email the pack within three business days after we receive both your payment and your complete selection of eligible markets.",
             "Business days are Monday through Friday, Central time.",
-            "you may choose a listed replacement or request a full refund before delivery",
-            "we will issue a full refund to the original payment method unless you agree in writing to a new delivery date",
+            "If we cannot deliver a market you name, we will issue a full refund unless you choose an eligible replacement.",
+            "If we miss the delivery deadline, we will issue a full refund. We send full refunds to the original payment method.",
             "Not included: audits of individual businesses, and any promise about results.",
             "Stripe checkout shows any applicable taxes and the final total before payment.",
             "You may also request a full refund for any reason within 7 days of the delivery email: email terry@namebeam.ai from the address you used at checkout.",
-            "This is a dated trial offer: orders close at 11:59 PM CT on December 20, 2026.",
+            "This is a dated trial offer: New payments close at 11:59 PM CT on December 20, 2026. If you paid by then, you can still email your selection after orders close.",
         ):
             self.assertIn(needle, t)
+
+    def test_the_refund_exceptions_are_gone_and_the_order_page_links_terms_and_refund(self):
+        """Counter release reply 2026-12-07 (patches 1, 6, 7, 9 to 11): no replacement-or-refund choice, no written-extension exception."""
+        t = text_of(read("buy/index.html"))
+        for gone in ("request a full refund before delivery", "unless you agree in writing to a new delivery date",
+                     "The raw files are public in the namebeam-visibility-index repository",
+                     "The two can differ by a day for one engine"):
+            self.assertNotIn(gone, t)
+        for need in ("The repository provides public raw files where available. Some answer text is held privately.",
+                     "Failed requests can reduce the number of answered days."):
+            self.assertIn(need, t)
+        s = read("buy/index.html")
+        self.assertEqual(s.count('href="https://namebeam.ai/terms/"'), 1)
+        self.assertEqual(s.count('href="https://namebeam.ai/refund/"'), 1)
+
+    def test_the_payment_received_page_follows_the_order_page(self):
+        """/thanks/pack/ is noindex and has no Stripe link; it repeats the delivery and refund terms of /buy/ and prints the wall in short."""
+        s = read("thanks/pack/index.html")
+        t = text_of(s)
+        self.assertIn("<title>Agency pack: after paying | Namebeam</title>", s)
+        self.assertIn("<h1>After paying, email us your markets.</h1>", s)
+        self.assertIn("<span>After paying</span>", s)
+        self.assertNotIn("Payment received", s)
+        self.assertIn("The public record is free. It takes no payments, and paying for the pack cannot change it.", t)
+        for need in ("We email the pack within three business days after we receive both your payment and your complete selection of eligible markets.",
+                     "Business days are Monday through Friday, Central time.",
+                     "we will issue a full refund unless you choose an eligible replacement.",
+                     "You may also request a full refund for any reason within 7 days of the delivery email"):
+            self.assertIn(need, t)
+        for gone in ("request a full refund before delivery", "unless you agree in writing", "hello@", "24 hours"):
+            self.assertNotIn(gone, s)
+        self.assertNotIn("buy.stripe.com", s)
+        self.assertIn('name="robots" content="noindex"', s)
 
     def test_orders_questions_and_refunds_go_to_terry_on_the_pack_pages(self):
         """Terry 2026-12-07 (terms approved): orders, questions and refunds go to terry@namebeam.ai. No hello@ on the three pack pages."""
