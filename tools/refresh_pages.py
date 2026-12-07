@@ -23,6 +23,8 @@ import csv
 # LB-101: the check link block shared with the build test; -I drops the script directory from sys.path, so add it.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lb101_check_links  # noqa: E402
+import record_sentence  # noqa: E402  (2026-12-07 correction, R111)
+import doors_strip  # noqa: E402  (2026-12-07, R111, Counter ruling)
 
 
 class RefreshError(Exception):
@@ -546,6 +548,12 @@ class PageRefresher:
 
         html = self.replace_marker(page_name, html, 'hub-rows', '\n'.join(rows_html))
 
+        # 2026-12-07 (R111, Counter ruling): the one strip under the free table (tools/doors_strip.py holds the block, the audience switch and the grader).
+        with_strip = doors_strip.insert_block('record_index', html)
+        if with_strip != html:
+            self.changes.append({'marker': 'doors-strip', 'page': page_name, 'old': '', 'new': 'strip written'})
+            html = with_strip
+
         self.write_page(page_name, html)
         return self.changes[changes_before:]
 
@@ -683,6 +691,20 @@ class PageRefresher:
             if cleaned != html:
                 self.changes.append({'marker': 'retired-offer-removed', 'page': page_name, 'old': 'present', 'new': 'removed'})
                 html = cleaned
+
+            # 2026-12-07 correction (R111): "We do not sell to the businesses we measure." is false; tools/record_sentence.py
+            # holds the replacement once. A page that no longer carries the old sentence is unchanged.
+            corrected = record_sentence.retire(html)
+            if corrected != html:
+                self.changes.append({'marker': 'record-sentence-corrected', 'page': page_name, 'old': record_sentence.OLD, 'new': record_sentence.NEW})
+                html = corrected
+
+            # 2026-12-07 (R111, Counter ruling): the strip under the free record points at ONE offer, chosen by audience (tools/doors_strip.py
+            # STRIP_AUDIENCE); a page that already carries the current strip is unchanged, and the switch "off" removes it on the next run.
+            with_strip = doors_strip.insert_block('record', html, slug)
+            if with_strip != html:
+                self.changes.append({'marker': 'doors-strip', 'page': page_name, 'old': '', 'new': 'strip written'})
+                html = with_strip
 
             # Get data for this market
             summary = self.markets_data.get(slug, {})

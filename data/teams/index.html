@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For data teams: what the Namebeam record holds, what is free, what is missing | Namebeam</title>
+<meta name="description" content="What the dated Namebeam record holds, what a data team can download free, the known gaps, and four questions to answer by email.">
+<link rel="stylesheet" href="/site.css">
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="/" style="text-decoration:none">
+    <img src="https://namebeam.ai/logo_namebeam_avatar.png" alt="Namebeam emblem" style="height:46px;width:auto;display:block;border-radius:10px">
+    <div><div class="name">Name<span>beam</span></div><div class="tag">The dated record of who AI names</div></div>
+  </a>
+  <nav>
+    <a href="/record/">The record</a><a href="/agencies/">Agencies</a><a href="/data/">Data and API</a><a href="https://namebeam.ai/?utm_source=markets&amp;utm_medium=crosslink">Namebeam</a><a class="btn" href="/check/" style="padding:8px 14px;margin-left:18px">Free check</a>
+  </nav>
+</header>
+<main>
+<div class="pv-wrap"><div class="pv-crumbs"><a href="/">Namebeam</a> / <a href="/data/">Data and API</a> / <span>For data teams</span></div>
+<h1>For data teams</h1>
+<p>This page is for software vendors, research teams and fund-data teams that want a dated outside reference for what AI answer engines say, and a way to check it. It describes the public Namebeam record, what is free, and what is missing.</p>
+<h2>What the record is</h2>
+<p>On run days, a program sends fixed questions about local businesses in US markets to AI answer engines and Google. The record tracks Anthropic, Gemini, OpenAI and Perplexity. Where an answer file is public, you can check it against the SHA-256 hash in the record. Known gaps lists missing runs and limits on public access. The daily record starts on 2026-08-05.</p>
+<p>Edition 1 is a fixed release of that record. It covers 2026-09-01 to 2026-10-13: 42 run days out of 43 calendar dates, with no run on 2026-10-05. Of the 12,180 rows for that period, 8,160 record AI engine calls, 2,010 record Google result-page checks and 2,010 record engine agreement. Of the 8,160 AI engine calls, 6,330 returned answers and 1,830 failed. Of the 2,010 Google checks, 892 had unreadable result pages. Failed calls are labeled and excluded from counts of answers that named no businesses.</p>
+<p>Edition 1 has a DOI: <a href="https://doi.org/10.5281/zenodo.23626831">https://doi.org/10.5281/zenodo.23626831</a> (version edition-1). The Edition 1 page says it was released on 2026-10-15; its page data lists a modified date of 2026-10-24. The <a href="/corrections/">corrections log</a> lists each dated error and what changed, and the old figure stays visible and is marked as superseded. The <a href="/verify/">verify page</a> shows how to recompute the SHA-256 of a raw answer file on your own machine.</p>
+<p class="pv-note">Source: the <a href="/edition-1/">Edition 1 page</a> and releases/edition-1/README.md (public repository); the <a href="/method/">method page</a> and data/latest.json (DOI, start of the daily record); the corrections page. Read 2026-12-07.</p>
+<h2>What a data team can get free</h2>
+<p>The data page, read 2026-12-07, says the record is free to read and download under CC BY 4.0, with credit to Namebeam (namebeam.ai), with no form and no gate.</p>
+<ul>
+<li>The record CSVs: organized by market and trade, with dated rows that list the engine, status and available answer-file references and hashes. manifest.sha256 lists the hash of every CSV. Start at <a href="/record/">the record</a>.</li>
+<li>The Edition 1 pack in the <a href="https://github.com/mrcrtr1979-droid/namebeam-visibility-index/tree/main/releases/edition-1">public repository</a>: the answers, sources and metrics tables, the code that computes the metrics, and a file manifest with a script to check it.</li>
+<li>The raw answer files, public JSON files for Edition 1, in <a href="https://github.com/mrcrtr1979-droid/namebeam-visibility-index/tree/main/corpus/e1">corpus/e1</a> of the same repository.</li>
+<li>The JSON files that need no key and no account, latest.json and explorer_data.json, described on <a href="/data/">the data page</a>.</li>
+<li><a href="/agency/sample-pack/">The free Dallas residential roofing sample pack</a> contains PDFs, dated CSVs, a README and a manifest. It is labelled SAMPLE NOT FOR SALE.</li>
+</ul>
+<p class="pv-note">Source: the Edition 1, record, method, data and sample pack pages. Read 2026-12-07.</p>
+<h2>Known gaps</h2>
+<p>These are the gaps we know of. Failed calls are labeled rows in the files, and a day with no run is absent.</p>
+<ul>
+<li>Failed AI engine calls from 2026-09-01 through 2026-10-13, by engine: Anthropic 0 of 2,010, Gemini 1,668 of 2,010, OpenAI 6 of 2,010, Perplexity 156 of 2,130.</li>
+<li>Gemini: quota errors affected runs from 2026-09-01 through 2026-09-26. All Gemini calls on run days from 2026-09-27 through 2026-10-13 failed with HTTP 402.</li>
+<li>OpenAI: the name lists are empty on every row from 2026-09-01 to 2026-09-05 (235 of 235 rows), because the name extractor returned none. OpenAI name-based figures start on 2026-09-06.</li>
+<li>Perplexity: 156 of 2,130 calls failed (HTTP 401 on 2026-09-02 to 2026-09-04). On 2026-09-28 we moved our calls to its Agent API, with web search forced on, so Edition 1 reports the periods before and after apart.</li>
+<li>2026-10-05: there was no run on that date, for any engine. It is a gap, absent from every table, and not a day of zero answers.</li>
+<li>Private answer text: from 2026-10-25 Perplexity answer text is held privately, and from 2026-11-09 its source lists are too. Public rows keep hashes, lengths, counts and dates. OpenAI and Anthropic answer text stays public.</li>
+<li>OpenAI model: on 2026-11-10 we changed the model we ask from gpt-5-mini-2025-08-07 to gpt-5.6-terra.</li>
+<li>Scope: US local markets and nationwide question sets, asked through the engines' APIs, not the apps people open on a phone. A name in an answer is a string an engine wrote, not a recommendation by us.</li>
+</ul>
+<p class="pv-note">Source: releases/edition-1/README.md (Gemini note, Known gaps); the Edition 1 page; the method page. Read 2026-12-07.</p>
+<h2>Before you write</h2>
+<p>Three questions buyers ask first, answered from files that are already public.</p>
+<ul>
+<li>Where to download files and see the markets, trades and exact questions: <a href="/record/">the record</a> has one page for each market and trade, each with a free CSV. The Edition 1 <a href="https://github.com/mrcrtr1979-droid/namebeam-visibility-index/tree/main/releases/edition-1">pack</a> has data/prompts.csv, which lists all 73 questions in the exact words asked. The Edition 1 raw answer files, in <a href="https://github.com/mrcrtr1979-droid/namebeam-visibility-index/tree/main/corpus/e1">corpus/e1</a>, each carry their question in the prompt_text field. For the daily record, the <a href="/method/">method page</a> says to read prompt_text in each dated file. <a href="/data/">The data page</a> lists the live JSON files.</li>
+<li>What one row is: in a record CSV, one row is one engine on one day. In the Edition 1 answers table, one row is one raw answer file, with its source_file name and SHA-256. In the sources table, one row is one URL an engine returned as a source, and its check_id column is the raw answer file name without .json (<a href="https://github.com/mrcrtr1979-droid/namebeam-visibility-index/blob/main/datasets/e1/sources/README.md">sources README</a>). The metrics table is by window and engine, not by row. The Edition 1 README does not name a join key, so treat <a href="https://github.com/mrcrtr1979-droid/namebeam-visibility-index/blob/main/releases/edition-1/README.md">the README</a> as the reference.</li>
+<li>What you may use commercially: CC BY 4.0 allows commercial reuse of Namebeam's Edition 1 compilation when you follow the licence terms, including attribution. Ask us about reusing our compilation without attribution. Check the applicable rights before reusing engine-written text or material from linked sites.</li>
+</ul>
+<p class="pv-note">Source: the record, method, data and Edition 1 pages; releases/edition-1/README.md, data/prompts.csv and the answers table header, and datasets/e1/sources/README.md in the public repository. Read 2026-12-07.</p>
+<h2>Tell us what you need</h2>
+<p>The Namebeam public record is free to read, download and check. The public record takes no payments. Payment cannot change what we ask, run, publish, remove or correct. Its questions, runs and corrections follow the same rules for everyone.</p>
+<p>The record is free. We are asking what data teams need. We currently offer no paid data-team product or licence.</p>
+<p>Answer four questions by email:</p>
+<ol>
+<li>What would you use the record for?</li>
+<li>Which markets or categories do you need?</li>
+<li>How often do you need it: daily, or as a fixed dated release?</li>
+<li>Optional: What budget range, if any, should we keep in mind?</li>
+</ol>
+<!--email_off--><a class="btn" href="mailto:terry@namebeam.ai?subject=Data%20team%3A%20sample%20and%20questions&amp;body=Sample%20and%20questions%20from%20a%20data%20team.%0A%0A1.%20What%20would%20you%20use%20the%20record%20for%3F%0A%0A2.%20Which%20markets%20or%20categories%20do%20you%20need%3F%0A%0A3.%20How%20often%20do%20you%20need%20it%20%28daily%2C%20or%20as%20a%20fixed%20dated%20release%29%3F%0A%0A4.%20Optional%3A%20What%20budget%20range%2C%20if%20any%2C%20should%20we%20keep%20in%20mind%3F%0A">Email the four questions to terry@namebeam.ai</a><!--/email_off-->
+<p class="pv-note">Or write to <!--email_off--><a href="mailto:terry@namebeam.ai">terry@namebeam.ai</a><!--/email_off--> with the subject "Data team: sample and questions". Replies come by email. There is no form on this page.</p></div>
+</main>
+
+<footer class="ce-foot">
+  <div class="ce-net">
+    <div class="ce-slogan">Every claim owes the future a receipt.</div>
+    <div class="ce-kick">Part of the Carter Enterprise Network</div>
+    <div class="ce-parent">CARTER ENTERPRISE LLC</div>
+    <nav class="ce-legs" data-xlinks="1021" aria-label="Carter Enterprise network">
+      <a href="https://trunkline.money/?utm_source=markets&amp;utm_medium=crosslink" target="_blank" rel="noopener">TRUNKLINE</a>
+      <a href="https://namebeam.ai/?utm_source=markets&amp;utm_medium=crosslink" target="_blank" rel="noopener">NAMEBEAM</a>
+      <a href="https://markets.namebeam.ai/">NAMEBEAM MARKETS</a>
+      <a href="https://check.namebeam.ai/?utm_source=markets&amp;utm_medium=crosslink" target="_blank" rel="noopener">FREE CHECK</a>
+      <a href="https://proof.namebeam.ai/?utm_source=markets&amp;utm_medium=crosslink" target="_blank" rel="noopener">PROOF RECORD</a>
+      <a href="https://thereceiptsindex.com/?utm_source=markets&amp;utm_medium=crosslink" target="_blank" rel="noopener">THE RECEIPTS INDEX</a>
+      <a href="https://receiptsindex.com/?utm_source=markets&amp;utm_medium=crosslink" target="_blank" rel="noopener">THE FILING ROOM</a>
+      <a href="https://api.receiptsindex.com/?utm_source=markets&amp;utm_medium=crosslink" target="_blank" rel="noopener">RECEIPTS API</a>
+      <a href="https://shop.namebeam.ai/?utm_source=markets&amp;utm_medium=crosslink" target="_blank" rel="noopener">MAKER'S RECEIPT SHOP</a>
+      <a href="https://r.namebeam.ai/?utm_source=markets&amp;utm_medium=crosslink" target="_blank" rel="noopener">MAKER'S RECEIPT RECORDS</a>
+    </nav>
+    <nav class="ce-social">
+      <a href="https://x.com/namebeamai" target="_blank" rel="noopener">X</a>
+      <a href="https://namebeam.ai/company">Company</a>
+      <a href="https://www.youtube.com/channel/UC63mV8l26O0pB6S-tDRVTtg" target="_blank" rel="noopener">YouTube</a>
+      <!--email_off--><a href="mailto:terry@namebeam.ai">Contact</a><!--/email_off-->
+      <a href="/privacy/">Privacy</a>
+    </nav>
+    <nav class="ce-legs" id="receipts-links">
+      <a href="https://markets.namebeam.ai/report/october-2026/">October 2026 report</a>
+      <a href="https://markets.namebeam.ai/ai-picks/">AI Picks chart</a>
+      <a href="https://markets.namebeam.ai/sources/">Sources AI engines read</a>
+      <a href="https://markets.namebeam.ai/agency/">For agencies</a>
+      <a href="https://namebeam.ai/citation-ledger">Citation ledger</a>
+      <a href="https://proof.namebeam.ai/ai-visibility-factors" target="_blank" rel="noopener">AI visibility factors</a>
+      <a href="https://proof.namebeam.ai/" target="_blank" rel="noopener">Proof record</a>
+      <a href="https://api.receiptsindex.com/datasets/" target="_blank" rel="noopener">Public datasets</a>
+    </nav>
+    <div class="ce-legal">Carter Enterprise LLC &middot; 30 N Gould St, Ste 65270, Sheridan, WY 82801</div>
+    <div class="ce-copy">&copy; 2026 Carter Enterprise LLC. Real numbers. No hype. Receipts. Education, not financial advice.</div>
+    <div class="ce-fine">Namebeam is an educational and marketing service. Not a guarantee of rankings, traffic, or bookings, and not financial, legal, or tax advice. AI answers vary from run to run and can change without notice. Confirm current results with the dated source linked in each entry.</div>
+  </div>
+<p class="fine" style="margin:8px 0 0;font-size:13px">Namebeam, a Carter Enterprise property. This is the first leg.</p></footer>
+</body>
+</html>
