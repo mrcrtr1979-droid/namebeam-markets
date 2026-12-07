@@ -5,7 +5,8 @@
    "We do not sell to the businesses we measure." and, where the receipt line exists, reads exactly
    "The record for this market is free to read and download. No one can pay for placement, removal or edits. Questions: email works best, hello@namebeam.ai."
    This grades what the daily job WILL write, so it passes before and after the first refresh puts the sentence on the files.
-3. No record page mentions a pack, a price, a strip or the Monitor (this is a correction, not an offer).
+3. No record page mentions a pack, a price or the Monitor outside the one marked strip <!--nb:doors-strip-->...<!--/nb:doors-strip-->;
+   the strip itself is graded by tools/test_doors_strip.py.
 """
 import os
 import re
@@ -52,7 +53,8 @@ class RecordSentence(unittest.TestCase):
 
     def test_no_offer_words_on_record_pages_in_this_set(self):
         for rel, html in record_pages():
-            self.assertIsNone(OFFER_WORDS.search(record_sentence.retire(html)), rel)
+            outside = re.sub(r"<!--nb:doors-strip-->.*?<!--/nb:doors-strip-->", "", record_sentence.retire(html), flags=re.S)
+            self.assertIsNone(OFFER_WORDS.search(outside), rel)
 
 
 if __name__ == "__main__":
