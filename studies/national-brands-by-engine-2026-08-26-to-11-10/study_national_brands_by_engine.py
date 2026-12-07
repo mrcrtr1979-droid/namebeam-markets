@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""Chain brands named by four AI engines in local question cells: builds the study page and its CSV.
+"""Selected multi-state brands named by four AI engines in local question cells: builds the study page and its CSV.
 
 Reads ../../data/explorer_data_2026-11-10.json (schema v3, window 2026-08-05 to 2026-11-10), found relative to this
-file, and writes next to this file:
+file, and the record files ../../record/<cell>/all.csv for the seven cells in the table, and writes next to this file:
   index.html                            the study page
-  national_brands_rows_2026-11-10.csv   one row per brand, cell and engine
+  national_brands_rows_2026-11-10.csv   one row per brand, cell and engine (file name kept from the first build)
 
 Selection: the script lists every business name the data file holds for a local cell (a market that does not start
-with "US nationwide"), then keeps the names on the BRANDS list below. Every number on the page is computed here from
-the data file. Nothing reads the clock (COUNTED is a constant), so running the script twice gives byte-identical files.
+with "US nationwide") whose window is exactly PAGE_START to PAGE_END, then keeps the names on the BRANDS list below.
+Cells with other windows are not published. Every number on the page is computed here. Nothing reads the clock
+(COUNTED is a constant), so running the script twice gives byte-identical files.
+
+Unit: the data file's asked is a count of saved answers with status OK, not of distinct dates. The script checks that
+against the record CSVs and prints the page's answers-on-dates sentence from them.
 
 Usage:
   py -I study_national_brands_by_engine.py              write index.html and the CSV
-  py -I study_national_brands_by_engine.py --selftest   print PASS or FAIL for four counts re-read by hand; write nothing
+  py -I study_national_brands_by_engine.py --selftest   print PASS or FAIL for four counts re-read by hand and the
+                                                        answers-against-dates checks; write nothing
 Stdlib only. ASCII output only.
 """
 import csv
@@ -24,11 +29,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_NAME = "explorer_data_2026-11-10.json"
 DATA = os.path.join(HERE, "..", "..", "data", DATA_NAME)
+RECORD = os.path.join(HERE, "..", "..", "record")
 SLUG = "national-brands-by-engine-2026-08-26-to-11-10"
 URL = "https://markets.namebeam.ai/studies/" + SLUG + "/"
 CSV_NAME = "national_brands_rows_2026-11-10.csv"
 SCRIPT_NAME = "study_national_brands_by_engine.py"
-PAGE_START = "2026-08-26"   # Table 1 holds the cells whose window is exactly PAGE_START to PAGE_END
+PAGE_START = "2026-08-26"   # only cells whose window is exactly PAGE_START to PAGE_END are published
 PAGE_END = "2026-11-10"
 COUNTED = "2026-12-07"      # the day the counts were made; a constant so the output never changes between runs
 UTM = "utm_source=study&amp;utm_medium=page&amp;utm_content=brands_by_engine_1207"
@@ -37,10 +43,22 @@ MAIL_SUBJECT = "Study%3A%20national%20brands%20by%20engine"
 # Column order on the page and in the CSV. The key is the engine name in the data file.
 ENGINES = (("openai", "OpenAI"), ("anthropic", "Anthropic (Claude)"), ("gemini", "Gemini"), ("perplexity", "Perplexity"))
 
+# The record folder that holds each published cell's all.csv (used for the answers-against-dates check).
+RECORD_SLUGS = {
+    ("Charlotte NC", "tanning salons"): "charlotte-tanning-salons",
+    ("Columbus OH", "tanning salons"): "columbus-tanning-salons",
+    ("Pleasanton CA", "home care agencies"): "pleasanton-home-care",
+    ("Pleasanton CA", "moving companies"): "pleasanton-moving-companies",
+    ("Pleasanton CA", "oil change shops"): "pleasanton-oil-change",
+    ("Pleasanton CA", "real estate agents"): "pleasanton-real-estate-agents",
+    ("Pleasanton CA", "tire shops"): "pleasanton-tire-shops",
+}
+
 # The hand-picked list. A name is on it only when it is written in the data file as the bare brand (no branch or city
 # added) and we are sure it is a chain or franchise brand with locations in more than one state. Names we were not sure
 # of are not on it: a name with a branch or city added, an online-only seller, an agency, and a name that could mean
-# something else. Chain status is our reading, not a field in the data file.
+# something else. Chain status is our reading, not a field in the data file. Only same-window cells are published, so
+# brands that appear only in cells with other windows are not on this list.
 BRANDS = frozenset([
     # auto care and tires
     "Big O Tires", "Discount Tire", "Firestone Complete Auto Care", "Jiffy Lube", "Pep Boys",
@@ -51,21 +69,8 @@ BRANDS = frozenset([
     "Bayada", "BrightStar Care", "Home Instead", "Interim HealthCare", "Right at Home", "Visiting Angels",
     # movers
     "Allied Van Lines", "College HUNKS Hauling Junk",
-    # real estate and property management
-    "Coldwell Banker", "HomeRiver Group", "Keller Williams", "Keyrenter Property Management",
-    "Real Property Management", "Renters Warehouse",
-    # home services
-    "CertaPro Painters", "Five Star Painting", "ONE HOUR Air Conditioning & Heating", "One Hour Heating",
-    "Rescue Rooter",
-    # dental, orthodontics, law
-    "Affordable Dentures", "Morgan & Morgan", "Smile Doctors",
-    # martial arts
-    "ATA Martial Arts", "Gracie Barra",
-    # lenders and banks
-    "Bank of America", "CMG Financial", "Fairway Independent Mortgage", "Guild Mortgage", "Navy Federal",
-    "New American Funding", "NFM Lending", "U.S. Bank",
-    # lodging and other
-    "Holiday Inn", "Royal Farms", "Vacasa",
+    # real estate
+    "Coldwell Banker", "Keller Williams",
 ])
 
 # The four counts re-read by hand: (market, trade, business, {engine: (named, asked)}).
@@ -150,10 +155,12 @@ def is_local(market):
 
 
 def collect(data):
-    """Every top_businesses entry of a local cell whose name is on BRANDS, as one row per brand and cell."""
+    """Every top_businesses entry of a local cell with the page window whose name is on BRANDS: one row per brand and cell."""
     rows, seen = [], set()
     for pr in data["pairs"]:
         if not is_local(pr["market"]):
+            continue
+        if (pr["window_start"], pr["window_end"]) != (PAGE_START, PAGE_END):
             continue
         for b in pr["top_businesses"]:
             name = b["business"]
@@ -176,9 +183,44 @@ def collect(data):
     return rows
 
 
+def record_counts(market, trade):
+    """{engine: (answers, distinct dates)} from the cell's record all.csv: rows with status OK in the page window."""
+    slug = RECORD_SLUGS[(market, trade)]
+    out = dict((e, [0, set()]) for e, _ in ENGINES)
+    with open(os.path.join(RECORD, slug, "all.csv"), encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if (r["market"], r["niche"]) != (market, trade):
+                raise SystemExit("record file %s holds another cell: %s, %s" % (slug, r["market"], r["niche"]))
+            if r["status"] != "OK" or r["engine"] not in out or not (PAGE_START <= r["date"] <= PAGE_END):
+                continue
+            out[r["engine"]][0] += 1
+            out[r["engine"]][1].add(r["date"])
+    return dict((e, (a, len(d))) for e, (a, d) in out.items())
+
+
+def cell_asked(rows):
+    """{(market, trade): {engine: asked}} from the data file rows."""
+    out = {}
+    for r in rows:
+        out[(r["market"], r["trade"])] = dict((e, r["by_engine"][e][1]) for e, _ in ENGINES)
+    return out
+
+
+def record_checks(rows):
+    """[(slug, ok, text)] for each cell: record answers equal the data file's asked, and fall on distinct dates."""
+    res = []
+    for cell, asked in sorted(cell_asked(rows).items()):
+        rc = record_counts(*cell)
+        same = all(rc[e][0] == asked[e] for e, _ in ENGINES)
+        distinct = all(rc[e][0] == rc[e][1] for e, _ in ENGINES)
+        text = "; ".join("%s %d answers on %d dates (data file %d)" % (e, rc[e][0], rc[e][1], asked[e]) for e, _ in ENGINES)
+        res.append((RECORD_SLUGS[cell], same and distinct, text))
+    return res
+
+
 def count_text(named, asked):
     if asked == 0:
-        return "no answer days"
+        return "no answers"
     return "%d of %d" % (named, asked)
 
 
@@ -232,42 +274,29 @@ def csv_text(rows):
 
 
 def build_page(data, rows):
-    t1 = [r for r in rows if (r["window_start"], r["window_end"]) == (PAGE_START, PAGE_END)]
-    t2 = [r for r in rows if (r["window_start"], r["window_end"]) != (PAGE_START, PAGE_END)]
-    ordered = t1 + t2
     window1 = "%s to %s" % (PAGE_START, PAGE_END)
     data_window = "%s to %s" % (data["window_start"], data["window_end"])
     n_brands = len(set(r["business"] for r in rows))
-    cells1 = set((r["market"], r["trade"]) for r in t1)
-    cells2 = set((r["market"], r["trade"]) for r in t2)
-    markets1 = sorted(set(r["market"] for r in t1))
-    markets2 = sorted(set(r["market"] for r in t2))
-    local_pairs = [pr for pr in data["pairs"] if is_local(pr["market"])]
-    n_local_cells = len(local_pairs)
-    n_local_markets = len(set(pr["market"] for pr in local_pairs))
-    ends2 = sorted(set(r["window_end"] for r in t2))
-    starts2 = sorted(set(r["window_start"] for r in t2))
-    only_perplexity = [r for r in t2 if any(r["by_engine"][e][1] == 0 for e, _ in ENGINES)]
-    small = min(days for r in t2 for (_named, days) in r["by_engine"].values() if days > 0)
+    cells = sorted(set((r["market"], r["trade"]) for r in rows))
+    markets = sorted(set(r["market"] for r in rows))
     top_n = data["top_n"]
     method_note = data["method_note"]
-    if not (t1 and t2) or ends2 != [PAGE_END]:
-        raise SystemExit("unexpected row groups")
+    checks = record_checks(rows)
+    if not all(ok for _, ok, _ in checks):
+        raise SystemExit("record answers differ from the data file or fall on repeated dates; the page text assumes they do not")
 
-    jl = find(t1, "Pleasanton CA", "oil change shops", "Jiffy Lube")
-    dt = find(t1, "Pleasanton CA", "tire shops", "Discount Tire")
-    pb = find(t1, "Columbus OH", "tanning salons", "Palm Beach Tan")
+    jl = find(rows, "Pleasanton CA", "oil change shops", "Jiffy Lube")
+    dt = find(rows, "Pleasanton CA", "tire shops", "Discount Tire")
+    pb = find(rows, "Columbus OH", "tanning salons", "Palm Beach Tan")
 
     ranges = {}
-    cell_asked = {}
-    for r in t1:
-        cell_asked[(r["market"], r["trade"])] = {e: r["by_engine"][e][1] for e, _ in ENGINES}
+    asked = cell_asked(rows)
     for e, label in ENGINES:
-        ranges[e] = span([v[e] for v in cell_asked.values()])
+        ranges[e] = span([v[e] for v in asked.values()])
 
-    title = "Which national brands did four AI engines name in answers to local questions, %s?" % window1
-    desc = ("Counts of the answer days on which four AI engines named %d brand names in answers to fixed local "
-            "questions, by market and trade, %s." % (n_brands, window1))
+    title = "Which selected multi-state brands did four AI engines name in answers to local questions, %s?" % window1
+    desc = ("Counts of the answers in which four AI engines named selected multi-state brands, for fixed local questions "
+            "by market and trade, %s." % window1)
 
     p = []
     a = p.append
@@ -288,83 +317,76 @@ def build_page(data, rows):
     a("")
     a("<main>")
     a('<div class="pv-wrap">')
-    a('<div class="pv-crumbs"><a href="/">Namebeam</a> / <a href="/data/">Data and API</a> / <span>Study: national brands by engine</span></div>')
+    a('<div class="pv-crumbs"><a href="/">Namebeam</a> / <a href="/data/">Data and API</a> / <span>Study: selected multi-state brands by engine</span></div>')
     a("<h1>%s</h1>" % h(title))
-    a("<p>On the same question over the same window, one engine named a chain on nearly every answer day and another on none. "
-      "In %s %s, %s, Anthropic (Claude) named %s on %s answer days and OpenAI on %s. Gemini named it on %s and Perplexity on %s. "
-      "In %s %s over the same window, %s was named on %s answer days by Anthropic (Claude), %s by OpenAI, %s by Gemini and %s by Perplexity. "
-      "In %s %s, %s, %s was named on %s answer days by Perplexity, %s by Gemini, %s by OpenAI and %s by Anthropic (Claude).</p>"
+    a("<p>In %s %s, %s, Anthropic (Claude) named %s in %s answers and OpenAI in %s. Gemini named it in %s and Perplexity in %s. "
+      "In %s %s over the same window, %s was named in %s answers by Anthropic (Claude), %s by OpenAI, %s by Gemini and %s by Perplexity. "
+      "In %s %s, %s, %s was named in %s answers by Perplexity, %s by Gemini, %s by OpenAI and %s by Anthropic (Claude).</p>"
       % (h(jl["market"]), h(jl["trade"]), window1, h(jl["business"]), ct(jl, "anthropic"), ct(jl, "openai"),
          ct(jl, "gemini"), ct(jl, "perplexity"),
          h(dt["market"]), h(dt["trade"]), h(dt["business"]), ct(dt, "anthropic"), ct(dt, "openai"), ct(dt, "gemini"),
          ct(dt, "perplexity"),
          h(pb["market"]), h(pb["trade"]), window1, h(pb["business"]), ct(pb, "perplexity"), ct(pb, "gemini"),
          ct(pb, "openai"), ct(pb, "anthropic")))
-    a("<p>We counted the answer days on which each of four AI engines named each of %d brand names in answers to fixed local "
-      "questions. The counts come from the data file for %s. Table 1 has %d rows from %d cells in %d markets, all with the window %s. "
-      "Table 2 has %d rows from %d cells in %d markets, each row with its own window. A cell is one market and one trade with one "
-      "fixed question, for example %s in %s. An answer day is a day with a saved answer from that engine for that cell. "
-      "Each count reads the engine's named answer days out of its own answer days in the cell.</p>"
-      % (n_brands, data_window, len(t1), len(cells1), len(markets1), window1, len(t2), len(cells2), len(markets2),
-         h(jl["trade"]), h(jl["market"])))
+    a("<p>We counted the answers in which each engine named selected brands. The answers respond to fixed local questions. "
+      "The table uses the cells in data/%s with the window %s. It has %d rows for %d distinct brand names, in %d cells in %d "
+      "markets. A cell is one market and one trade with one fixed question, for example %s in %s. An answer is one saved "
+      "answer with status OK from that engine for that cell. Most run dates hold one answer per engine; some hold more, so an "
+      "engine's answers can outnumber the dates in the window. Each count reads the number of an engine's answers whose text "
+      "names the brand, out of all of that engine's answers in the cell.</p>"
+      % (DATA_NAME, window1, len(rows), n_brands, len(cells), len(markets), h(jl["trade"]), h(jl["market"])))
+    a("<p>In each of the %d cells in the table, %s, every engine's answers fall on distinct dates: the record files hold as many "
+      "dates as answers, and each engine's answers equal its total in the data file.</p>" % (len(cells), window1))
+    a("<p>Source: record/%s/all.csv and the %d other record files for these cells, rows with status OK, counted %s by %s.</p>"
+      % (checks[0][0], len(checks) - 1, COUNTED, SCRIPT_NAME))
     a("<h2>How the rows were chosen</h2>")
     a("<p>The script lists every business name the data file holds for each local cell, which is every cell whose market is not "
-      "US nationwide, with up to %d names per cell, %s. From those names we kept the chains with locations in more than one "
-      "state. Brands were picked by hand from the names in the data file; the list is in the script. We kept the bare brand name "
-      "only. A name with a branch or city added is not a row here, and location-specific strings are counted separately in the "
-      "record. A chain outside a cell's list of %d names is not in this table. A name we could not confirm as a chain with "
-      "locations in more than one state was left out.</p>" % (top_n, data_window, top_n))
-    a("<p>Rows run by trade, then market, then brand name, and the order carries no meaning about which brand is named more often. "
-      "The words no answer days mean the data file holds no answer days for that engine in that cell, %s. They do not mean the "
-      "engine named no brand.</p>" % data_window)
-    a("<h2>Table 1: cells with the window %s</h2>" % window1)
-    a("<p>Window of every row in Table 1: %s. Each count is the engine's named answer days out of its answer days in the cell.</p>" % window1)
-    a(table_html(t1))
-    a("<p>Source: data/explorer_data_2026-11-10.json, schema v3, rows with the window %s, counted %s by %s.</p>"
-      % (window1, COUNTED, SCRIPT_NAME))
-    a("<h2>Table 2: other cells, each row with its own window</h2>")
-    a("<p>Table 2 holds the rows from the other local cells in the data file for %s. Each row shows its own window. The windows "
-      "start between %s and %s and end on %s. A count in Table 2 does not compare with a count in another row unless the windows "
-      "match. In %d of the %d rows the cell holds answer days for Perplexity only, and the other engines show no answer days.</p>"
-      % (data_window, starts2[0], starts2[-1], ends2[0], len(only_perplexity), len(t2)))
-    a(table_html(t2))
-    a("<p>Source: data/explorer_data_2026-11-10.json, schema v3, each row's own window as shown, counted %s by %s.</p>"
-      % (COUNTED, SCRIPT_NAME))
+      "US nationwide, with up to %d names per cell, %s. It keeps the cells with the window %s; cells with other windows are not "
+      "published here. From those names we kept the chains with locations in more than one state. Brands were picked by hand "
+      "from the names in the data file; the list is in the script. We kept the bare brand name only. A name with a branch or "
+      "city added is not a row here, and location-specific strings are counted separately in the record. A chain outside a "
+      "cell's list of %d names is not in this table. A name we could not confirm as a chain with locations in more than one "
+      "state was left out.</p>" % (top_n, data_window, window1, top_n))
+    a("<p>Rows run by trade, then market, then brand name, and the order carries no meaning about which brand is named more "
+      "often.</p>")
+    a("<h2>Brands named, cells with the window %s</h2>" % window1)
+    a("<p>Window of every row: %s. Each count is the number of the engine's answers whose text names the brand, out of all of "
+      "the engine's answers in the cell.</p>" % window1)
+    a(table_html(rows))
+    a("<p>Source: data/%s, schema v3, rows with the window %s, counted %s by %s.</p>" % (DATA_NAME, window1, COUNTED, SCRIPT_NAME))
     a("<h2>What the table covers</h2>")
-    a("<p>The CSV holds one row for each brand, cell and engine: %d rows in all, with the columns market, trade, business, engine, "
-      "named, asked, window_start and window_end, from the data file for %s. The engine column uses the data file's names: "
-      "openai, anthropic, gemini and perplexity. A row with asked 0 means the data file holds no answer days for that engine in "
-      "that cell.</p>" % (len(ordered) * len(ENGINES), data_window))
+    a("<p>The CSV holds one row for each displayed brand, cell and engine, with the columns market, trade, business, engine, "
+      "named, asked, window_start and window_end. The engine column uses the data file's names: openai, anthropic, gemini and "
+      "perplexity. The column named holds the engine's answers that name the brand, and the column asked holds all of the "
+      "engine's answers in the cell, %s.</p>" % window1)
     a('<p><a href="%s">Table rows (CSV)</a> | <a href="%s">Method script</a> | <a href="#limits">Limits</a></p>' % (CSV_NAME, SCRIPT_NAME))
     a('<p>The data file behind this page is free: <a href="/data/%s">%s</a> and <a href="/data/">the data page</a>. '
       "Its window is %s.</p>" % (DATA_NAME, DATA_NAME, data_window))
     a('<h2 id="limits">What these counts do not show</h2>')
-    a("<p>Window of Table 1: %s. Table 2 shows each row's own window. The data file ends on %s, so answer days after that date are "
-      "not in any count here.</p>" % (window1, data["window_end"]))
+    a("<p>The table covers %s. The data file ends on %s, so answers after that date are not in any count here.</p>"
+      % (window1, data["window_end"]))
     a("<h3>Questions and sample</h3>")
     a("<p>Each cell has one fixed question in one wording. We chose the questions and asked them through the engines' APIs on run "
       "days, %s. They are not user traffic and not a sample of all searches. Other wordings, other markets or other days could "
-      "give other counts. The wording for each cell is on <a href=\"/record/\">the record pages</a>.</p>" % data_window)
+      "give other counts. The wording for each cell is on <a href=\"/record/\">the record pages</a>.</p>" % window1)
     a("<h3>Markets</h3>")
-    a("<p>The data file holds %d local cells in %d local markets, %s. Table 1 draws on %d cells in %s. Table 2 draws on %d cells in "
-      "%d other markets. This is a few metros, not the country. Table 2 includes rows with as few as %d answer days for an engine, "
-      "and a count out of %d is small.</p>"
-      % (n_local_cells, n_local_markets, data_window, len(cells1), h(join_and(markets1)), len(cells2), len(markets2), small, small))
+    a("<p>The table covers selected questions in %s. This is a few metros, not the country.</p>" % h(join_and(markets)))
     a("<h3>What named means</h3>")
-    a("<p>The data file states its rule this way: \"%s\" The count is not a recommendation by the engine and is not our view of any "
-      "business. A shorter form of a name, or a name with a branch or city added, is a different string and is counted separately.</p>"
+    a("<p>The data file states its rule this way: \"%s\" The note says answer day; the record rows show the unit is a saved "
+      "answer, as defined above. The count is not a recommendation by the engine and is not our view of any business. A shorter "
+      "form of a name, or a name with a branch or city added, is a different string and is counted separately.</p>"
       % h(method_note))
-    a("<h3>Answer days by engine</h3>")
-    a("<p>Each engine is divided by its own answer days. In Table 1, %s, the cells hold %s answer days for OpenAI, %s for "
+    a("<h3>Answers by engine</h3>")
+    a("<p>Each engine is divided by its own answers. In the table, %s, the cells hold %s answers for OpenAI, %s for "
       "Anthropic (Claude), %s for Gemini and %s for Perplexity. Counts from different engines have different totals, so each count "
       "is read against its own total.</p>"
       % (window1, ranges["openai"], ranges["anthropic"], ranges["gemini"], ranges["perplexity"]))
     a("<h3>Engines and models</h3>")
-    a("<p>The engines and models we asked changed during these windows. On 2026-09-28 we moved our Perplexity calls from Sonar chat "
+    a("<p>The engines and models we asked changed during this window. On 2026-09-28 we moved our Perplexity calls from Sonar chat "
       "completions to its Agent API, with web search forced on. On 2026-11-10 we changed the OpenAI model we ask from "
-      "gpt-5-mini-2025-08-07 to gpt-5.6-terra. The Table 1 window includes both dates, so its counts combine answer days from before "
-      "and after each change. Gemini has its own dated changes. The dated list is on <a href=\"/method/\">the method page</a>, and "
-      "corrections are logged on <a href=\"/corrections/\">the corrections page</a>.</p>")
+      "gpt-5-mini-2025-08-07 to gpt-5.6-terra. Both changes fall within the table's window. Gemini has its own dated changes. "
+      "The dated list is on <a href=\"/method/\">the method page</a>, and corrections are logged on "
+      "<a href=\"/corrections/\">the corrections page</a>.</p>")
     a("<p>Source: the method page, Dated method changes, read %s.</p>" % COUNTED)
     a("<h3>Counts, not causes</h3>")
     a("<p>The record shows counts. It does not show why an engine named a brand or left it out. A count is not an order of brands: "
@@ -374,10 +396,10 @@ def build_page(data, rows):
     a("<p>Chain status is our reading, not a field in the data file. A name is on the list only when we were sure it is a chain or "
       "franchise brand with locations in more than one state. The list can miss chains that are in the data file. The list is a "
       "constant in <a href=\"%s\">the script</a>.</p>" % SCRIPT_NAME)
-    a("<p>Source: data/explorer_data_2026-11-10.json, schema v3, window %s, counted %s by %s. Corrections to this page are added "
+    a("<p>Source: data/%s, schema v3, window %s, counted %s by %s. Corrections to this page are added "
       "and dated, never removed. License: CC BY 4.0, credit Namebeam (namebeam.ai), covers these counts and the CSV. Provider "
-      "answers are outside that license.</p>" % (data_window, COUNTED, SCRIPT_NAME))
-    a("<h2>For teams that want the full table</h2>")
+      "answers are outside that license.</p>" % (DATA_NAME, data_window, COUNTED, SCRIPT_NAME))
+    a("<h2>About the data</h2>")
     a('<p><a href="/data/teams/?%s">For data teams: what the record holds and how to write to us</a></p>' % UTM)
     a('<p><!--email_off--><a class="btn" href="mailto:terry@namebeam.ai?subject=%s">Write to us about this table</a><!--/email_off--></p>'
       % MAIL_SUBJECT)
@@ -387,11 +409,11 @@ def build_page(data, rows):
     a(FOOTER)
     a("</body>")
     a("</html>")
-    return "\n".join(p) + "\n", ordered
+    return "\n".join(p) + "\n"
 
 
 def check_expect(rows, page):
-    """Print PASS or FAIL for each hand-read line, against the rows and against the table text in the page."""
+    """Print PASS or FAIL for each hand-read line, against the rows and against the table row in the page."""
     bad = 0
     for market, trade, business, want in EXPECT:
         got = None
@@ -405,16 +427,23 @@ def check_expect(rows, page):
             continue
         want_text = " ".join("%s %d of %d" % (e, n, a) for e, (n, a) in sorted(want.items()))
         got_text = " ".join("%s %d of %d" % (e, got[e][0], got[e][1]) for e in sorted(got))
-        in_page = all((">%d of %d</td>" % (n, a)) in page for (n, a) in want.values())
         row_html = None
         for line in page.splitlines():
             if line.startswith("<tr><td>%s</td><td>%s</td><td>%s</td>" % (market, trade, business)):
                 row_html = line
         in_row = row_html is not None and all(
             ('<td class="n">%d of %d</td>' % want[e]) in row_html for e, _ in ENGINES)
-        ok = (got_text == want_text) and in_page and in_row
+        ok = (got_text == want_text) and in_row
         print("%s %s: %s" % ("PASS" if ok else "FAIL", label,
                              ", ".join("%s %d of %d" % (lab, want[e][0], want[e][1]) for e, lab in ENGINES)))
+        bad += 0 if ok else 1
+    return bad
+
+
+def print_record_checks(rows):
+    bad = 0
+    for slug, ok, text in record_checks(rows):
+        print("%s record/%s/all.csv, status OK, %s to %s: %s" % ("PASS" if ok else "FAIL", slug, PAGE_START, PAGE_END, text))
         bad += 0 if ok else 1
     return bad
 
@@ -422,19 +451,24 @@ def check_expect(rows, page):
 def main(argv):
     data = load()
     rows = collect(data)
-    page, ordered = build_page(data, rows)
-    csv_out = csv_text(ordered)
+    if "--selftest" in argv:
+        bad = print_record_checks(rows)
+        if not bad:
+            bad = check_expect(rows, build_page(data, rows))
+        else:
+            bad += len(EXPECT)
+        total = len(EXPECT) + len(RECORD_SLUGS)
+        print("%d of %d lines PASS" % (total - bad, total))
+        return 1 if bad else 0
+    page = build_page(data, rows)
+    csv_out = csv_text(rows)
     for text in (page, csv_out):
         text.encode("ascii")
-    if "--selftest" in argv:
-        bad = check_expect(rows, page)
-        print("%d of %d lines PASS" % (len(EXPECT) - bad, len(EXPECT)))
-        return 1 if bad else 0
     with open(os.path.join(HERE, "index.html"), "w", encoding="ascii", newline="") as f:
         f.write(page)
     with open(os.path.join(HERE, CSV_NAME), "w", encoding="ascii", newline="") as f:
         f.write(csv_out)
-    print("wrote index.html (%d rows) and %s (%d rows)" % (len(ordered), CSV_NAME, len(ordered) * len(ENGINES)))
+    print("wrote index.html (%d rows) and %s (%d rows)" % (len(rows), CSV_NAME, len(rows) * len(ENGINES)))
     return 0
 
 
