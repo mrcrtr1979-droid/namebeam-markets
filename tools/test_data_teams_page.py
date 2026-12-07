@@ -19,11 +19,11 @@ from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "data/teams/index.html"
-WALL = ("The Namebeam public record is free to read, download and check. No one can pay for placement, removal or edits. "
-        "Its questions, runs and corrections follow the same rules for everyone.")
+WALL = ("The Namebeam public record is free to read, download and check. The public record takes no payments. "
+        "Payment cannot change what we ask, run, publish, remove or correct. Its questions, runs and corrections follow the same rules for everyone.")
 HYPE = ("unlock", "supercharge", "revolutionary", "game-changing", "seamless", "effortless", "best-in-class", "guarantee", "honest")
 RETIRED = re.compile("alpha" + " vault|carter" + " studio", re.I)
-SECTIONS = ("<h2>What the record is</h2>", "<h2>What a data team can get free</h2>", "<h2>Known gaps</h2>", "<h2>Tell us what you need</h2>")
+SECTIONS = ("<h2>What the record is</h2>", "<h2>What a data team can get free</h2>", "<h2>Known gaps</h2>", "<h2>Before you write</h2>", "<h2>Tell us what you need</h2>")
 
 
 def read(rel):
@@ -71,11 +71,12 @@ class DataTeamsPage(unittest.TestCase):
         for needle in (
             "The daily record starts on 2026-08-05.",
             "It covers 2026-09-01 to 2026-10-13: 42 run days out of 43 calendar dates, with no run on 2026-10-05.",
-            "It holds 12,180 dated rows: 8,160 AI engine calls, 2,010 Google result pages and 2,010 engine agreement rows.",
-            "Of the 8,160 AI engine calls, 6,330 answered and 1,830 failed.",
-            "Of the 2,010 Google result pages, 892 could not be read.",
+            "Of the 12,180 rows for that period, 8,160 record AI engine calls, 2,010 record Google result-page checks and 2,010 record engine agreement.",
+            "Of the 8,160 AI engine calls, 6,330 returned answers and 1,830 failed.",
+            "Of the 2,010 Google checks, 892 had unreadable result pages.",
             "Anthropic 0 of 2,010, Gemini 1,668 of 2,010, OpenAI 6 of 2,010, Perplexity 156 of 2,130.",
-            "from 2026-09-27 every Gemini call failed",
+            "All Gemini calls on run days from 2026-09-27 through 2026-10-13 failed with HTTP 402.",
+            "Failed AI engine calls from 2026-09-01 through 2026-10-13, by engine:",
             "(235 of 235 rows)",
             "OpenAI name-based figures start on 2026-09-06.",
             "from 2026-10-25 Perplexity answer text is held privately",
@@ -86,7 +87,24 @@ class DataTeamsPage(unittest.TestCase):
         self.assertEqual(1830 + 6330, 8160)
         self.assertEqual(0 + 1668 + 6 + 156, 1830)
         sources = re.findall(r"Source: .*?Read 2026-\d\d-\d\d", self.s, re.S)
-        self.assertEqual(len(sources), 3, "each block of figures has a dated Source line")
+        self.assertEqual(len(sources), 4, "each block of figures has a dated Source line")
+
+    def test_before_you_write_answers_the_three_buyer_questions_from_public_files(self):
+        a = self.s.index("<h2>Before you write</h2>")
+        sec = text_of(self.s[a:self.s.index("<h2>Tell us what you need</h2>")])
+        for needle in (
+            "data/prompts.csv, which lists all 73 questions in the exact words asked",
+            "prompt_text field",
+            "in a record CSV, one row is one engine on one day",
+            "one row is one raw answer file, with its source_file name and SHA-256",
+            "its check_id column is the raw answer file name without .json",
+            "The Edition 1 README does not name a join key, so treat the README as the reference.",
+            "licensed under CC BY 4.0, which allows commercial use if you give credit",
+            "needs a separate commercial license from Carter Enterprise LLC; none is on offer yet, so ask us.",
+            "are not stated yet; ask us.",
+        ):
+            self.assertIn(needle, sec, needle)
+        self.assertEqual(len(re.findall(r"Source: .*?Read 2026-\d\d-\d\d", self.s[a:self.s.index("<h2>Tell us what you need</h2>")], re.S)), 1)
 
     def test_the_only_contact_is_terry_inside_email_off_and_the_mailto_is_exact(self):
         self.assertNotIn("hello@", self.s)
@@ -98,7 +116,7 @@ class DataTeamsPage(unittest.TestCase):
         self.assertEqual(unquote(subject.group(1)), "Data team: sample and questions")
         body = unquote(m[0].split("&amp;body=", 1)[1])
         for q in ("1. What would you use the record for?", "2. Which markets or categories do you need?",
-                  "3. How often do you need it (daily, or as a fixed dated release)?", "4. What is your budget range?"):
+                  "3. How often do you need it (daily, or as a fixed dated release)?", "4. Optional: What budget range, if any, should we keep in mind?"):
             self.assertIn(q, body)
         self.assertEqual(len(re.findall(r'href="mailto:', self.s)), 3, "the button, the note link and the footer Contact link only")
 
