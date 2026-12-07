@@ -23,6 +23,7 @@ import csv
 # LB-101: the check link block shared with the build test; -I drops the script directory from sys.path, so add it.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lb101_check_links  # noqa: E402
+import record_sentence  # noqa: E402  (2026-12-07 correction, R111)
 
 
 class RefreshError(Exception):
@@ -683,6 +684,13 @@ class PageRefresher:
             if cleaned != html:
                 self.changes.append({'marker': 'retired-offer-removed', 'page': page_name, 'old': 'present', 'new': 'removed'})
                 html = cleaned
+
+            # 2026-12-07 correction (R111): "We do not sell to the businesses we measure." is false; tools/record_sentence.py
+            # holds the replacement once. A page that no longer carries the old sentence is unchanged.
+            corrected = record_sentence.retire(html)
+            if corrected != html:
+                self.changes.append({'marker': 'record-sentence-corrected', 'page': page_name, 'old': record_sentence.OLD, 'new': record_sentence.NEW})
+                html = corrected
 
             # Get data for this market
             summary = self.markets_data.get(slug, {})
