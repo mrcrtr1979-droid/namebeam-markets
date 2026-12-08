@@ -4,32 +4,32 @@
   "niche": "tanning salons",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-12-06",
-  "run_days": 101,
-  "rows_total": 506,
+  "window_last": "2026-12-07",
+  "run_days": 102,
+  "rows_total": 511,
   "by_engine": {
     "openai": {
-      "rows": 101,
-      "ok": 95,
-      "days_with_ok": 95
+      "rows": 102,
+      "ok": 96,
+      "days_with_ok": 96
     },
     "anthropic": {
-      "rows": 102,
-      "ok": 101,
-      "days_with_ok": 101
+      "rows": 103,
+      "ok": 102,
+      "days_with_ok": 102
     },
     "perplexity": {
-      "rows": 101,
-      "ok": 98,
-      "days_with_ok": 98
+      "rows": 102,
+      "ok": 99,
+      "days_with_ok": 99
     },
     "gemini": {
-      "rows": 101,
-      "ok": 64,
-      "days_with_ok": 64
+      "rows": 102,
+      "ok": 65,
+      "days_with_ok": 65
     },
     "google_serp": {
-      "rows": 101,
+      "rows": 102,
       "ok": 90,
       "days_with_ok": 90
     }
@@ -1189,18 +1189,29 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/pleasanton-tanning-salons/all.csv",
-      "sha256": "ed21dac59ec8af9505d7b84db51421c1e0d06b2df0c39135ea4d574ac72f8c84"
+      "sha256": "48d15f0ea6a9e8f53f6c64fdcde9f017466b3b5b120131fd348ac242bc221eef"
     },
-    "day_csv_count": 101,
+    "day_csv_count": 102,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/pleasanton-tanning-salons/changes.csv",
-      "sha256": "3c22f39a8707f8c426a3622241c47c62e9e2ec5bf838973eac8acc0060af1bd8"
+      "sha256": "58879c9b9419ea110ca0ecec17593487e237720102dbf2fd61c1d0d86121583b"
     }
   },
   "engine_behavior": {
@@ -1229,7 +1240,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-07 20:08:57 UTC",
+  "generated_utc": "2026-12-08 18:59:37 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
