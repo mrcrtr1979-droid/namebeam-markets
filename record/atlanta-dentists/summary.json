@@ -4,34 +4,34 @@
   "niche": "dentists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-12-07",
-  "run_days": 60,
-  "rows_total": 283,
+  "window_last": "2026-12-09",
+  "run_days": 62,
+  "rows_total": 293,
   "by_engine": {
     "anthropic": {
-      "rows": 60,
-      "ok": 59,
-      "days_with_ok": 59
+      "rows": 62,
+      "ok": 61,
+      "days_with_ok": 61
     },
     "gemini": {
-      "rows": 60,
-      "ok": 43,
-      "days_with_ok": 43
+      "rows": 62,
+      "ok": 45,
+      "days_with_ok": 45
     },
     "openai": {
-      "rows": 60,
-      "ok": 55,
-      "days_with_ok": 55
+      "rows": 62,
+      "ok": 57,
+      "days_with_ok": 57
     },
     "perplexity": {
-      "rows": 60,
-      "ok": 60,
-      "days_with_ok": 60
+      "rows": 62,
+      "ok": 62,
+      "days_with_ok": 62
     },
     "google_serp": {
-      "rows": 43,
-      "ok": 29,
-      "days_with_ok": 29
+      "rows": 45,
+      "ok": 30,
+      "days_with_ok": 30
     }
   },
   "by_date": [
@@ -700,19 +700,42 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/atlanta-dentists/rows.csv",
-      "sha256": "51b1b7d5d5fdd3345b3e7fbf150dba2b247cf94a843256ca28ff5b3feb99a93a"
+      "sha256": "99f9f0744e191dfcfe14dc1d13f1ee2adc6519a5cf21995db59ed46ddafe2cc1"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-12-08 18:59:34 UTC",
+  "generated_utc": "2026-12-09 21:37:53 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best dentist in Atlanta for a dental implant?"

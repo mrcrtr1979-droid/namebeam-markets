@@ -4,34 +4,34 @@
   "niche": "moving companies",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-12-07",
-  "run_days": 102,
-  "rows_total": 511,
+  "window_last": "2026-12-09",
+  "run_days": 104,
+  "rows_total": 521,
   "by_engine": {
     "openai": {
-      "rows": 102,
-      "ok": 97,
-      "days_with_ok": 97
-    },
-    "anthropic": {
-      "rows": 103,
-      "ok": 102,
-      "days_with_ok": 102
-    },
-    "perplexity": {
-      "rows": 102,
+      "rows": 104,
       "ok": 99,
       "days_with_ok": 99
     },
+    "anthropic": {
+      "rows": 105,
+      "ok": 104,
+      "days_with_ok": 104
+    },
+    "perplexity": {
+      "rows": 104,
+      "ok": 101,
+      "days_with_ok": 101
+    },
     "gemini": {
-      "rows": 102,
-      "ok": 65,
-      "days_with_ok": 65
+      "rows": 104,
+      "ok": 67,
+      "days_with_ok": 67
     },
     "google_serp": {
-      "rows": 102,
-      "ok": 73,
-      "days_with_ok": 73
+      "rows": 104,
+      "ok": 75,
+      "days_with_ok": 75
     }
   },
   "by_date": [
@@ -1184,18 +1184,42 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/pleasanton-moving-companies/all.csv",
-      "sha256": "eac6fea14f435bedf510609ebbda5939ec87ea261853da969182565103cf15cd"
+      "sha256": "470988afff54a961ddd56d20e122b2bc900da8ce85af603074bc66eb9ea438f0"
     },
-    "day_csv_count": 102,
+    "day_csv_count": 104,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/pleasanton-moving-companies/changes.csv",
-      "sha256": "00ebb99cd2d4c541fcca9666948e390061465027618d4677dd5bffbf5d0d1769"
+      "sha256": "ac4b55e7f467307621f80fbf230f55d162784a2bc523129c5924d0b76d8b8867"
     }
   },
   "engine_behavior": {
@@ -1224,7 +1248,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-08 18:59:37 UTC",
+  "generated_utc": "2026-12-09 21:37:58 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

@@ -4,34 +4,34 @@
   "niche": "tire shops",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-12-07",
-  "run_days": 102,
-  "rows_total": 511,
+  "window_last": "2026-12-09",
+  "run_days": 104,
+  "rows_total": 521,
   "by_engine": {
     "openai": {
-      "rows": 102,
-      "ok": 97,
-      "days_with_ok": 97
-    },
-    "anthropic": {
-      "rows": 103,
-      "ok": 102,
-      "days_with_ok": 102
-    },
-    "perplexity": {
-      "rows": 102,
+      "rows": 104,
       "ok": 99,
       "days_with_ok": 99
     },
+    "anthropic": {
+      "rows": 105,
+      "ok": 104,
+      "days_with_ok": 104
+    },
+    "perplexity": {
+      "rows": 104,
+      "ok": 101,
+      "days_with_ok": 101
+    },
     "gemini": {
-      "rows": 102,
-      "ok": 61,
-      "days_with_ok": 61
+      "rows": 104,
+      "ok": 63,
+      "days_with_ok": 63
     },
     "google_serp": {
-      "rows": 102,
-      "ok": 65,
-      "days_with_ok": 65
+      "rows": 104,
+      "ok": 67,
+      "days_with_ok": 67
     }
   },
   "by_date": [
@@ -1172,18 +1172,42 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/pleasanton-tire-shops/all.csv",
-      "sha256": "2668a18f045b8413c2d43524ff5a70fc524a74a566fdd44f5bd06cfcbedbc821"
+      "sha256": "237b24420315dce8fc6e02cf017fbbacc33b832e632731b7ce80908aed85f5be"
     },
-    "day_csv_count": 102,
+    "day_csv_count": 104,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/pleasanton-tire-shops/changes.csv",
-      "sha256": "948f5f4ad0212ece27d8cb26f6db7a3c8c6b7d58f60e2cdc73ffe3b99fda9350"
+      "sha256": "e6689336d8b974c3c3d6a2a79fb5c45e7ee91432912fcac5fdd9a7936fcfa0f9"
     }
   },
   "engine_behavior": {
@@ -1212,7 +1236,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-08 18:59:37 UTC",
+  "generated_utc": "2026-12-09 21:37:58 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

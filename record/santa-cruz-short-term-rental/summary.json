@@ -4,34 +4,34 @@
   "niche": "short-term rental / Airbnb",
   "shape": "day_pages",
   "window_first": "2026-08-05",
-  "window_last": "2026-12-07",
-  "run_days": 123,
-  "rows_total": 634,
+  "window_last": "2026-12-09",
+  "run_days": 125,
+  "rows_total": 644,
   "by_engine": {
     "openai": {
-      "rows": 125,
-      "ok": 116,
-      "days_with_ok": 115
+      "rows": 127,
+      "ok": 118,
+      "days_with_ok": 117
     },
     "anthropic": {
-      "rows": 125,
-      "ok": 125,
-      "days_with_ok": 123
+      "rows": 127,
+      "ok": 127,
+      "days_with_ok": 125
     },
     "perplexity": {
-      "rows": 128,
-      "ok": 125,
-      "days_with_ok": 120
+      "rows": 130,
+      "ok": 127,
+      "days_with_ok": 122
     },
     "gemini": {
-      "rows": 128,
-      "ok": 66,
-      "days_with_ok": 66
+      "rows": 130,
+      "ok": 68,
+      "days_with_ok": 68
     },
     "google_serp": {
-      "rows": 128,
-      "ok": 83,
-      "days_with_ok": 80
+      "rows": 130,
+      "ok": 85,
+      "days_with_ok": 82
     }
   },
   "by_date": [
@@ -1410,18 +1410,42 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/santa-cruz-short-term-rental/all.csv",
-      "sha256": "b38300da95de79d7d711079417edb920e678c81880b09621a02d550abc1e6135"
+      "sha256": "abb7e7f2731ca966de2ac4c8acda447743bf2cebda5dc8126b8440acbb695152"
     },
-    "day_csv_count": 123,
+    "day_csv_count": 125,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/santa-cruz-short-term-rental/changes.csv",
-      "sha256": "63d869c2bb4325c10443543057d8f757c5454607e7a7f582ed97db8b30f592c1"
+      "sha256": "2b8f499bc891e88169c9c55efabc12498a9922a5f4bdc2c20da6378525b7fe8a"
     }
   },
   "engine_behavior": {
@@ -1450,7 +1474,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-08 18:59:38 UTC",
+  "generated_utc": "2026-12-09 21:37:59 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

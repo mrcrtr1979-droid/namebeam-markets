@@ -4,34 +4,34 @@
   "niche": "short-term rental / Airbnb",
   "shape": "day_pages",
   "window_first": "2026-08-05",
-  "window_last": "2026-12-07",
-  "run_days": 123,
-  "rows_total": 634,
+  "window_last": "2026-12-09",
+  "run_days": 125,
+  "rows_total": 644,
   "by_engine": {
     "openai": {
-      "rows": 125,
-      "ok": 116,
-      "days_with_ok": 115
+      "rows": 127,
+      "ok": 118,
+      "days_with_ok": 117
     },
     "anthropic": {
-      "rows": 125,
-      "ok": 125,
-      "days_with_ok": 123
+      "rows": 127,
+      "ok": 127,
+      "days_with_ok": 125
     },
     "perplexity": {
-      "rows": 128,
-      "ok": 124,
-      "days_with_ok": 119
+      "rows": 130,
+      "ok": 126,
+      "days_with_ok": 121
     },
     "gemini": {
-      "rows": 128,
-      "ok": 60,
-      "days_with_ok": 59
+      "rows": 130,
+      "ok": 62,
+      "days_with_ok": 61
     },
     "google_serp": {
-      "rows": 128,
-      "ok": 83,
-      "days_with_ok": 80
+      "rows": 130,
+      "ok": 85,
+      "days_with_ok": 82
     }
   },
   "by_date": [
@@ -1403,18 +1403,42 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/branson-short-term-rental/all.csv",
-      "sha256": "eaed18c5063b309675baf3454979a4200ad62d6c4eceb55a50fa19da5a881c8d"
+      "sha256": "7aca0bf59b286ed0f62bff108e3ae02f0f6a997cc750eb2526057452b1a41c05"
     },
-    "day_csv_count": 123,
+    "day_csv_count": 125,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/branson-short-term-rental/changes.csv",
-      "sha256": "ffeb4e31bcddb2b39fa9ffde3e715a513e078c108e3ad84cf3df308ef691839e"
+      "sha256": "46a8d06940e414df44ac07bed81c17dd1b0f9beb4529e5ea15b47a5a4ee81988"
     }
   },
   "engine_behavior": {
@@ -1443,7 +1467,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-08 18:59:35 UTC",
+  "generated_utc": "2026-12-09 21:37:54 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

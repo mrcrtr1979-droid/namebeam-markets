@@ -1004,3 +1004,50 @@ date,previous_run_day,days_apart,engines_compared,change,name,engines_naming
 2026-12-07,2026-12-06,1,openai anthropic perplexity gemini google_serp,dropped,ARDC attorney search,openai
 2026-12-07,2026-12-06,1,openai anthropic perplexity gemini google_serp,dropped,Schedule Consultations,openai
 2026-12-07,2026-12-06,1,openai anthropic perplexity gemini google_serp,dropped,Chicago Bar Association Personal Injury Referral,perplexity
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Illinois ARDC Lawyer Search,perplexity
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Illinois ARDC,perplexity openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Illinois State Bar Association Lawyer Finder,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Chicago Bar Association Lawyer Referral Service,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Illinois ARDC attorney-search tool,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Super Lawyers / Martindale-Hubbell / Avvo,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Attorney Registration,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,"Staver Accident Injury Lawyers, P.C",gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,"Kralovec, Jambois & Schwartz",gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Illinois. They,gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Chicago and Waukegan,gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Specialized Personal Injury Firms,gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Staver Accident Injury Lawyers,gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Find the Right Attorney,gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Illinois Attorney Registration and Disciplinary Commission,gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,entered,Illinois Attorney Registration,gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,Phillips Law Offices,perplexity
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,Chicago Bar Association’s Lawyer Referral Service,perplexity
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,Illinois State Bar Association’s Illinois Lawyer Finder,perplexity
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,Illinois State Bar Association,perplexity
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,Illinois Lawyer Finder,perplexity
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,Cook County,gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,Kohen Ltd,gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,Horwitz,gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,Choose the Right Attorney,gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,"Horwitz, Horwitz & Associates",gemini
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,"Power Rogers, LLP",openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity gemini google_serp,dropped,GWC Injury Lawyers,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,entered,Abels & Annes,perplexity
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,entered,Briskman Briskman & Greenberg,perplexity
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,entered,Briskman Briskman,perplexity
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Illinois ARDC Lawyer Search,perplexity
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Chicago Bar Association,perplexity
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Illinois State Bar Association Lawyer Finder,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Chicago Bar Association Lawyer Referral Service,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Illinois ARDC attorney-search tool,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Super Lawyers / Martindale-Hubbell / Avvo,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Lawyer Referral Service,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Lawyer Finder,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,"Staver Accident Injury Lawyers, P.C",gemini
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,"Kralovec, Jambois & Schwartz",gemini
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Contingency Fee Structure,gemini
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Illinois. They,gemini
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Chicago and Waukegan,gemini
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Specialized Personal Injury Firms,gemini
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Staver Accident Injury Lawyers,gemini
+2026-12-09,2026-12-08,1,openai anthropic perplexity gemini,dropped,Find the Right Attorney,gemini

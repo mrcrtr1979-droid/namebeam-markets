@@ -3482,3 +3482,71 @@ date,previous_run_day,days_apart,engines_compared,change,name,engines_naming
 2026-12-07,2026-12-06,1,openai anthropic perplexity gemini google_serp,dropped,Small Business,openai
 2026-12-07,2026-12-06,1,openai anthropic perplexity gemini google_serp,dropped,Medicare Plan,openai
 2026-12-07,2026-12-06,1,openai anthropic perplexity gemini google_serp,dropped,Marketplace Navigator,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,HealthCare.gov → Find Local Help,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,Agent/Broker,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,Assister/Navigator.,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,Missouri residents,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,Kansas residents,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,SHICK (Senior Health Insurance Counseling for Kansas),openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,Navigator/Assister,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,Assister,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,Navigator,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,In Kansas,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,For Medicare,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,ACA/Marketplace,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,Marketplace Certification,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,AIS Health Insurance Advisors,perplexity
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,Marketplace and Medicare,perplexity
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,entered,AIS Health Advisors,perplexity
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Medicare KC,perplexity
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,ACA / individual and family coverage,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,HealthCare.gov,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,HealthCare.gov/find-local-help,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Missouri Medicare help,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Kansas Medicare help,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Kansas Insurance Department,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Missouri Department of Commerce and Insurance,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Marketplace. Search,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Missouri Medicare,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Kansas Medicare,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,ACA Marketplace,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Kansas City-area ZIP,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Missouri Department of Commerce,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,SHIP,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,ACA Marketplace plans,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Medicare help,openai
+2026-12-08,2026-12-07,1,openai anthropic perplexity google_serp,dropped,Kansas City-area,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,HealthCare.gov’s Find Local Help,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,Medicare plan,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,Missouri,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,Kansas,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,Lockton,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,Holmes Murphy,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,HealthCare.gov-certified local assister first,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,Kansas Marketplace,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,Medicare Advantage,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,Part D,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,HealthCare.gov-certified,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,In Missouri,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,SHIP,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,Family ACA,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,Small Business,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,My practical recommendation,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,ACA Marketplace,perplexity
+2026-12-09,2026-12-08,1,openai anthropic perplexity,entered,ACA Marketplace plans,perplexity
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,HealthCare.gov → Find Local Help,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,Agent/Broker,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,Assister/Navigator.,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,Missouri residents,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,Kansas residents,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,Navigator/Assister,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,Assister,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,Navigator,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,In Kansas,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,Kansas and Missouri,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,For Medicare,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,ACA/Marketplace,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,Marketplace Certification,openai
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,AIS Health Insurance Advisors,perplexity
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,Marketplace and Medicare,perplexity
+2026-12-09,2026-12-08,1,openai anthropic perplexity,dropped,Missouri Side,perplexity

@@ -4,34 +4,34 @@
   "niche": "orthodontists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-12-07",
-  "run_days": 60,
-  "rows_total": 283,
+  "window_last": "2026-12-09",
+  "run_days": 62,
+  "rows_total": 293,
   "by_engine": {
     "anthropic": {
-      "rows": 60,
-      "ok": 59,
-      "days_with_ok": 59
+      "rows": 62,
+      "ok": 61,
+      "days_with_ok": 61
     },
     "gemini": {
-      "rows": 60,
-      "ok": 45,
-      "days_with_ok": 45
+      "rows": 62,
+      "ok": 47,
+      "days_with_ok": 47
     },
     "openai": {
-      "rows": 60,
-      "ok": 55,
-      "days_with_ok": 55
+      "rows": 62,
+      "ok": 57,
+      "days_with_ok": 57
     },
     "perplexity": {
-      "rows": 60,
-      "ok": 60,
-      "days_with_ok": 60
+      "rows": 62,
+      "ok": 62,
+      "days_with_ok": 62
     },
     "google_serp": {
-      "rows": 43,
-      "ok": 34,
-      "days_with_ok": 34
+      "rows": 45,
+      "ok": 36,
+      "days_with_ok": 36
     }
   },
   "by_date": [
@@ -707,19 +707,43 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/atlanta-orthodontists/rows.csv",
-      "sha256": "b567b0fa1fde092c0c40c1ec56bd3aa71104a9c5897bbdae229171172ff3b4ca"
+      "sha256": "249b330cf5f0420f2f248bc3b5f715784555b4fed818104cdd6d577d4891146d"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-12-08 18:59:35 UTC",
+  "generated_utc": "2026-12-09 21:37:54 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best orthodontist in Atlanta for braces or Invisalign?"

@@ -4,34 +4,34 @@
   "niche": "tanning salons",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-12-07",
-  "run_days": 102,
-  "rows_total": 512,
+  "window_last": "2026-12-09",
+  "run_days": 104,
+  "rows_total": 522,
   "by_engine": {
     "openai": {
-      "rows": 102,
-      "ok": 97,
-      "days_with_ok": 97
-    },
-    "anthropic": {
-      "rows": 103,
-      "ok": 102,
-      "days_with_ok": 102
-    },
-    "perplexity": {
-      "rows": 102,
+      "rows": 104,
       "ok": 99,
       "days_with_ok": 99
     },
+    "anthropic": {
+      "rows": 105,
+      "ok": 104,
+      "days_with_ok": 104
+    },
+    "perplexity": {
+      "rows": 104,
+      "ok": 101,
+      "days_with_ok": 101
+    },
     "gemini": {
-      "rows": 103,
-      "ok": 66,
-      "days_with_ok": 66
+      "rows": 105,
+      "ok": 68,
+      "days_with_ok": 68
     },
     "google_serp": {
-      "rows": 102,
-      "ok": 92,
-      "days_with_ok": 92
+      "rows": 104,
+      "ok": 94,
+      "days_with_ok": 94
     }
   },
   "by_date": [
@@ -1204,18 +1204,42 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/tyler-tanning-salons/all.csv",
-      "sha256": "65c36785a1eb1849bf656e83905c86af8749c20f9aa21ae52ac8a7398b0d2e46"
+      "sha256": "fc8c5b039dfb6398b9aa05e7b00fa2a19a644f162ae206649eff3907ca824e2a"
     },
-    "day_csv_count": 102,
+    "day_csv_count": 104,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/tyler-tanning-salons/changes.csv",
-      "sha256": "2dcebe8dd9544875b321b65c7eee84714a68be8c0dee66259fdeb95d22576bea"
+      "sha256": "a9197464114f01a54e6a263e1ca67325e213dedd2493ea16976318f420ebacd6"
     }
   },
   "engine_behavior": {
@@ -1244,7 +1268,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-08 18:59:38 UTC",
+  "generated_utc": "2026-12-09 21:37:59 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
