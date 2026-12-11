@@ -4,34 +4,34 @@
   "niche": "dentists",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-12-10",
-  "run_days": 105,
-  "rows_total": 530,
+  "window_last": "2026-12-11",
+  "run_days": 106,
+  "rows_total": 535,
   "by_engine": {
     "openai": {
-      "rows": 105,
-      "ok": 100,
-      "days_with_ok": 100
+      "rows": 106,
+      "ok": 101,
+      "days_with_ok": 101
     },
     "anthropic": {
-      "rows": 106,
-      "ok": 105,
-      "days_with_ok": 105
+      "rows": 107,
+      "ok": 106,
+      "days_with_ok": 106
     },
     "perplexity": {
-      "rows": 105,
-      "ok": 102,
-      "days_with_ok": 102
+      "rows": 106,
+      "ok": 103,
+      "days_with_ok": 103
     },
     "gemini": {
-      "rows": 109,
-      "ok": 56,
-      "days_with_ok": 56
+      "rows": 110,
+      "ok": 57,
+      "days_with_ok": 57
     },
     "google_serp": {
-      "rows": 105,
-      "ok": 66,
-      "days_with_ok": 66
+      "rows": 106,
+      "ok": 67,
+      "days_with_ok": 67
     }
   },
   "by_date": [
@@ -1198,18 +1198,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/pleasanton-dentists/all.csv",
-      "sha256": "e573f74e947429187ccc6407b16da49594b4ea1ba96262ac24fc97125fafd5d0"
+      "sha256": "c9ab42f472bf99c89dd94625bcad6d162a8cef736c794ed4679368a2d80d4e90"
     },
-    "day_csv_count": 105,
+    "day_csv_count": 106,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/pleasanton-dentists/changes.csv",
-      "sha256": "4155f1cfda571debfba7e51e0d6a831f7fe3ddeb0ea0c5a30e6ae449d26f4131"
+      "sha256": "4b8b23471b1d28ffb46366addb56e5fafa716c6f317af58a8d170ec87a2cdff1"
     }
   },
   "engine_behavior": {
@@ -1238,7 +1250,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-10 23:27:19 UTC",
+  "generated_utc": "2026-12-11 23:53:40 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

@@ -4,32 +4,32 @@
   "niche": "personal injury attorneys",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-12-10",
-  "run_days": 122,
-  "rows_total": 615,
+  "window_last": "2026-12-11",
+  "run_days": 123,
+  "rows_total": 620,
   "by_engine": {
     "openai": {
-      "rows": 123,
-      "ok": 117,
-      "days_with_ok": 116
+      "rows": 124,
+      "ok": 118,
+      "days_with_ok": 117
     },
     "anthropic": {
-      "rows": 123,
-      "ok": 123,
-      "days_with_ok": 122
+      "rows": 124,
+      "ok": 124,
+      "days_with_ok": 123
     },
     "perplexity": {
-      "rows": 123,
-      "ok": 120,
-      "days_with_ok": 119
+      "rows": 124,
+      "ok": 121,
+      "days_with_ok": 120
     },
     "gemini": {
-      "rows": 123,
-      "ok": 76,
-      "days_with_ok": 76
+      "rows": 124,
+      "ok": 77,
+      "days_with_ok": 77
     },
     "google_serp": {
-      "rows": 123,
+      "rows": 124,
       "ok": 85,
       "days_with_ok": 84
     }
@@ -1409,18 +1409,29 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/chicago-personal-injury/all.csv",
-      "sha256": "2e4bcd620ad2e7cc35fe8b17abc57b1a5ee8cbb0550518e647d0247a679e398b"
+      "sha256": "c5148d847f56c447479ba235d04a852eeb447ced7fe8fadb1d2c36355cdab555"
     },
-    "day_csv_count": 122,
+    "day_csv_count": 123,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/chicago-personal-injury/changes.csv",
-      "sha256": "d75c9ba074ccc760496b4870e00aca73582c4cc6b8075d7eb17107d82c3f2a82"
+      "sha256": "c69abfb4adb4f4141ebc3da9762729b835903974653ec1af72583c4a3eb52edb"
     }
   },
   "engine_behavior": {
@@ -1449,7 +1460,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-10 23:27:17 UTC",
+  "generated_utc": "2026-12-11 23:53:39 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

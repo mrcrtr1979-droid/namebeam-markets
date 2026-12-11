@@ -4,32 +4,32 @@
   "niche": "personal injury attorneys",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-12-10",
-  "run_days": 122,
-  "rows_total": 615,
+  "window_last": "2026-12-11",
+  "run_days": 123,
+  "rows_total": 620,
   "by_engine": {
     "openai": {
-      "rows": 123,
-      "ok": 118,
-      "days_with_ok": 117
+      "rows": 124,
+      "ok": 119,
+      "days_with_ok": 118
     },
     "anthropic": {
-      "rows": 123,
-      "ok": 123,
-      "days_with_ok": 122
+      "rows": 124,
+      "ok": 124,
+      "days_with_ok": 123
     },
     "perplexity": {
-      "rows": 123,
-      "ok": 120,
-      "days_with_ok": 119
+      "rows": 124,
+      "ok": 121,
+      "days_with_ok": 120
     },
     "gemini": {
-      "rows": 123,
-      "ok": 74,
-      "days_with_ok": 74
+      "rows": 124,
+      "ok": 75,
+      "days_with_ok": 75
     },
     "google_serp": {
-      "rows": 123,
+      "rows": 124,
       "ok": 77,
       "days_with_ok": 76
     }
@@ -1400,18 +1400,29 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/houston-personal-injury/all.csv",
-      "sha256": "178fe8f09a9371b47279eeee1270b6a9c8bd10aec8576fc83d49b0f2e8208026"
+      "sha256": "c3d3a20a9b771c29469be1907ee5e89b6db8fdda99f475be25d41ac3a1776ab5"
     },
-    "day_csv_count": 122,
+    "day_csv_count": 123,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/houston-personal-injury/changes.csv",
-      "sha256": "cf7e0cd085dc35dd7c4087af89e75b1c6d5579fb32a063fdf32285b8fac81c3d"
+      "sha256": "8d6647180d0a9c4dae813c47ff6799277b560ae9e6d21067dd933146f605a333"
     }
   },
   "engine_behavior": {
@@ -1440,7 +1451,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-10 23:27:18 UTC",
+  "generated_utc": "2026-12-11 23:53:40 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

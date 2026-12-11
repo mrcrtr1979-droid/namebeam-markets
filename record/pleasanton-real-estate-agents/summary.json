@@ -4,34 +4,34 @@
   "niche": "real estate agents",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-12-10",
-  "run_days": 105,
-  "rows_total": 526,
+  "window_last": "2026-12-11",
+  "run_days": 106,
+  "rows_total": 531,
   "by_engine": {
     "openai": {
-      "rows": 105,
-      "ok": 100,
-      "days_with_ok": 100
+      "rows": 106,
+      "ok": 101,
+      "days_with_ok": 101
     },
     "anthropic": {
-      "rows": 106,
-      "ok": 105,
-      "days_with_ok": 105
+      "rows": 107,
+      "ok": 106,
+      "days_with_ok": 106
     },
     "perplexity": {
-      "rows": 105,
-      "ok": 102,
-      "days_with_ok": 102
+      "rows": 106,
+      "ok": 103,
+      "days_with_ok": 103
     },
     "gemini": {
-      "rows": 105,
-      "ok": 65,
-      "days_with_ok": 65
+      "rows": 106,
+      "ok": 66,
+      "days_with_ok": 66
     },
     "google_serp": {
-      "rows": 105,
-      "ok": 69,
-      "days_with_ok": 69
+      "rows": 106,
+      "ok": 70,
+      "days_with_ok": 70
     }
   },
   "by_date": [
@@ -1210,18 +1210,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/pleasanton-real-estate-agents/all.csv",
-      "sha256": "b4a64807dde5ca9aa27aa1d8002b2056ba5e03c27affc74202bb24fb72712f87"
+      "sha256": "b358a0db841de8d807f312c3a4540bec5941147caa97f14128ccf4d9f103c2c2"
     },
-    "day_csv_count": 105,
+    "day_csv_count": 106,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/pleasanton-real-estate-agents/changes.csv",
-      "sha256": "5d7d62c410fc6e7da3bad0f4d925b2781a8d29b106103b9d5d17ae5a54eb4dde"
+      "sha256": "fe4236d15d2961e227c1f7f016d43100181cc1759b276b0c403d331d0f088098"
     }
   },
   "engine_behavior": {
@@ -1250,7 +1262,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-10 23:27:19 UTC",
+  "generated_utc": "2026-12-11 23:53:41 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

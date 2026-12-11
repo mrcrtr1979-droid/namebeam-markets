@@ -4,34 +4,34 @@
   "niche": "short-term rental / Airbnb",
   "shape": "day_pages",
   "window_first": "2026-08-05",
-  "window_last": "2026-12-10",
-  "run_days": 126,
-  "rows_total": 649,
+  "window_last": "2026-12-11",
+  "run_days": 127,
+  "rows_total": 654,
   "by_engine": {
     "openai": {
-      "rows": 128,
-      "ok": 118,
-      "days_with_ok": 117
+      "rows": 129,
+      "ok": 119,
+      "days_with_ok": 118
     },
     "anthropic": {
-      "rows": 128,
-      "ok": 128,
-      "days_with_ok": 126
+      "rows": 129,
+      "ok": 129,
+      "days_with_ok": 127
     },
     "perplexity": {
-      "rows": 131,
-      "ok": 127,
-      "days_with_ok": 122
+      "rows": 132,
+      "ok": 128,
+      "days_with_ok": 123
     },
     "gemini": {
-      "rows": 131,
-      "ok": 66,
-      "days_with_ok": 65
+      "rows": 132,
+      "ok": 67,
+      "days_with_ok": 66
     },
     "google_serp": {
-      "rows": 131,
-      "ok": 74,
-      "days_with_ok": 71
+      "rows": 132,
+      "ok": 75,
+      "days_with_ok": 72
     }
   },
   "by_date": [
@@ -1429,18 +1429,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/nashville-short-term-rental/all.csv",
-      "sha256": "31c87131c49fb06142aa3e707526b1f5ea0b336dcecf625446ee4762b88e10f6"
+      "sha256": "e8ac3359e0d69af4fde0f9f653b0ce33e6c799eda51f8f47ae68c4e3ba20bc13"
     },
-    "day_csv_count": 126,
+    "day_csv_count": 127,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/nashville-short-term-rental/changes.csv",
-      "sha256": "fdeb3be82f7edf9b0cdab552e3812671719e949e7fbfc43eeed7ba73fbfa9f58"
+      "sha256": "69b4b60ea69c45e1ab3c195719feba4616c151c1dfb38d7c37082decc6d61b1c"
     }
   },
   "engine_behavior": {
@@ -1469,7 +1481,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-10 23:27:18 UTC",
+  "generated_utc": "2026-12-11 23:53:40 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
