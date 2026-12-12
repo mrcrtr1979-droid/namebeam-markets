@@ -12,8 +12,9 @@ the namebeam.ai /monitor/ page (the wall box), is printed once on each of these 
     data/index.html       Data and API
 
 The block sits between <!--nb:record-wall--> markers, immediately before the last </main>, the same way tools/doors_strip.py keeps its
-strip. tools/refresh_pages.py and tools/refresh_day_pages.py call insert_block() on every page they write, so the daily job keeps the
-wall on regenerated and new pages. data/index.html is static (no generator writes it, and the daily job's scope guard does not list
+strip. tools/refresh_pages.py and tools/refresh_day_pages.py call insert_block() on every page they write, and the idempotent repair pass in
+tools/refresh_day_pages.py (repair_links) heals the wall on any day page written without it, so the daily job keeps the wall on
+regenerated, new and older pages. data/index.html is static (no generator writes it, and the daily job's scope guard does not list
 it), so it is written by --apply here and graded by tools/test_record_wall.py.
 
 The wall changes no data row, count or CSV: it is one HTML block and nothing else on a page is touched (strip() restores the page

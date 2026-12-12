@@ -83,6 +83,22 @@ class RecordWall(unittest.TestCase):
             self.assertEqual(a, b, "the wall does not depend on whether the template had it")
             self.assertEqual(record_wall.insert_block(a), a, "a second pass changes nothing")
 
+    def test_repair_pass_heals_a_day_page_written_without_the_wall(self):
+        import tempfile
+        market = "atlanta-hvac"
+        with tempfile.TemporaryDirectory() as tmp:
+            mdir = Path(tmp) / market
+            for d in ("2026-12-10", "2026-12-11"):
+                (mdir / d).mkdir(parents=True)
+                page = record_wall.strip(read("record/%s/%s/index.html" % (market, d)))
+                (mdir / d / "index.html").write_text(page, encoding="utf-8", newline="\n")
+            self.assertEqual(refresh_day_pages.repair_links(mdir, market), 2)
+            for d in ("2026-12-10", "2026-12-11"):
+                s = (mdir / d / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(s.count(APPROVED), 1)
+                self.assertIsNone(record_wall.check_page(s))
+            self.assertEqual(refresh_day_pages.repair_links(mdir, market), 0, "a second pass changes nothing")
+
     def test_the_generators_call_the_wall(self):
         self.assertIn("record_wall.insert_block", read("tools/refresh_pages.py"))
         self.assertIn("record_wall.insert_block", read("tools/refresh_day_pages.py"))

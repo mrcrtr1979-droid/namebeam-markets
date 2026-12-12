@@ -846,7 +846,8 @@ def selftest():
 
 def repair_links(market_dir, market_slug):
     """Idempotent pass over every day page of one market: the pv-pn block must point back to the previous run day
-    and forward to the next one (forward link empty only on the newest day). Returns the number of pages rewritten."""
+    and forward to the next one (forward link empty only on the newest day), and the page must carry the wall once
+    (tools/record_wall.py). Returns the number of pages rewritten."""
     dates = sorted(p.name for p in market_dir.iterdir()
                    if p.is_dir() and re.match(r'^\d{4}-\d{2}-\d{2}$', p.name) and (p / 'index.html').exists())
     fixed = 0
@@ -861,7 +862,10 @@ def repair_links(market_dir, market_slug):
         with open(path, 'r', encoding='utf-8') as f:
             html = f.read()
         new_html, n = re.subn(r'<div class="pv-pn">.*?</div>', lambda m: want, html, count=1, flags=re.DOTALL)
-        if n == 1 and new_html != html:
+        # 2026-12-11 (OVS-DECISIONS-1211 item 6): the same idempotent pass heals the wall on any day page written without it
+        # (for example by a run that predates tools/record_wall.py); a page that already carries it is unchanged.
+        new_html = record_wall.insert_block(new_html)
+        if new_html != html:
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(new_html)
             fixed += 1
