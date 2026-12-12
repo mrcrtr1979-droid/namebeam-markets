@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lb101_check_links  # noqa: E402
 import record_sentence  # noqa: E402  (2026-12-07 correction, R111)
 import doors_strip  # noqa: E402  (2026-12-07, R111, Counter ruling)
+import record_wall  # noqa: E402  (2026-12-11, OVS-DECISIONS-1211 item 6: the full wall on the record pages)
 
 
 class RefreshError(Exception):
@@ -499,6 +500,12 @@ class PageRefresher:
         else:
             print("Citation data not available, skipping citation tile updates")
 
+        # 2026-12-11 (OVS-DECISIONS-1211 item 6): the full wall, once, before </main> (tools/record_wall.py holds the text and the grader).
+        with_wall = record_wall.insert_block(html)
+        if with_wall != html:
+            self.changes.append({'marker': 'record-wall', 'page': page_name, 'old': '', 'new': 'wall written'})
+            html = with_wall
+
         self.write_page(page_name, html)
         return self.changes[changes_before:]
 
@@ -553,6 +560,12 @@ class PageRefresher:
         if with_strip != html:
             self.changes.append({'marker': 'doors-strip', 'page': page_name, 'old': '', 'new': 'strip written'})
             html = with_strip
+
+        # 2026-12-11 (OVS-DECISIONS-1211 item 6): the full wall, once, before </main> (tools/record_wall.py holds the text and the grader).
+        with_wall = record_wall.insert_block(html)
+        if with_wall != html:
+            self.changes.append({'marker': 'record-wall', 'page': page_name, 'old': '', 'new': 'wall written'})
+            html = with_wall
 
         self.write_page(page_name, html)
         return self.changes[changes_before:]
@@ -938,6 +951,12 @@ class PageRefresher:
                 )
 
             html = self.replace_marker(page_name, html, 'rec-jsonld', jsonld_html)
+
+            # 2026-12-11 (OVS-DECISIONS-1211 item 6): the full wall, once, before </main>.
+            with_wall = record_wall.insert_block(html)
+            if with_wall != html:
+                self.changes.append({'marker': 'record-wall', 'page': page_name, 'old': '', 'new': 'wall written'})
+                html = with_wall
 
             # Write back
             self.write_page(page_path.relative_to(self.root).as_posix(), html)

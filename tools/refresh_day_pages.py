@@ -20,6 +20,10 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+# 2026-12-11 (OVS-DECISIONS-1211 item 6): the full wall; -I drops the script directory from sys.path, so add it.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import record_wall  # noqa: E402
+
 
 # Markets with day pages (not rows_only)
 DAY_PAGES_MARKETS = [
@@ -389,6 +393,9 @@ def generate_day_page(template_path, date, market, niche, question, day_rows,
         html
     )
 
+    # The wall (tools/record_wall.py): a template that predates it gets it, a template that has it is unchanged.
+    html = record_wall.insert_block(html)
+
     return html
 
 
@@ -451,7 +458,7 @@ def update_market_index(index_path, new_dates_data, first_date, latest_date, tod
         html
     )
 
-    return html
+    return record_wall.insert_block(html)
 
 
 def update_sitemap(sitemap_path, new_entries, today, hub_lastmods=None):
@@ -839,7 +846,8 @@ def selftest():
 
 def repair_links(market_dir, market_slug):
     """Idempotent pass over every day page of one market: the pv-pn block must point back to the previous run day
-    and forward to the next one (forward link empty only on the newest day). Returns the number of pages rewritten."""
+    and forward to the next one (forward link empty only on the newest day), and the page must carry the wall once
+    (tools/record_wall.py). Returns the number of pages rewritten."""
     dates = sorted(p.name for p in market_dir.iterdir()
                    if p.is_dir() and re.match(r'^\d{4}-\d{2}-\d{2}$', p.name) and (p / 'index.html').exists())
     fixed = 0
@@ -854,7 +862,10 @@ def repair_links(market_dir, market_slug):
         with open(path, 'r', encoding='utf-8') as f:
             html = f.read()
         new_html, n = re.subn(r'<div class="pv-pn">.*?</div>', lambda m: want, html, count=1, flags=re.DOTALL)
-        if n == 1 and new_html != html:
+        # 2026-12-11 (OVS-DECISIONS-1211 item 6): the same idempotent pass heals the wall on any day page written without it
+        # (for example by a run that predates tools/record_wall.py); a page that already carries it is unchanged.
+        new_html = record_wall.insert_block(new_html)
+        if new_html != html:
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(new_html)
             fixed += 1
