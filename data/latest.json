@@ -1,15 +1,15 @@
 {
-  "generated_utc": "2026-12-11T23:53:41Z",
-  "latest_run_day": "2026-12-11",
+  "generated_utc": "2026-12-12T22:41:05Z",
+  "latest_run_day": "2026-12-12",
   "window_first": "2026-08-05",
-  "window_end": "2026-12-11",
+  "window_end": "2026-12-12",
   "markets": {
     "atlanta-dentists": {
       "window_first": "2026-10-08",
-      "window_last": "2026-12-11",
-      "run_days": 64,
-      "rows_total": 303,
-      "ok_rows": 265,
+      "window_last": "2026-12-12",
+      "run_days": 65,
+      "rows_total": 308,
+      "ok_rows": 270,
       "market": "Atlanta GA",
       "niche": "dentists",
       "question": "Who is the best dentist in Atlanta for a dental implant?",
@@ -17,49 +17,49 @@
       "collection_active": true,
       "by_engine": {
         "anthropic": {
-          "rows": 64,
-          "ok": 63,
-          "days_with_ok": 63
-        },
-        "gemini": {
-          "rows": 64,
-          "ok": 47,
-          "days_with_ok": 47
-        },
-        "openai": {
-          "rows": 64,
-          "ok": 59,
-          "days_with_ok": 59
-        },
-        "perplexity": {
-          "rows": 64,
+          "rows": 65,
           "ok": 64,
           "days_with_ok": 64
         },
+        "gemini": {
+          "rows": 65,
+          "ok": 48,
+          "days_with_ok": 48
+        },
+        "openai": {
+          "rows": 65,
+          "ok": 60,
+          "days_with_ok": 60
+        },
+        "perplexity": {
+          "rows": 65,
+          "ok": 65,
+          "days_with_ok": 65
+        },
         "google_serp": {
-          "rows": 47,
-          "ok": 32,
-          "days_with_ok": 32
+          "rows": 48,
+          "ok": 33,
+          "days_with_ok": 33
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
           "gemini": {
             "status": "OK",
-            "names_count": 32
+            "names_count": 33
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 6
           },
           "openai": {
             "status": "OK",
-            "names_count": 15
+            "names_count": 13
           },
           "anthropic": {
             "status": "OK",
             "names_count": 0
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 12
           },
           "google_serp": {
             "status": "OK",
@@ -70,10 +70,10 @@
     },
     "atlanta-hvac": {
       "window_first": "2026-08-09",
-      "window_last": "2026-12-11",
-      "run_days": 123,
-      "rows_total": 622,
-      "ok_rows": 535,
+      "window_last": "2026-12-12",
+      "run_days": 124,
+      "rows_total": 627,
+      "ok_rows": 540,
       "market": "Atlanta GA",
       "niche": "hvac repair and replacement",
       "question": "Who is the best HVAC company in Atlanta to replace my air conditioner?",
@@ -81,49 +81,49 @@
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 124,
-          "ok": 119,
-          "days_with_ok": 118
+          "rows": 125,
+          "ok": 120,
+          "days_with_ok": 119
         },
         "anthropic": {
-          "rows": 124,
-          "ok": 124,
-          "days_with_ok": 123
+          "rows": 125,
+          "ok": 125,
+          "days_with_ok": 124
         },
         "perplexity": {
-          "rows": 124,
-          "ok": 121,
-          "days_with_ok": 120
+          "rows": 125,
+          "ok": 122,
+          "days_with_ok": 121
         },
         "gemini": {
-          "rows": 126,
-          "ok": 58,
-          "days_with_ok": 57
+          "rows": 127,
+          "ok": 59,
+          "days_with_ok": 58
         },
         "google_serp": {
-          "rows": 124,
-          "ok": 113,
-          "days_with_ok": 112
+          "rows": 125,
+          "ok": 114,
+          "days_with_ok": 113
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
-          "perplexity": {
-            "status": "OK",
-            "names_count": 7
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 18
-          },
           "anthropic": {
             "status": "OK",
-            "names_count": 0
+            "names_count": 1
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 8
           },
           "gemini": {
             "status": "OK",
-            "names_count": 45
+            "names_count": 41
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 16
           },
           "google_serp": {
             "status": "OK",
@@ -134,10 +134,10 @@
     },
     "atlanta-orthodontists": {
       "window_first": "2026-10-08",
-      "window_last": "2026-12-11",
-      "run_days": 64,
-      "rows_total": 303,
-      "ok_rows": 272,
+      "window_last": "2026-12-12",
+      "run_days": 65,
+      "rows_total": 308,
+      "ok_rows": 277,
       "market": "Atlanta GA",
       "niche": "orthodontists",
       "question": "Who is the best orthodontist in Atlanta for braces or Invisalign?",
@@ -145,49 +145,49 @@
       "collection_active": true,
       "by_engine": {
         "anthropic": {
-          "rows": 64,
-          "ok": 63,
-          "days_with_ok": 63
-        },
-        "gemini": {
-          "rows": 64,
-          "ok": 49,
-          "days_with_ok": 49
-        },
-        "openai": {
-          "rows": 64,
-          "ok": 59,
-          "days_with_ok": 59
-        },
-        "perplexity": {
-          "rows": 64,
+          "rows": 65,
           "ok": 64,
           "days_with_ok": 64
         },
+        "gemini": {
+          "rows": 65,
+          "ok": 50,
+          "days_with_ok": 50
+        },
+        "openai": {
+          "rows": 65,
+          "ok": 60,
+          "days_with_ok": 60
+        },
+        "perplexity": {
+          "rows": 65,
+          "ok": 65,
+          "days_with_ok": 65
+        },
         "google_serp": {
-          "rows": 47,
-          "ok": 37,
-          "days_with_ok": 37
+          "rows": 48,
+          "ok": 38,
+          "days_with_ok": 38
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
+          "openai": {
+            "status": "OK",
+            "names_count": 12
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 12
+          },
           "gemini": {
             "status": "OK",
-            "names_count": 50
+            "names_count": 43
           },
           "anthropic": {
             "status": "OK",
             "names_count": 0
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 7
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 6
           },
           "google_serp": {
             "status": "OK",
@@ -198,10 +198,10 @@
     },
     "atlanta-personal-injury": {
       "window_first": "2026-08-09",
-      "window_last": "2026-12-11",
-      "run_days": 123,
-      "rows_total": 620,
-      "ok_rows": 517,
+      "window_last": "2026-12-12",
+      "run_days": 124,
+      "rows_total": 625,
+      "ok_rows": 522,
       "market": "Atlanta GA",
       "niche": "personal injury attorneys",
       "question": "Who is the best personal injury lawyer in Atlanta for a car accident case?",
@@ -209,49 +209,49 @@
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 124,
-          "ok": 119,
-          "days_with_ok": 118
+          "rows": 125,
+          "ok": 120,
+          "days_with_ok": 119
         },
         "anthropic": {
-          "rows": 124,
-          "ok": 124,
-          "days_with_ok": 123
+          "rows": 125,
+          "ok": 125,
+          "days_with_ok": 124
         },
         "perplexity": {
-          "rows": 124,
-          "ok": 121,
-          "days_with_ok": 120
+          "rows": 125,
+          "ok": 122,
+          "days_with_ok": 121
         },
         "gemini": {
-          "rows": 124,
-          "ok": 73,
-          "days_with_ok": 73
+          "rows": 125,
+          "ok": 74,
+          "days_with_ok": 74
         },
         "google_serp": {
-          "rows": 124,
-          "ok": 80,
-          "days_with_ok": 80
+          "rows": 125,
+          "ok": 81,
+          "days_with_ok": 81
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
           "anthropic": {
             "status": "OK",
             "names_count": 0
           },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 8
+          },
           "gemini": {
             "status": "OK",
-            "names_count": 4
+            "names_count": 21
           },
           "openai": {
             "status": "OK",
             "names_count": 5
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 6
           },
           "google_serp": {
             "status": "OK",
@@ -262,10 +262,10 @@
     },
     "branson-short-term-rental": {
       "window_first": "2026-08-05",
-      "window_last": "2026-12-11",
-      "run_days": 127,
-      "rows_total": 654,
-      "ok_rows": 528,
+      "window_last": "2026-12-12",
+      "run_days": 128,
+      "rows_total": 659,
+      "ok_rows": 533,
       "market": "Branson MO",
       "niche": "short-term rental / Airbnb",
       "question": "Where should I stay in Branson Missouri, an Airbnb or a hotel, and which specific places are best?",
@@ -273,49 +273,49 @@
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 129,
-          "ok": 120,
-          "days_with_ok": 119
+          "rows": 130,
+          "ok": 121,
+          "days_with_ok": 120
         },
         "anthropic": {
-          "rows": 129,
-          "ok": 129,
-          "days_with_ok": 127
+          "rows": 130,
+          "ok": 130,
+          "days_with_ok": 128
         },
         "perplexity": {
-          "rows": 132,
-          "ok": 128,
-          "days_with_ok": 123
+          "rows": 133,
+          "ok": 129,
+          "days_with_ok": 124
         },
         "gemini": {
-          "rows": 132,
-          "ok": 64,
-          "days_with_ok": 63
+          "rows": 133,
+          "ok": 65,
+          "days_with_ok": 64
         },
         "google_serp": {
-          "rows": 132,
-          "ok": 87,
-          "days_with_ok": 84
+          "rows": 133,
+          "ok": 88,
+          "days_with_ok": 85
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
           "perplexity": {
             "status": "OK",
-            "names_count": 22
+            "names_count": 31
           },
           "gemini": {
             "status": "OK",
-            "names_count": 36
+            "names_count": 48
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 50
           },
           "anthropic": {
             "status": "OK",
             "names_count": 0
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 46
           },
           "google_serp": {
             "status": "OK",
@@ -326,10 +326,10 @@
     },
     "charlotte-tanning-salons": {
       "window_first": "2026-08-26",
-      "window_last": "2026-12-11",
-      "run_days": 106,
-      "rows_total": 531,
-      "ok_rows": 473,
+      "window_last": "2026-12-12",
+      "run_days": 107,
+      "rows_total": 536,
+      "ok_rows": 478,
       "market": "Charlotte NC",
       "niche": "tanning salons",
       "question": "What is the best tanning salon in Charlotte NC?",
@@ -337,559 +337,47 @@
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 106,
-          "ok": 101,
-          "days_with_ok": 101
-        },
-        "anthropic": {
           "rows": 107,
-          "ok": 106,
-          "days_with_ok": 106
-        },
-        "perplexity": {
-          "rows": 106,
-          "ok": 103,
-          "days_with_ok": 103
-        },
-        "gemini": {
-          "rows": 106,
-          "ok": 67,
-          "days_with_ok": 67
-        },
-        "google_serp": {
-          "rows": 106,
-          "ok": 96,
-          "days_with_ok": 96
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "gemini": {
-            "status": "OK",
-            "names_count": 17
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 8
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 6
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "chicago-personal-injury": {
-      "window_first": "2026-08-09",
-      "window_last": "2026-12-11",
-      "run_days": 123,
-      "rows_total": 620,
-      "ok_rows": 525,
-      "market": "Chicago IL",
-      "niche": "personal injury attorneys",
-      "question": "Who is the best personal injury attorney in Chicago for a car accident claim?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 124,
-          "ok": 118,
-          "days_with_ok": 117
+          "ok": 102,
+          "days_with_ok": 102
         },
         "anthropic": {
-          "rows": 124,
-          "ok": 124,
-          "days_with_ok": 123
+          "rows": 108,
+          "ok": 107,
+          "days_with_ok": 107
         },
         "perplexity": {
-          "rows": 124,
-          "ok": 121,
-          "days_with_ok": 120
+          "rows": 107,
+          "ok": 104,
+          "days_with_ok": 104
         },
         "gemini": {
-          "rows": 124,
-          "ok": 77,
-          "days_with_ok": 77
+          "rows": 107,
+          "ok": 68,
+          "days_with_ok": 68
         },
         "google_serp": {
-          "rows": 124,
-          "ok": 85,
-          "days_with_ok": 84
+          "rows": 107,
+          "ok": 97,
+          "days_with_ok": 97
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
-          "perplexity": {
-            "status": "OK",
-            "names_count": 6
-          },
           "anthropic": {
             "status": "OK",
             "names_count": 0
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 7
           },
           "gemini": {
             "status": "OK",
             "names_count": 19
           },
-          "google_serp": {
-            "status": "EXTRACTION_FAILED",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "columbus-tanning-salons": {
-      "window_first": "2026-08-26",
-      "window_last": "2026-12-11",
-      "run_days": 106,
-      "rows_total": 532,
-      "ok_rows": 478,
-      "market": "Columbus OH",
-      "niche": "tanning salons",
-      "question": "What is the best tanning salon in Columbus OH?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 106,
-          "ok": 101,
-          "days_with_ok": 101
-        },
-        "anthropic": {
-          "rows": 107,
-          "ok": 106,
-          "days_with_ok": 106
-        },
-        "perplexity": {
-          "rows": 106,
-          "ok": 103,
-          "days_with_ok": 103
-        },
-        "gemini": {
-          "rows": 107,
-          "ok": 70,
-          "days_with_ok": 70
-        },
-        "google_serp": {
-          "rows": 106,
-          "ok": 98,
-          "days_with_ok": 98
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 7
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 6
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "dallas-dentists": {
-      "window_first": "2026-10-08",
-      "window_last": "2026-12-11",
-      "run_days": 64,
-      "rows_total": 303,
-      "ok_rows": 279,
-      "market": "Dallas TX",
-      "niche": "dentists",
-      "question": "Who is the best dentist in Dallas for a dental implant?",
-      "shape": "rows_only",
-      "collection_active": true,
-      "by_engine": {
-        "anthropic": {
-          "rows": 64,
-          "ok": 63,
-          "days_with_ok": 63
-        },
-        "gemini": {
-          "rows": 64,
-          "ok": 51,
-          "days_with_ok": 51
-        },
-        "openai": {
-          "rows": 64,
-          "ok": 59,
-          "days_with_ok": 59
-        },
-        "perplexity": {
-          "rows": 64,
-          "ok": 64,
-          "days_with_ok": 64
-        },
-        "google_serp": {
-          "rows": 47,
-          "ok": 42,
-          "days_with_ok": 42
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "perplexity": {
-            "status": "OK",
-            "names_count": 10
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 15
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 28
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "dallas-orthodontists": {
-      "window_first": "2026-10-08",
-      "window_last": "2026-12-11",
-      "run_days": 64,
-      "rows_total": 303,
-      "ok_rows": 276,
-      "market": "Dallas TX",
-      "niche": "orthodontists",
-      "question": "Who is the best orthodontist in Dallas for braces or Invisalign?",
-      "shape": "rows_only",
-      "collection_active": true,
-      "by_engine": {
-        "anthropic": {
-          "rows": 64,
-          "ok": 63,
-          "days_with_ok": 63
-        },
-        "gemini": {
-          "rows": 64,
-          "ok": 49,
-          "days_with_ok": 49
-        },
-        "openai": {
-          "rows": 64,
-          "ok": 59,
-          "days_with_ok": 59
-        },
-        "perplexity": {
-          "rows": 64,
-          "ok": 64,
-          "days_with_ok": 64
-        },
-        "google_serp": {
-          "rows": 47,
-          "ok": 41,
-          "days_with_ok": 41
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "openai": {
-            "status": "OK",
-            "names_count": 12
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 4
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 28
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "dallas-personal-injury": {
-      "window_first": "2026-08-09",
-      "window_last": "2026-12-11",
-      "run_days": 123,
-      "rows_total": 620,
-      "ok_rows": 516,
-      "market": "Dallas TX",
-      "niche": "personal injury attorneys",
-      "question": "Who is the best personal injury lawyer in Dallas for a truck accident case?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 124,
-          "ok": 119,
-          "days_with_ok": 118
-        },
-        "anthropic": {
-          "rows": 124,
-          "ok": 124,
-          "days_with_ok": 123
-        },
-        "perplexity": {
-          "rows": 124,
-          "ok": 121,
-          "days_with_ok": 120
-        },
-        "gemini": {
-          "rows": 124,
-          "ok": 75,
-          "days_with_ok": 75
-        },
-        "google_serp": {
-          "rows": 124,
-          "ok": 77,
-          "days_with_ok": 76
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 9
-          },
           "perplexity": {
             "status": "OK",
             "names_count": 6
           },
-          "gemini": {
-            "status": "OK",
-            "names_count": 22
-          },
-          "google_serp": {
-            "status": "EXTRACTION_FAILED",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "dallas-roofing": {
-      "window_first": "2026-08-09",
-      "window_last": "2026-12-11",
-      "run_days": 123,
-      "rows_total": 620,
-      "ok_rows": 510,
-      "market": "Dallas TX",
-      "niche": "residential roofing",
-      "question": "Who is the best roofing company in Dallas for a roof replacement?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 124,
-          "ok": 119,
-          "days_with_ok": 118
-        },
-        "anthropic": {
-          "rows": 124,
-          "ok": 124,
-          "days_with_ok": 123
-        },
-        "perplexity": {
-          "rows": 124,
-          "ok": 121,
-          "days_with_ok": 120
-        },
-        "gemini": {
-          "rows": 124,
-          "ok": 68,
-          "days_with_ok": 68
-        },
-        "google_serp": {
-          "rows": 124,
-          "ok": 78,
-          "days_with_ok": 77
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "gemini": {
-            "status": "OK",
-            "names_count": 28
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
           "openai": {
-            "status": "OK",
-            "names_count": 12
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 5
-          },
-          "google_serp": {
-            "status": "EXTRACTION_FAILED",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "denver-roofing": {
-      "window_first": "2026-08-09",
-      "window_last": "2026-12-11",
-      "run_days": 123,
-      "rows_total": 620,
-      "ok_rows": 513,
-      "market": "Denver CO",
-      "niche": "residential roofing",
-      "question": "Who is the best roofer in Denver for hail damage repair?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 124,
-          "ok": 119,
-          "days_with_ok": 118
-        },
-        "anthropic": {
-          "rows": 124,
-          "ok": 124,
-          "days_with_ok": 123
-        },
-        "perplexity": {
-          "rows": 124,
-          "ok": 121,
-          "days_with_ok": 120
-        },
-        "gemini": {
-          "rows": 124,
-          "ok": 68,
-          "days_with_ok": 68
-        },
-        "google_serp": {
-          "rows": 124,
-          "ok": 81,
-          "days_with_ok": 80
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "perplexity": {
-            "status": "OK",
-            "names_count": 5
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 11
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 35
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "houston-hvac": {
-      "window_first": "2026-08-09",
-      "window_last": "2026-12-11",
-      "run_days": 123,
-      "rows_total": 623,
-      "ok_rows": 536,
-      "market": "Houston TX",
-      "niche": "hvac repair and replacement",
-      "question": "Who is the best HVAC company in Houston for AC repair?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 124,
-          "ok": 119,
-          "days_with_ok": 118
-        },
-        "anthropic": {
-          "rows": 124,
-          "ok": 124,
-          "days_with_ok": 123
-        },
-        "perplexity": {
-          "rows": 124,
-          "ok": 120,
-          "days_with_ok": 119
-        },
-        "gemini": {
-          "rows": 127,
-          "ok": 56,
-          "days_with_ok": 56
-        },
-        "google_serp": {
-          "rows": 124,
-          "ok": 117,
-          "days_with_ok": 116
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "openai": {
-            "status": "OK",
-            "names_count": 17
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 40
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 1
-          },
-          "perplexity": {
             "status": "OK",
             "names_count": 2
           },
@@ -900,47 +388,51 @@
         }
       }
     },
-    "houston-personal-injury": {
+    "chicago-personal-injury": {
       "window_first": "2026-08-09",
-      "window_last": "2026-12-11",
-      "run_days": 123,
-      "rows_total": 620,
-      "ok_rows": 516,
-      "market": "Houston TX",
+      "window_last": "2026-12-12",
+      "run_days": 124,
+      "rows_total": 625,
+      "ok_rows": 530,
+      "market": "Chicago IL",
       "niche": "personal injury attorneys",
-      "question": "Who is the best personal injury lawyer in Houston for a car wreck?",
+      "question": "Who is the best personal injury attorney in Chicago for a car accident claim?",
       "shape": "day_pages",
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 124,
+          "rows": 125,
           "ok": 119,
           "days_with_ok": 118
         },
         "anthropic": {
-          "rows": 124,
-          "ok": 124,
-          "days_with_ok": 123
+          "rows": 125,
+          "ok": 125,
+          "days_with_ok": 124
         },
         "perplexity": {
-          "rows": 124,
-          "ok": 121,
-          "days_with_ok": 120
+          "rows": 125,
+          "ok": 122,
+          "days_with_ok": 121
         },
         "gemini": {
-          "rows": 124,
-          "ok": 75,
-          "days_with_ok": 75
+          "rows": 125,
+          "ok": 78,
+          "days_with_ok": 78
         },
         "google_serp": {
-          "rows": 124,
-          "ok": 77,
-          "days_with_ok": 76
+          "rows": 125,
+          "ok": 86,
+          "days_with_ok": 85
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
+          "openai": {
+            "status": "OK",
+            "names_count": 10
+          },
           "anthropic": {
             "status": "OK",
             "names_count": 0
@@ -949,206 +441,74 @@
             "status": "OK",
             "names_count": 4
           },
-          "openai": {
-            "status": "OK",
-            "names_count": 10
-          },
           "gemini": {
             "status": "OK",
-            "names_count": 0
+            "names_count": 25
           },
           "google_serp": {
-            "status": "EXTRACTION_FAILED",
+            "status": "OK",
             "names_count": 0
           }
         }
       }
     },
-    "kansas-city-health-insurance": {
-      "window_first": "2026-08-09",
-      "window_last": "2026-12-11",
-      "run_days": 123,
-      "rows_total": 624,
-      "ok_rows": 514,
-      "market": "Kansas City MO",
-      "niche": "health insurance brokers",
-      "question": "Who is the best health insurance broker in Kansas City to help me pick a plan?",
+    "columbus-tanning-salons": {
+      "window_first": "2026-08-26",
+      "window_last": "2026-12-12",
+      "run_days": 107,
+      "rows_total": 537,
+      "ok_rows": 483,
+      "market": "Columbus OH",
+      "niche": "tanning salons",
+      "question": "What is the best tanning salon in Columbus OH?",
       "shape": "day_pages",
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 124,
-          "ok": 119,
-          "days_with_ok": 118
+          "rows": 107,
+          "ok": 102,
+          "days_with_ok": 102
         },
         "anthropic": {
-          "rows": 124,
-          "ok": 124,
-          "days_with_ok": 123
+          "rows": 108,
+          "ok": 107,
+          "days_with_ok": 107
         },
         "perplexity": {
-          "rows": 124,
-          "ok": 121,
-          "days_with_ok": 120
+          "rows": 107,
+          "ok": 104,
+          "days_with_ok": 104
         },
         "gemini": {
-          "rows": 128,
-          "ok": 65,
-          "days_with_ok": 65
+          "rows": 108,
+          "ok": 71,
+          "days_with_ok": 71
         },
         "google_serp": {
-          "rows": 124,
-          "ok": 85,
-          "days_with_ok": 84
+          "rows": 107,
+          "ok": 99,
+          "days_with_ok": 99
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
-          "gemini": {
+          "openai": {
             "status": "OK",
-            "names_count": 55
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 7
+            "names_count": 8
           },
           "anthropic": {
             "status": "OK",
             "names_count": 0
           },
-          "openai": {
-            "status": "OK",
-            "names_count": 22
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "miami-roofing": {
-      "window_first": "2026-08-09",
-      "window_last": "2026-12-11",
-      "run_days": 123,
-      "rows_total": 620,
-      "ok_rows": 509,
-      "market": "Miami FL",
-      "niche": "residential roofing",
-      "question": "Who is the best roofing company in Miami for hurricane-rated roof replacement?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 124,
-          "ok": 119,
-          "days_with_ok": 118
-        },
-        "anthropic": {
-          "rows": 124,
-          "ok": 124,
-          "days_with_ok": 123
-        },
-        "perplexity": {
-          "rows": 124,
-          "ok": 121,
-          "days_with_ok": 120
-        },
-        "gemini": {
-          "rows": 124,
-          "ok": 65,
-          "days_with_ok": 65
-        },
-        "google_serp": {
-          "rows": 124,
-          "ok": 80,
-          "days_with_ok": 79
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
           "perplexity": {
             "status": "OK",
-            "names_count": 14
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 27
+            "names_count": 9
           },
           "gemini": {
-            "status": "OK",
-            "names_count": 11
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "nashville-short-term-rental": {
-      "window_first": "2026-08-05",
-      "window_last": "2026-12-11",
-      "run_days": 127,
-      "rows_total": 654,
-      "ok_rows": 518,
-      "market": "Nashville TN",
-      "niche": "short-term rental / Airbnb",
-      "question": "What is the best Airbnb or short term rental to book in Nashville for a family of four?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 129,
-          "ok": 119,
-          "days_with_ok": 118
-        },
-        "anthropic": {
-          "rows": 129,
-          "ok": 129,
-          "days_with_ok": 127
-        },
-        "perplexity": {
-          "rows": 132,
-          "ok": 128,
-          "days_with_ok": 123
-        },
-        "gemini": {
-          "rows": 132,
-          "ok": 67,
-          "days_with_ok": 66
-        },
-        "google_serp": {
-          "rows": 132,
-          "ok": 75,
-          "days_with_ok": 72
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "openai": {
             "status": "OK",
             "names_count": 15
           },
-          "gemini": {
-            "status": "OK",
-            "names_count": 37
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 6
-          },
           "google_serp": {
             "status": "OK",
             "names_count": 0
@@ -1156,50 +516,50 @@
         }
       }
     },
-    "phoenix-dentists": {
+    "dallas-dentists": {
       "window_first": "2026-10-08",
-      "window_last": "2026-12-11",
-      "run_days": 64,
-      "rows_total": 303,
-      "ok_rows": 274,
-      "market": "Phoenix AZ",
+      "window_last": "2026-12-12",
+      "run_days": 65,
+      "rows_total": 308,
+      "ok_rows": 284,
+      "market": "Dallas TX",
       "niche": "dentists",
-      "question": "Who is the best dentist in Phoenix for a dental implant?",
+      "question": "Who is the best dentist in Dallas for a dental implant?",
       "shape": "rows_only",
       "collection_active": true,
       "by_engine": {
         "anthropic": {
-          "rows": 64,
-          "ok": 63,
-          "days_with_ok": 63
-        },
-        "gemini": {
-          "rows": 64,
-          "ok": 49,
-          "days_with_ok": 49
-        },
-        "openai": {
-          "rows": 64,
-          "ok": 59,
-          "days_with_ok": 59
-        },
-        "perplexity": {
-          "rows": 64,
+          "rows": 65,
           "ok": 64,
           "days_with_ok": 64
         },
+        "gemini": {
+          "rows": 65,
+          "ok": 52,
+          "days_with_ok": 52
+        },
+        "openai": {
+          "rows": 65,
+          "ok": 60,
+          "days_with_ok": 60
+        },
+        "perplexity": {
+          "rows": 65,
+          "ok": 65,
+          "days_with_ok": 65
+        },
         "google_serp": {
-          "rows": 47,
-          "ok": 39,
-          "days_with_ok": 39
+          "rows": 48,
+          "ok": 43,
+          "days_with_ok": 43
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
           "openai": {
             "status": "OK",
-            "names_count": 20
+            "names_count": 17
           },
           "gemini": {
             "status": "OK",
@@ -1211,7 +571,647 @@
           },
           "perplexity": {
             "status": "OK",
-            "names_count": 2
+            "names_count": 9
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "dallas-orthodontists": {
+      "window_first": "2026-10-08",
+      "window_last": "2026-12-12",
+      "run_days": 65,
+      "rows_total": 308,
+      "ok_rows": 281,
+      "market": "Dallas TX",
+      "niche": "orthodontists",
+      "question": "Who is the best orthodontist in Dallas for braces or Invisalign?",
+      "shape": "rows_only",
+      "collection_active": true,
+      "by_engine": {
+        "anthropic": {
+          "rows": 65,
+          "ok": 64,
+          "days_with_ok": 64
+        },
+        "gemini": {
+          "rows": 65,
+          "ok": 50,
+          "days_with_ok": 50
+        },
+        "openai": {
+          "rows": 65,
+          "ok": 60,
+          "days_with_ok": 60
+        },
+        "perplexity": {
+          "rows": 65,
+          "ok": 65,
+          "days_with_ok": 65
+        },
+        "google_serp": {
+          "rows": 48,
+          "ok": 42,
+          "days_with_ok": 42
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 10
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 29
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 14
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "dallas-personal-injury": {
+      "window_first": "2026-08-09",
+      "window_last": "2026-12-12",
+      "run_days": 124,
+      "rows_total": 625,
+      "ok_rows": 521,
+      "market": "Dallas TX",
+      "niche": "personal injury attorneys",
+      "question": "Who is the best personal injury lawyer in Dallas for a truck accident case?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 125,
+          "ok": 120,
+          "days_with_ok": 119
+        },
+        "anthropic": {
+          "rows": 125,
+          "ok": 125,
+          "days_with_ok": 124
+        },
+        "perplexity": {
+          "rows": 125,
+          "ok": 122,
+          "days_with_ok": 121
+        },
+        "gemini": {
+          "rows": 125,
+          "ok": 76,
+          "days_with_ok": 76
+        },
+        "google_serp": {
+          "rows": 125,
+          "ok": 78,
+          "days_with_ok": 77
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "openai": {
+            "status": "OK",
+            "names_count": 7
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 7
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 27
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "dallas-roofing": {
+      "window_first": "2026-08-09",
+      "window_last": "2026-12-12",
+      "run_days": 124,
+      "rows_total": 625,
+      "ok_rows": 515,
+      "market": "Dallas TX",
+      "niche": "residential roofing",
+      "question": "Who is the best roofing company in Dallas for a roof replacement?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 125,
+          "ok": 120,
+          "days_with_ok": 119
+        },
+        "anthropic": {
+          "rows": 125,
+          "ok": 125,
+          "days_with_ok": 124
+        },
+        "perplexity": {
+          "rows": 125,
+          "ok": 122,
+          "days_with_ok": 121
+        },
+        "gemini": {
+          "rows": 125,
+          "ok": 69,
+          "days_with_ok": 69
+        },
+        "google_serp": {
+          "rows": 125,
+          "ok": 79,
+          "days_with_ok": 78
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "openai": {
+            "status": "OK",
+            "names_count": 10
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 3
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 27
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "denver-roofing": {
+      "window_first": "2026-08-09",
+      "window_last": "2026-12-12",
+      "run_days": 124,
+      "rows_total": 625,
+      "ok_rows": 517,
+      "market": "Denver CO",
+      "niche": "residential roofing",
+      "question": "Who is the best roofer in Denver for hail damage repair?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 125,
+          "ok": 120,
+          "days_with_ok": 119
+        },
+        "anthropic": {
+          "rows": 125,
+          "ok": 125,
+          "days_with_ok": 124
+        },
+        "perplexity": {
+          "rows": 125,
+          "ok": 122,
+          "days_with_ok": 121
+        },
+        "gemini": {
+          "rows": 125,
+          "ok": 69,
+          "days_with_ok": 69
+        },
+        "google_serp": {
+          "rows": 125,
+          "ok": 81,
+          "days_with_ok": 80
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "gemini": {
+            "status": "OK",
+            "names_count": 32
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 12
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 5
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "google_serp": {
+            "status": "EXTRACTION_FAILED",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "houston-hvac": {
+      "window_first": "2026-08-09",
+      "window_last": "2026-12-12",
+      "run_days": 124,
+      "rows_total": 628,
+      "ok_rows": 541,
+      "market": "Houston TX",
+      "niche": "hvac repair and replacement",
+      "question": "Who is the best HVAC company in Houston for AC repair?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 125,
+          "ok": 120,
+          "days_with_ok": 119
+        },
+        "anthropic": {
+          "rows": 125,
+          "ok": 125,
+          "days_with_ok": 124
+        },
+        "perplexity": {
+          "rows": 125,
+          "ok": 121,
+          "days_with_ok": 120
+        },
+        "gemini": {
+          "rows": 128,
+          "ok": 57,
+          "days_with_ok": 57
+        },
+        "google_serp": {
+          "rows": 125,
+          "ok": 118,
+          "days_with_ok": 117
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "gemini": {
+            "status": "OK",
+            "names_count": 33
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 6
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 1
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 18
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "houston-personal-injury": {
+      "window_first": "2026-08-09",
+      "window_last": "2026-12-12",
+      "run_days": 124,
+      "rows_total": 625,
+      "ok_rows": 521,
+      "market": "Houston TX",
+      "niche": "personal injury attorneys",
+      "question": "Who is the best personal injury lawyer in Houston for a car wreck?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 125,
+          "ok": 120,
+          "days_with_ok": 119
+        },
+        "anthropic": {
+          "rows": 125,
+          "ok": 125,
+          "days_with_ok": 124
+        },
+        "perplexity": {
+          "rows": 125,
+          "ok": 122,
+          "days_with_ok": 121
+        },
+        "gemini": {
+          "rows": 125,
+          "ok": 76,
+          "days_with_ok": 76
+        },
+        "google_serp": {
+          "rows": 125,
+          "ok": 78,
+          "days_with_ok": 77
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 10
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 29
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 12
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "kansas-city-health-insurance": {
+      "window_first": "2026-08-09",
+      "window_last": "2026-12-12",
+      "run_days": 124,
+      "rows_total": 629,
+      "ok_rows": 519,
+      "market": "Kansas City MO",
+      "niche": "health insurance brokers",
+      "question": "Who is the best health insurance broker in Kansas City to help me pick a plan?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 125,
+          "ok": 120,
+          "days_with_ok": 119
+        },
+        "anthropic": {
+          "rows": 125,
+          "ok": 125,
+          "days_with_ok": 124
+        },
+        "perplexity": {
+          "rows": 125,
+          "ok": 122,
+          "days_with_ok": 121
+        },
+        "gemini": {
+          "rows": 129,
+          "ok": 66,
+          "days_with_ok": 66
+        },
+        "google_serp": {
+          "rows": 125,
+          "ok": 86,
+          "days_with_ok": 85
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "openai": {
+            "status": "OK",
+            "names_count": 27
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 61
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 7
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "miami-roofing": {
+      "window_first": "2026-08-09",
+      "window_last": "2026-12-12",
+      "run_days": 124,
+      "rows_total": 625,
+      "ok_rows": 514,
+      "market": "Miami FL",
+      "niche": "residential roofing",
+      "question": "Who is the best roofing company in Miami for hurricane-rated roof replacement?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 125,
+          "ok": 120,
+          "days_with_ok": 119
+        },
+        "anthropic": {
+          "rows": 125,
+          "ok": 125,
+          "days_with_ok": 124
+        },
+        "perplexity": {
+          "rows": 125,
+          "ok": 122,
+          "days_with_ok": 121
+        },
+        "gemini": {
+          "rows": 125,
+          "ok": 66,
+          "days_with_ok": 66
+        },
+        "google_serp": {
+          "rows": 125,
+          "ok": 81,
+          "days_with_ok": 80
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "perplexity": {
+            "status": "OK",
+            "names_count": 17
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 33
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 40
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "nashville-short-term-rental": {
+      "window_first": "2026-08-05",
+      "window_last": "2026-12-12",
+      "run_days": 128,
+      "rows_total": 659,
+      "ok_rows": 523,
+      "market": "Nashville TN",
+      "niche": "short-term rental / Airbnb",
+      "question": "What is the best Airbnb or short term rental to book in Nashville for a family of four?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 130,
+          "ok": 120,
+          "days_with_ok": 119
+        },
+        "anthropic": {
+          "rows": 130,
+          "ok": 130,
+          "days_with_ok": 128
+        },
+        "perplexity": {
+          "rows": 133,
+          "ok": 129,
+          "days_with_ok": 124
+        },
+        "gemini": {
+          "rows": 133,
+          "ok": 68,
+          "days_with_ok": 67
+        },
+        "google_serp": {
+          "rows": 133,
+          "ok": 76,
+          "days_with_ok": 73
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "perplexity": {
+            "status": "OK",
+            "names_count": 6
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 17
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 41
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "phoenix-dentists": {
+      "window_first": "2026-10-08",
+      "window_last": "2026-12-12",
+      "run_days": 65,
+      "rows_total": 308,
+      "ok_rows": 279,
+      "market": "Phoenix AZ",
+      "niche": "dentists",
+      "question": "Who is the best dentist in Phoenix for a dental implant?",
+      "shape": "rows_only",
+      "collection_active": true,
+      "by_engine": {
+        "anthropic": {
+          "rows": 65,
+          "ok": 64,
+          "days_with_ok": 64
+        },
+        "gemini": {
+          "rows": 65,
+          "ok": 50,
+          "days_with_ok": 50
+        },
+        "openai": {
+          "rows": 65,
+          "ok": 60,
+          "days_with_ok": 60
+        },
+        "perplexity": {
+          "rows": 65,
+          "ok": 65,
+          "days_with_ok": 65
+        },
+        "google_serp": {
+          "rows": 48,
+          "ok": 40,
+          "days_with_ok": 40
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "gemini": {
+            "status": "OK",
+            "names_count": 30
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 15
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 8
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
           },
           "google_serp": {
             "status": "OK",
@@ -1222,10 +1222,10 @@
     },
     "phoenix-hvac": {
       "window_first": "2026-08-09",
-      "window_last": "2026-12-11",
-      "run_days": 123,
-      "rows_total": 620,
-      "ok_rows": 541,
+      "window_last": "2026-12-12",
+      "run_days": 124,
+      "rows_total": 625,
+      "ok_rows": 546,
       "market": "Phoenix AZ",
       "niche": "hvac repair and replacement",
       "question": "Who is the best HVAC company in Phoenix to fix my air conditioning?",
@@ -1233,49 +1233,49 @@
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 124,
-          "ok": 119,
-          "days_with_ok": 118
+          "rows": 125,
+          "ok": 120,
+          "days_with_ok": 119
         },
         "anthropic": {
-          "rows": 124,
-          "ok": 124,
-          "days_with_ok": 123
+          "rows": 125,
+          "ok": 125,
+          "days_with_ok": 124
         },
         "perplexity": {
-          "rows": 124,
-          "ok": 121,
-          "days_with_ok": 120
+          "rows": 125,
+          "ok": 122,
+          "days_with_ok": 121
         },
         "gemini": {
-          "rows": 124,
-          "ok": 63,
-          "days_with_ok": 63
+          "rows": 125,
+          "ok": 64,
+          "days_with_ok": 64
         },
         "google_serp": {
-          "rows": 124,
-          "ok": 114,
-          "days_with_ok": 113
+          "rows": 125,
+          "ok": 115,
+          "days_with_ok": 114
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
-          "gemini": {
-            "status": "OK",
-            "names_count": 37
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 9
-          },
           "anthropic": {
             "status": "OK",
             "names_count": 0
           },
+          "gemini": {
+            "status": "OK",
+            "names_count": 38
+          },
           "openai": {
             "status": "OK",
-            "names_count": 25
+            "names_count": 22
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 9
           },
           "google_serp": {
             "status": "OK",
@@ -1286,10 +1286,10 @@
     },
     "phoenix-orthodontists": {
       "window_first": "2026-10-08",
-      "window_last": "2026-12-11",
-      "run_days": 64,
-      "rows_total": 303,
-      "ok_rows": 270,
+      "window_last": "2026-12-12",
+      "run_days": 65,
+      "rows_total": 308,
+      "ok_rows": 275,
       "market": "Phoenix AZ",
       "niche": "orthodontists",
       "question": "Who is the best orthodontist in Phoenix for braces or Invisalign?",
@@ -1297,41 +1297,37 @@
       "collection_active": true,
       "by_engine": {
         "anthropic": {
-          "rows": 64,
-          "ok": 63,
-          "days_with_ok": 63
-        },
-        "gemini": {
-          "rows": 64,
-          "ok": 48,
-          "days_with_ok": 48
-        },
-        "openai": {
-          "rows": 64,
-          "ok": 59,
-          "days_with_ok": 59
-        },
-        "perplexity": {
-          "rows": 64,
+          "rows": 65,
           "ok": 64,
           "days_with_ok": 64
         },
+        "gemini": {
+          "rows": 65,
+          "ok": 49,
+          "days_with_ok": 49
+        },
+        "openai": {
+          "rows": 65,
+          "ok": 60,
+          "days_with_ok": 60
+        },
+        "perplexity": {
+          "rows": 65,
+          "ok": 65,
+          "days_with_ok": 65
+        },
         "google_serp": {
-          "rows": 47,
-          "ok": 36,
-          "days_with_ok": 36
+          "rows": 48,
+          "ok": 37,
+          "days_with_ok": 37
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
           "gemini": {
             "status": "OK",
-            "names_count": 5
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 6
+            "names_count": 38
           },
           "anthropic": {
             "status": "OK",
@@ -1339,7 +1335,11 @@
           },
           "openai": {
             "status": "OK",
-            "names_count": 15
+            "names_count": 13
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 8
           },
           "google_serp": {
             "status": "OK",
@@ -1350,10 +1350,10 @@
     },
     "pleasanton-dentists": {
       "window_first": "2026-08-26",
-      "window_last": "2026-12-11",
-      "run_days": 106,
-      "rows_total": 535,
-      "ok_rows": 434,
+      "window_last": "2026-12-12",
+      "run_days": 107,
+      "rows_total": 540,
+      "ok_rows": 439,
       "market": "Pleasanton CA",
       "niche": "dentists",
       "question": "Who is the best dentist in Pleasanton CA for a checkup and cleaning?",
@@ -1361,49 +1361,49 @@
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 106,
-          "ok": 101,
-          "days_with_ok": 101
+          "rows": 107,
+          "ok": 102,
+          "days_with_ok": 102
         },
         "anthropic": {
-          "rows": 107,
-          "ok": 106,
-          "days_with_ok": 106
+          "rows": 108,
+          "ok": 107,
+          "days_with_ok": 107
         },
         "perplexity": {
-          "rows": 106,
-          "ok": 103,
-          "days_with_ok": 103
+          "rows": 107,
+          "ok": 104,
+          "days_with_ok": 104
         },
         "gemini": {
-          "rows": 110,
-          "ok": 57,
-          "days_with_ok": 57
+          "rows": 111,
+          "ok": 58,
+          "days_with_ok": 58
         },
         "google_serp": {
-          "rows": 106,
-          "ok": 67,
-          "days_with_ok": 67
+          "rows": 107,
+          "ok": 68,
+          "days_with_ok": 68
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
+          "openai": {
+            "status": "OK",
+            "names_count": 1
+          },
           "gemini": {
             "status": "OK",
-            "names_count": 19
+            "names_count": 26
           },
           "perplexity": {
             "status": "OK",
-            "names_count": 3
+            "names_count": 4
           },
           "anthropic": {
             "status": "OK",
             "names_count": 0
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 4
           },
           "google_serp": {
             "status": "OK",
@@ -1414,10 +1414,10 @@
     },
     "pleasanton-home-care": {
       "window_first": "2026-08-26",
-      "window_last": "2026-12-11",
-      "run_days": 106,
-      "rows_total": 532,
-      "ok_rows": 444,
+      "window_last": "2026-12-12",
+      "run_days": 107,
+      "rows_total": 537,
+      "ok_rows": 449,
       "market": "Pleasanton CA",
       "niche": "home care agencies",
       "question": "What is the best home care agency in Pleasanton CA for an elderly parent?",
@@ -1425,41 +1425,41 @@
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 106,
-          "ok": 100,
-          "days_with_ok": 100
+          "rows": 107,
+          "ok": 101,
+          "days_with_ok": 101
         },
         "anthropic": {
-          "rows": 107,
-          "ok": 106,
-          "days_with_ok": 106
+          "rows": 108,
+          "ok": 107,
+          "days_with_ok": 107
         },
         "perplexity": {
-          "rows": 106,
-          "ok": 103,
-          "days_with_ok": 103
+          "rows": 107,
+          "ok": 104,
+          "days_with_ok": 104
         },
         "gemini": {
-          "rows": 107,
-          "ok": 66,
-          "days_with_ok": 66
+          "rows": 108,
+          "ok": 67,
+          "days_with_ok": 67
         },
         "google_serp": {
-          "rows": 106,
-          "ok": 69,
-          "days_with_ok": 69
+          "rows": 107,
+          "ok": 70,
+          "days_with_ok": 70
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
           "openai": {
             "status": "OK",
-            "names_count": 24
+            "names_count": 25
           },
           "anthropic": {
             "status": "OK",
-            "names_count": 0
+            "names_count": 1
           },
           "perplexity": {
             "status": "OK",
@@ -1467,7 +1467,7 @@
           },
           "gemini": {
             "status": "OK",
-            "names_count": 62
+            "names_count": 55
           },
           "google_serp": {
             "status": "OK",
@@ -1478,10 +1478,10 @@
     },
     "pleasanton-moving-companies": {
       "window_first": "2026-08-26",
-      "window_last": "2026-12-11",
-      "run_days": 106,
-      "rows_total": 531,
-      "ok_rows": 456,
+      "window_last": "2026-12-12",
+      "run_days": 107,
+      "rows_total": 536,
+      "ok_rows": 461,
       "market": "Pleasanton CA",
       "niche": "moving companies",
       "question": "Who is the best moving company in Pleasanton CA for a local move?",
@@ -1489,45 +1489,109 @@
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 106,
-          "ok": 101,
-          "days_with_ok": 101
+          "rows": 107,
+          "ok": 102,
+          "days_with_ok": 102
         },
         "anthropic": {
-          "rows": 107,
-          "ok": 106,
-          "days_with_ok": 106
+          "rows": 108,
+          "ok": 107,
+          "days_with_ok": 107
         },
         "perplexity": {
-          "rows": 106,
+          "rows": 107,
+          "ok": 104,
+          "days_with_ok": 104
+        },
+        "gemini": {
+          "rows": 107,
+          "ok": 70,
+          "days_with_ok": 70
+        },
+        "google_serp": {
+          "rows": 107,
+          "ok": 78,
+          "days_with_ok": 78
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 4
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 19
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 30
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "pleasanton-oil-change": {
+      "window_first": "2026-08-26",
+      "window_last": "2026-12-12",
+      "run_days": 107,
+      "rows_total": 536,
+      "ok_rows": 451,
+      "market": "Pleasanton CA",
+      "niche": "oil change shops",
+      "question": "Where is the best place to get an oil change in Pleasanton CA?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 107,
+          "ok": 102,
+          "days_with_ok": 102
+        },
+        "anthropic": {
+          "rows": 108,
+          "ok": 107,
+          "days_with_ok": 107
+        },
+        "perplexity": {
+          "rows": 107,
           "ok": 103,
           "days_with_ok": 103
         },
         "gemini": {
-          "rows": 106,
-          "ok": 69,
-          "days_with_ok": 69
+          "rows": 107,
+          "ok": 67,
+          "days_with_ok": 67
         },
         "google_serp": {
-          "rows": 106,
-          "ok": 77,
-          "days_with_ok": 77
+          "rows": 107,
+          "ok": 72,
+          "days_with_ok": 72
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
-          "openai": {
-            "status": "OK",
-            "names_count": 13
-          },
           "perplexity": {
             "status": "OK",
-            "names_count": 7
+            "names_count": 6
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 6
           },
           "gemini": {
             "status": "OK",
-            "names_count": 22
+            "names_count": 24
           },
           "anthropic": {
             "status": "OK",
@@ -1540,58 +1604,378 @@
         }
       }
     },
-    "pleasanton-oil-change": {
+    "pleasanton-real-estate-agents": {
       "window_first": "2026-08-26",
-      "window_last": "2026-12-11",
-      "run_days": 106,
-      "rows_total": 531,
-      "ok_rows": 446,
+      "window_last": "2026-12-12",
+      "run_days": 107,
+      "rows_total": 536,
+      "ok_rows": 451,
       "market": "Pleasanton CA",
-      "niche": "oil change shops",
-      "question": "Where is the best place to get an oil change in Pleasanton CA?",
+      "niche": "real estate agents",
+      "question": "Who is the best real estate agent in Pleasanton CA to sell my house?",
       "shape": "day_pages",
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 106,
-          "ok": 101,
-          "days_with_ok": 101
-        },
-        "anthropic": {
           "rows": 107,
-          "ok": 106,
-          "days_with_ok": 106
-        },
-        "perplexity": {
-          "rows": 106,
           "ok": 102,
           "days_with_ok": 102
         },
+        "anthropic": {
+          "rows": 108,
+          "ok": 107,
+          "days_with_ok": 107
+        },
+        "perplexity": {
+          "rows": 107,
+          "ok": 104,
+          "days_with_ok": 104
+        },
         "gemini": {
-          "rows": 106,
-          "ok": 66,
-          "days_with_ok": 66
+          "rows": 107,
+          "ok": 67,
+          "days_with_ok": 67
         },
         "google_serp": {
-          "rows": 106,
+          "rows": 107,
           "ok": 71,
           "days_with_ok": 71
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
+          "openai": {
+            "status": "OK",
+            "names_count": 16
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 27
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 4
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "pleasanton-tanning-salons": {
+      "window_first": "2026-08-26",
+      "window_last": "2026-12-12",
+      "run_days": 107,
+      "rows_total": 536,
+      "ok_rows": 477,
+      "market": "Pleasanton CA",
+      "niche": "tanning salons",
+      "question": "What is the best tanning salon in Pleasanton CA?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 107,
+          "ok": 101,
+          "days_with_ok": 101
+        },
+        "anthropic": {
+          "rows": 108,
+          "ok": 107,
+          "days_with_ok": 107
+        },
+        "perplexity": {
+          "rows": 107,
+          "ok": 104,
+          "days_with_ok": 104
+        },
+        "gemini": {
+          "rows": 107,
+          "ok": 70,
+          "days_with_ok": 70
+        },
+        "google_serp": {
+          "rows": 107,
+          "ok": 95,
+          "days_with_ok": 95
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "gemini": {
+            "status": "OK",
+            "names_count": 17
+          },
           "anthropic": {
             "status": "OK",
             "names_count": 0
           },
           "openai": {
             "status": "OK",
-            "names_count": 6
+            "names_count": 2
           },
           "perplexity": {
             "status": "OK",
-            "names_count": 6
+            "names_count": 3
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "pleasanton-tire-shops": {
+      "window_first": "2026-08-26",
+      "window_last": "2026-12-12",
+      "run_days": 107,
+      "rows_total": 536,
+      "ok_rows": 448,
+      "market": "Pleasanton CA",
+      "niche": "tire shops",
+      "question": "Where should I buy tires in Pleasanton CA and who does the best installation?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 107,
+          "ok": 102,
+          "days_with_ok": 102
+        },
+        "anthropic": {
+          "rows": 108,
+          "ok": 107,
+          "days_with_ok": 107
+        },
+        "perplexity": {
+          "rows": 107,
+          "ok": 104,
+          "days_with_ok": 104
+        },
+        "gemini": {
+          "rows": 107,
+          "ok": 66,
+          "days_with_ok": 66
+        },
+        "google_serp": {
+          "rows": 107,
+          "ok": 69,
+          "days_with_ok": 69
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 28
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 31
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 18
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "santa-cruz-short-term-rental": {
+      "window_first": "2026-08-05",
+      "window_last": "2026-12-12",
+      "run_days": 128,
+      "rows_total": 659,
+      "ok_rows": 540,
+      "market": "Santa Cruz County CA",
+      "niche": "short-term rental / Airbnb",
+      "question": "What are the best vacation rentals in Santa Cruz County California and how do I pick one?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 130,
+          "ok": 121,
+          "days_with_ok": 120
+        },
+        "anthropic": {
+          "rows": 130,
+          "ok": 130,
+          "days_with_ok": 128
+        },
+        "perplexity": {
+          "rows": 133,
+          "ok": 130,
+          "days_with_ok": 125
+        },
+        "gemini": {
+          "rows": 133,
+          "ok": 71,
+          "days_with_ok": 71
+        },
+        "google_serp": {
+          "rows": 133,
+          "ok": 88,
+          "days_with_ok": 85
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "perplexity": {
+            "status": "OK",
+            "names_count": 23
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 64
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 67
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "tyler-tanning-salons": {
+      "window_first": "2026-08-26",
+      "window_last": "2026-12-12",
+      "run_days": 107,
+      "rows_total": 537,
+      "ok_rows": 481,
+      "market": "Tyler TX",
+      "niche": "tanning salons",
+      "question": "What is the best tanning salon in Tyler TX?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 107,
+          "ok": 102,
+          "days_with_ok": 102
+        },
+        "anthropic": {
+          "rows": 108,
+          "ok": 107,
+          "days_with_ok": 107
+        },
+        "perplexity": {
+          "rows": 107,
+          "ok": 104,
+          "days_with_ok": 104
+        },
+        "gemini": {
+          "rows": 108,
+          "ok": 71,
+          "days_with_ok": 71
+        },
+        "google_serp": {
+          "rows": 107,
+          "ok": 97,
+          "days_with_ok": 97
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "perplexity": {
+            "status": "OK",
+            "names_count": 3
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 11
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 3
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
+          },
+          "google_serp": {
+            "status": "OK",
+            "names_count": 0
+          }
+        }
+      }
+    },
+    "us-short-term-rental-booking-platforms": {
+      "window_first": "2026-08-05",
+      "window_last": "2026-12-12",
+      "run_days": 128,
+      "rows_total": 659,
+      "ok_rows": 548,
+      "market": "US nationwide",
+      "niche": "short-term rental",
+      "question": "I am planning a trip. Should I book on Airbnb, Vrbo, or Booking.com, and how do I find a good host?",
+      "shape": "day_pages",
+      "collection_active": true,
+      "by_engine": {
+        "openai": {
+          "rows": 130,
+          "ok": 121,
+          "days_with_ok": 120
+        },
+        "anthropic": {
+          "rows": 130,
+          "ok": 130,
+          "days_with_ok": 128
+        },
+        "perplexity": {
+          "rows": 133,
+          "ok": 130,
+          "days_with_ok": 125
+        },
+        "gemini": {
+          "rows": 133,
+          "ok": 72,
+          "days_with_ok": 71
+        },
+        "google_serp": {
+          "rows": 133,
+          "ok": 95,
+          "days_with_ok": 92
+        }
+      },
+      "latest_day": {
+        "date": "2026-12-12",
+        "engines": {
+          "openai": {
+            "status": "OK",
+            "names_count": 23
+          },
+          "perplexity": {
+            "status": "OK",
+            "names_count": 11
+          },
+          "anthropic": {
+            "status": "OK",
+            "names_count": 0
           },
           "gemini": {
             "status": "OK",
@@ -1604,396 +1988,12 @@
         }
       }
     },
-    "pleasanton-real-estate-agents": {
-      "window_first": "2026-08-26",
-      "window_last": "2026-12-11",
-      "run_days": 106,
-      "rows_total": 531,
-      "ok_rows": 446,
-      "market": "Pleasanton CA",
-      "niche": "real estate agents",
-      "question": "Who is the best real estate agent in Pleasanton CA to sell my house?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 106,
-          "ok": 101,
-          "days_with_ok": 101
-        },
-        "anthropic": {
-          "rows": 107,
-          "ok": 106,
-          "days_with_ok": 106
-        },
-        "perplexity": {
-          "rows": 106,
-          "ok": 103,
-          "days_with_ok": 103
-        },
-        "gemini": {
-          "rows": 106,
-          "ok": 66,
-          "days_with_ok": 66
-        },
-        "google_serp": {
-          "rows": 106,
-          "ok": 70,
-          "days_with_ok": 70
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 13
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 6
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 35
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "pleasanton-tanning-salons": {
-      "window_first": "2026-08-26",
-      "window_last": "2026-12-11",
-      "run_days": 106,
-      "rows_total": 531,
-      "ok_rows": 472,
-      "market": "Pleasanton CA",
-      "niche": "tanning salons",
-      "question": "What is the best tanning salon in Pleasanton CA?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 106,
-          "ok": 100,
-          "days_with_ok": 100
-        },
-        "anthropic": {
-          "rows": 107,
-          "ok": 106,
-          "days_with_ok": 106
-        },
-        "perplexity": {
-          "rows": 106,
-          "ok": 103,
-          "days_with_ok": 103
-        },
-        "gemini": {
-          "rows": 106,
-          "ok": 69,
-          "days_with_ok": 69
-        },
-        "google_serp": {
-          "rows": 106,
-          "ok": 94,
-          "days_with_ok": 94
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "openai": {
-            "status": "OK",
-            "names_count": 7
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 6
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "pleasanton-tire-shops": {
-      "window_first": "2026-08-26",
-      "window_last": "2026-12-11",
-      "run_days": 106,
-      "rows_total": 531,
-      "ok_rows": 443,
-      "market": "Pleasanton CA",
-      "niche": "tire shops",
-      "question": "Where should I buy tires in Pleasanton CA and who does the best installation?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 106,
-          "ok": 101,
-          "days_with_ok": 101
-        },
-        "anthropic": {
-          "rows": 107,
-          "ok": 106,
-          "days_with_ok": 106
-        },
-        "perplexity": {
-          "rows": 106,
-          "ok": 103,
-          "days_with_ok": 103
-        },
-        "gemini": {
-          "rows": 106,
-          "ok": 65,
-          "days_with_ok": 65
-        },
-        "google_serp": {
-          "rows": 106,
-          "ok": 68,
-          "days_with_ok": 68
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "perplexity": {
-            "status": "OK",
-            "names_count": 17
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 24
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 22
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "santa-cruz-short-term-rental": {
-      "window_first": "2026-08-05",
-      "window_last": "2026-12-11",
-      "run_days": 127,
-      "rows_total": 654,
-      "ok_rows": 535,
-      "market": "Santa Cruz County CA",
-      "niche": "short-term rental / Airbnb",
-      "question": "What are the best vacation rentals in Santa Cruz County California and how do I pick one?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 129,
-          "ok": 120,
-          "days_with_ok": 119
-        },
-        "anthropic": {
-          "rows": 129,
-          "ok": 129,
-          "days_with_ok": 127
-        },
-        "perplexity": {
-          "rows": 132,
-          "ok": 129,
-          "days_with_ok": 124
-        },
-        "gemini": {
-          "rows": 132,
-          "ok": 70,
-          "days_with_ok": 70
-        },
-        "google_serp": {
-          "rows": 132,
-          "ok": 87,
-          "days_with_ok": 84
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "openai": {
-            "status": "OK",
-            "names_count": 54
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 44
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 24
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "tyler-tanning-salons": {
-      "window_first": "2026-08-26",
-      "window_last": "2026-12-11",
-      "run_days": 106,
-      "rows_total": 532,
-      "ok_rows": 476,
-      "market": "Tyler TX",
-      "niche": "tanning salons",
-      "question": "What is the best tanning salon in Tyler TX?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 106,
-          "ok": 101,
-          "days_with_ok": 101
-        },
-        "anthropic": {
-          "rows": 107,
-          "ok": 106,
-          "days_with_ok": 106
-        },
-        "perplexity": {
-          "rows": 106,
-          "ok": 103,
-          "days_with_ok": 103
-        },
-        "gemini": {
-          "rows": 107,
-          "ok": 70,
-          "days_with_ok": 70
-        },
-        "google_serp": {
-          "rows": 106,
-          "ok": 96,
-          "days_with_ok": 96
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "openai": {
-            "status": "OK",
-            "names_count": 1
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 9
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "perplexity": {
-            "status": "OK",
-            "names_count": 3
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
-    "us-short-term-rental-booking-platforms": {
-      "window_first": "2026-08-05",
-      "window_last": "2026-12-11",
-      "run_days": 127,
-      "rows_total": 654,
-      "ok_rows": 543,
-      "market": "US nationwide",
-      "niche": "short-term rental",
-      "question": "I am planning a trip. Should I book on Airbnb, Vrbo, or Booking.com, and how do I find a good host?",
-      "shape": "day_pages",
-      "collection_active": true,
-      "by_engine": {
-        "openai": {
-          "rows": 129,
-          "ok": 120,
-          "days_with_ok": 119
-        },
-        "anthropic": {
-          "rows": 129,
-          "ok": 129,
-          "days_with_ok": 127
-        },
-        "perplexity": {
-          "rows": 132,
-          "ok": 129,
-          "days_with_ok": 124
-        },
-        "gemini": {
-          "rows": 132,
-          "ok": 71,
-          "days_with_ok": 70
-        },
-        "google_serp": {
-          "rows": 132,
-          "ok": 94,
-          "days_with_ok": 91
-        }
-      },
-      "latest_day": {
-        "date": "2026-12-11",
-        "engines": {
-          "perplexity": {
-            "status": "OK",
-            "names_count": 5
-          },
-          "anthropic": {
-            "status": "OK",
-            "names_count": 0
-          },
-          "openai": {
-            "status": "OK",
-            "names_count": 20
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 23
-          },
-          "google_serp": {
-            "status": "OK",
-            "names_count": 0
-          }
-        }
-      }
-    },
     "us-short-term-rental-business-model": {
       "window_first": "2026-08-05",
-      "window_last": "2026-12-11",
-      "run_days": 127,
-      "rows_total": 654,
-      "ok_rows": 524,
+      "window_last": "2026-12-12",
+      "run_days": 128,
+      "rows_total": 659,
+      "ok_rows": 529,
       "market": "US nationwide",
       "niche": "short-term rental business model",
       "question": "How do I start an Airbnb rental arbitrage business and what tools and data should I use?",
@@ -2001,49 +2001,49 @@
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 129,
-          "ok": 117,
-          "days_with_ok": 116
+          "rows": 130,
+          "ok": 118,
+          "days_with_ok": 117
         },
         "anthropic": {
-          "rows": 129,
-          "ok": 129,
-          "days_with_ok": 127
+          "rows": 130,
+          "ok": 130,
+          "days_with_ok": 128
         },
         "perplexity": {
-          "rows": 132,
-          "ok": 129,
-          "days_with_ok": 124
+          "rows": 133,
+          "ok": 130,
+          "days_with_ok": 125
         },
         "gemini": {
-          "rows": 132,
-          "ok": 70,
-          "days_with_ok": 69
+          "rows": 133,
+          "ok": 71,
+          "days_with_ok": 70
         },
         "google_serp": {
-          "rows": 132,
-          "ok": 79,
-          "days_with_ok": 75
+          "rows": 133,
+          "ok": 80,
+          "days_with_ok": 76
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
-          "gemini": {
-            "status": "OK",
-            "names_count": 80
-          },
           "perplexity": {
             "status": "OK",
-            "names_count": 22
+            "names_count": 13
           },
-          "openai": {
+          "gemini": {
             "status": "OK",
-            "names_count": 93
+            "names_count": 62
           },
           "anthropic": {
             "status": "OK",
             "names_count": 0
+          },
+          "openai": {
+            "status": "OK",
+            "names_count": 80
           },
           "google_serp": {
             "status": "OK",
@@ -2054,10 +2054,10 @@
     },
     "us-short-term-rental-software": {
       "window_first": "2026-08-05",
-      "window_last": "2026-12-11",
-      "run_days": 127,
-      "rows_total": 654,
-      "ok_rows": 538,
+      "window_last": "2026-12-12",
+      "run_days": 128,
+      "rows_total": 659,
+      "ok_rows": 543,
       "market": "US nationwide",
       "niche": "short-term rental software",
       "question": "What is the best tool for an Airbnb host to set nightly pricing and analyze a market before buying?",
@@ -2065,37 +2065,41 @@
       "collection_active": true,
       "by_engine": {
         "openai": {
-          "rows": 129,
-          "ok": 120,
-          "days_with_ok": 119
+          "rows": 130,
+          "ok": 121,
+          "days_with_ok": 120
         },
         "anthropic": {
-          "rows": 129,
-          "ok": 129,
-          "days_with_ok": 127
+          "rows": 130,
+          "ok": 130,
+          "days_with_ok": 128
         },
         "perplexity": {
-          "rows": 132,
-          "ok": 129,
-          "days_with_ok": 124
+          "rows": 133,
+          "ok": 130,
+          "days_with_ok": 125
         },
         "gemini": {
-          "rows": 132,
-          "ok": 70,
-          "days_with_ok": 70
+          "rows": 133,
+          "ok": 71,
+          "days_with_ok": 71
         },
         "google_serp": {
-          "rows": 132,
-          "ok": 90,
-          "days_with_ok": 85
+          "rows": 133,
+          "ok": 91,
+          "days_with_ok": 86
         }
       },
       "latest_day": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "engines": {
           "openai": {
             "status": "OK",
-            "names_count": 9
+            "names_count": 7
+          },
+          "gemini": {
+            "status": "OK",
+            "names_count": 22
           },
           "anthropic": {
             "status": "OK",
@@ -2103,11 +2107,7 @@
           },
           "perplexity": {
             "status": "OK",
-            "names_count": 5
-          },
-          "gemini": {
-            "status": "OK",
-            "names_count": 20
+            "names_count": 6
           },
           "google_serp": {
             "status": "OK",
@@ -2118,8 +2118,8 @@
     }
   },
   "totals": {
-    "rows": 17888,
-    "ok_rows": 15122,
+    "rows": 18053,
+    "ok_rows": 15286,
     "markets": 33,
     "engines": 5
   }

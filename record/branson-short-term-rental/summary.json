@@ -4,34 +4,34 @@
   "niche": "short-term rental / Airbnb",
   "shape": "day_pages",
   "window_first": "2026-08-05",
-  "window_last": "2026-12-11",
-  "run_days": 127,
-  "rows_total": 654,
+  "window_last": "2026-12-12",
+  "run_days": 128,
+  "rows_total": 659,
   "by_engine": {
     "openai": {
-      "rows": 129,
-      "ok": 120,
-      "days_with_ok": 119
+      "rows": 130,
+      "ok": 121,
+      "days_with_ok": 120
     },
     "anthropic": {
-      "rows": 129,
-      "ok": 129,
-      "days_with_ok": 127
+      "rows": 130,
+      "ok": 130,
+      "days_with_ok": 128
     },
     "perplexity": {
-      "rows": 132,
-      "ok": 128,
-      "days_with_ok": 123
+      "rows": 133,
+      "ok": 129,
+      "days_with_ok": 124
     },
     "gemini": {
-      "rows": 132,
-      "ok": 64,
-      "days_with_ok": 63
+      "rows": 133,
+      "ok": 65,
+      "days_with_ok": 64
     },
     "google_serp": {
-      "rows": 132,
-      "ok": 87,
-      "days_with_ok": 84
+      "rows": 133,
+      "ok": 88,
+      "days_with_ok": 85
     }
   },
   "by_date": [
@@ -1451,18 +1451,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/branson-short-term-rental/all.csv",
-      "sha256": "ee61f03980257e2d38303b109363d2bf0d38988f5daf253bda8629d80fcbb09e"
+      "sha256": "15b788d6b5e3fd3701d39c09458a5ea933347d7aee7704c37ab955a781e89212"
     },
-    "day_csv_count": 127,
+    "day_csv_count": 128,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/branson-short-term-rental/changes.csv",
-      "sha256": "7c6b8f36c5bb5f57c1dd8f130a372dba7cf107fbd82b0756fa6af81bc469aed8"
+      "sha256": "b1f5faadabdf2d960900427f57b5fef80575af0e7a9864d5bc32d5ebda3c90c0"
     }
   },
   "engine_behavior": {
@@ -1491,7 +1503,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-11 23:53:39 UTC",
+  "generated_utc": "2026-12-12 22:41:02 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

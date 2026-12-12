@@ -4,34 +4,34 @@
   "niche": "dentists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-12-11",
-  "run_days": 64,
-  "rows_total": 303,
+  "window_last": "2026-12-12",
+  "run_days": 65,
+  "rows_total": 308,
   "by_engine": {
     "anthropic": {
-      "rows": 64,
-      "ok": 63,
-      "days_with_ok": 63
-    },
-    "gemini": {
-      "rows": 64,
-      "ok": 47,
-      "days_with_ok": 47
-    },
-    "openai": {
-      "rows": 64,
-      "ok": 59,
-      "days_with_ok": 59
-    },
-    "perplexity": {
-      "rows": 64,
+      "rows": 65,
       "ok": 64,
       "days_with_ok": 64
     },
+    "gemini": {
+      "rows": 65,
+      "ok": 48,
+      "days_with_ok": 48
+    },
+    "openai": {
+      "rows": 65,
+      "ok": 60,
+      "days_with_ok": 60
+    },
+    "perplexity": {
+      "rows": 65,
+      "ok": 65,
+      "days_with_ok": 65
+    },
     "google_serp": {
-      "rows": 47,
-      "ok": 32,
-      "days_with_ok": 32
+      "rows": 48,
+      "ok": 33,
+      "days_with_ok": 33
     }
   },
   "by_date": [
@@ -747,19 +747,31 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/atlanta-dentists/rows.csv",
-      "sha256": "1e2de4277608145968e7a0da5ec09fcb523965adcc7c46cf21780390cfe284e9"
+      "sha256": "d4e6338db737a826a9a1f3be5393b301bc5011bd3836edd7cd57a472d2d505ba"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-12-11 23:53:39 UTC",
+  "generated_utc": "2026-12-12 22:41:01 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best dentist in Atlanta for a dental implant?"

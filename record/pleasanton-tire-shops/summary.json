@@ -4,34 +4,34 @@
   "niche": "tire shops",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-12-11",
-  "run_days": 106,
-  "rows_total": 531,
+  "window_last": "2026-12-12",
+  "run_days": 107,
+  "rows_total": 536,
   "by_engine": {
     "openai": {
-      "rows": 106,
-      "ok": 101,
-      "days_with_ok": 101
+      "rows": 107,
+      "ok": 102,
+      "days_with_ok": 102
     },
     "anthropic": {
-      "rows": 107,
-      "ok": 106,
-      "days_with_ok": 106
+      "rows": 108,
+      "ok": 107,
+      "days_with_ok": 107
     },
     "perplexity": {
-      "rows": 106,
-      "ok": 103,
-      "days_with_ok": 103
+      "rows": 107,
+      "ok": 104,
+      "days_with_ok": 104
     },
     "gemini": {
-      "rows": 106,
-      "ok": 65,
-      "days_with_ok": 65
+      "rows": 107,
+      "ok": 66,
+      "days_with_ok": 66
     },
     "google_serp": {
-      "rows": 106,
-      "ok": 68,
-      "days_with_ok": 68
+      "rows": 107,
+      "ok": 69,
+      "days_with_ok": 69
     }
   },
   "by_date": [
@@ -1219,18 +1219,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/pleasanton-tire-shops/all.csv",
-      "sha256": "369bb8f54e0b3b5c9f2a5e2c4eca5647ac81017ed6704a5561d9bc3dc1bb435a"
+      "sha256": "70f755805f2dab06e9758666633539da4d740f1b8cc60d22e162dfd84721beae"
     },
-    "day_csv_count": 106,
+    "day_csv_count": 107,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/pleasanton-tire-shops/changes.csv",
-      "sha256": "502f621abf7bfc9349e3af85110f487c13e0740fadd1f65e193e5a002de43dd3"
+      "sha256": "6bd57ea1c0c6e1979c58a8a1e3432c20f434e23763e8fa53d79ed5e327cd92ea"
     }
   },
   "engine_behavior": {
@@ -1259,7 +1271,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-11 23:53:41 UTC",
+  "generated_utc": "2026-12-12 22:41:05 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
