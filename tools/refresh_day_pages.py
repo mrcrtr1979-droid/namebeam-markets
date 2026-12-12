@@ -20,6 +20,10 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+# 2026-12-11 (OVS-DECISIONS-1211 item 6): the full wall; -I drops the script directory from sys.path, so add it.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import record_wall  # noqa: E402
+
 
 # Markets with day pages (not rows_only)
 DAY_PAGES_MARKETS = [
@@ -389,6 +393,9 @@ def generate_day_page(template_path, date, market, niche, question, day_rows,
         html
     )
 
+    # The wall (tools/record_wall.py): a template that predates it gets it, a template that has it is unchanged.
+    html = record_wall.insert_block(html)
+
     return html
 
 
@@ -451,7 +458,7 @@ def update_market_index(index_path, new_dates_data, first_date, latest_date, tod
         html
     )
 
-    return html
+    return record_wall.insert_block(html)
 
 
 def update_sitemap(sitemap_path, new_entries, today, hub_lastmods=None):
