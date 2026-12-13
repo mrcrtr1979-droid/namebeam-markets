@@ -3839,3 +3839,104 @@ date,previous_run_day,days_apart,engines_compared,change,name,engines_naming
 2026-12-12,2026-12-11,1,openai anthropic perplexity gemini google_serp,dropped,Family ACA,openai
 2026-12-12,2026-12-11,1,openai anthropic perplexity gemini google_serp,dropped,Kansas Side,openai
 2026-12-12,2026-12-11,1,openai anthropic perplexity gemini google_serp,dropped,Use HealthCare.gov,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Medicare KC,perplexity
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,HealthCare.gov,perplexity
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,ACA Marketplace,perplexity gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,NABIP agent directory,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Missouri/Kansas,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Missouri and Kansas. The,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,HealthCare.gov for Marketplace,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,State Health Insurance Assistance Program,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Family ACA,openai gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Kansas Side,openai gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Missouri Residents,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Use HealthCare.gov,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Kansas Residents,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Kansas City-area,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Kansas (SHICK),openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Individual/Family ACA plans,openai gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Small Business/Group coverage,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Bukaty Companies (Overland Park / Metro-wide),gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Kansas City Health Insurance Specialists,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Cornerstone Insurance Group,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Missouri SHIP (CLAIM),gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Local Independent Medicare Brokers,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Senior Health Solutions KC,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,"Healthcare.gov ""Find Local Help"" Tool",gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Individual/Family,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Individual,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Blue Cross Blue Shield of KC,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Aetna,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,MO and KS,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Qualifying Disability,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Missouri SHIP,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Kansas SHICK,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Senior Health Insurance Counseling for Kansans,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Medicare Supplement and Advantage,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,BCBSKC,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Find Licensed KC Brokers,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Agent,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Broker,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,BlueKC,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Agent Finder,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Ask Before Choosing,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,KU Med,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,SHIP,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Senior Health Solutions,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Medicare Supplement,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Kansas City Health Insurance,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,entered,Group Coverage,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,NPN/license number,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,HealthCare.gov/find-local-help,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,State insurance-license lookup,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,NABIP directory,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Kansas City ZIP,openai gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,HealthCare.gov. They,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Medicare Advantage and Part D,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,SHICK (Senior Health Insurance Counseling for Kansas),openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Navigator,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Individual/Family (ACA/Marketplace),gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Small Business Group Insurance,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Haas & Wilkerson Insurance,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Thomas McGee Group,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,HealthMarkets Insurance Agency (Local KC Agents),gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Benefits Direct,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Independent brokers,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Cover Missouri / Kansas Health Insurance Exchange,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Group Benefits,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Wilkerson Insurance,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Family Plans,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Affordable Care Act,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,HealthMarkets Insurance Agency,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Local KC Agents,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,HealthMarkets,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,KS and MO,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Senior Insurance Solutions,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Local KC Medicare Specialists,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Direct Advisors,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Blue KC,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,KU Health,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Choose the Right Broker,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Ensure They Are,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Independent,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,State Farm,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Make Sure You Pay,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Out-of-Pocket for Their Help,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Confirm License for Your State,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Kansas and Jackson,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Missouri. Ensure,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Cover Missouri,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Kansas Health Insurance Exchange,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Cover Kansas,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Recommended Next Step,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,In Kansas,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,In Missouri,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,ACA/Marketplace,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,KC Medicare,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Medicare Plan,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,KC Medicare Specialists,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Haas & Wilkerson,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,Small Business Group,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,JenTac Solutions,perplexity
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,JenTac,perplexity
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini,dropped,HealthCare.gov’s Find Local Help,perplexity

@@ -4,34 +4,34 @@
   "niche": "orthodontists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-12-12",
-  "run_days": 65,
-  "rows_total": 308,
+  "window_last": "2026-12-13",
+  "run_days": 66,
+  "rows_total": 313,
   "by_engine": {
     "anthropic": {
-      "rows": 65,
-      "ok": 64,
-      "days_with_ok": 64
-    },
-    "gemini": {
-      "rows": 65,
-      "ok": 49,
-      "days_with_ok": 49
-    },
-    "openai": {
-      "rows": 65,
-      "ok": 60,
-      "days_with_ok": 60
-    },
-    "perplexity": {
-      "rows": 65,
+      "rows": 66,
       "ok": 65,
       "days_with_ok": 65
     },
+    "gemini": {
+      "rows": 66,
+      "ok": 50,
+      "days_with_ok": 50
+    },
+    "openai": {
+      "rows": 66,
+      "ok": 61,
+      "days_with_ok": 61
+    },
+    "perplexity": {
+      "rows": 66,
+      "ok": 66,
+      "days_with_ok": 66
+    },
     "google_serp": {
-      "rows": 48,
-      "ok": 37,
-      "days_with_ok": 37
+      "rows": 49,
+      "ok": 38,
+      "days_with_ok": 38
     }
   },
   "by_date": [
@@ -764,19 +764,31 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/phoenix-orthodontists/rows.csv",
-      "sha256": "c77ef964ed8d2e053211810dac19043c0a4ef7ab5739d6391ddd7737b6eea4af"
+      "sha256": "cc5904ad1c499b78b40eece74d23d4ba108505612637150cec125f01a966f288"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-12-12 22:41:04 UTC",
+  "generated_utc": "2026-12-13 22:10:42 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best orthodontist in Phoenix for braces or Invisalign?"

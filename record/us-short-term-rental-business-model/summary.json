@@ -4,34 +4,34 @@
   "niche": "short-term rental business model",
   "shape": "day_pages",
   "window_first": "2026-08-05",
-  "window_last": "2026-12-12",
-  "run_days": 128,
-  "rows_total": 659,
+  "window_last": "2026-12-13",
+  "run_days": 129,
+  "rows_total": 664,
   "by_engine": {
     "openai": {
-      "rows": 130,
-      "ok": 118,
-      "days_with_ok": 117
+      "rows": 131,
+      "ok": 119,
+      "days_with_ok": 118
     },
     "anthropic": {
-      "rows": 130,
-      "ok": 130,
-      "days_with_ok": 128
+      "rows": 131,
+      "ok": 131,
+      "days_with_ok": 129
     },
     "perplexity": {
-      "rows": 133,
-      "ok": 130,
-      "days_with_ok": 125
+      "rows": 134,
+      "ok": 131,
+      "days_with_ok": 126
     },
     "gemini": {
-      "rows": 133,
-      "ok": 71,
-      "days_with_ok": 70
+      "rows": 134,
+      "ok": 72,
+      "days_with_ok": 71
     },
     "google_serp": {
-      "rows": 133,
-      "ok": 80,
-      "days_with_ok": 76
+      "rows": 134,
+      "ok": 81,
+      "days_with_ok": 77
     }
   },
   "by_date": [
@@ -1459,18 +1459,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/us-short-term-rental-business-model/all.csv",
-      "sha256": "2976ecb08c8972eaef053abece754837aeb6d86df8860977eeabe365ed016b09"
+      "sha256": "b5b53d4f5593c02e684b7c5aeda39f07e0fcca977b827c97984e42f81b92cf6b"
     },
-    "day_csv_count": 128,
+    "day_csv_count": 129,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/us-short-term-rental-business-model/changes.csv",
-      "sha256": "162ba16808513debeea1e5d8547281af707cd302761b0f09603a02952b6c3bcb"
+      "sha256": "f3b59cd16435bd0e817bcdd15f4a20199cb1dd780450e6a66406022f07de8a8d"
     }
   },
   "engine_behavior": {
@@ -1499,7 +1511,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-12 22:41:05 UTC",
+  "generated_utc": "2026-12-13 22:10:44 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

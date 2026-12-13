@@ -1869,3 +1869,51 @@ date,previous_run_day,days_apart,engines_compared,change,name,engines_naming
 2026-12-12,2026-12-11,1,openai anthropic perplexity gemini google_serp,dropped,California Dental Board license lookup,openai
 2026-12-12,2026-12-11,1,openai anthropic perplexity gemini google_serp,dropped,ADA Find-a-Dentist,openai
 2026-12-12,2026-12-11,1,openai anthropic perplexity gemini google_serp,dropped,California Dental Board,openai
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Patient Feedback,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Mona Lisa Smile Dental,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Main Street Dental Arts,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Pleasanton Family Dental,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Gens Dental,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Verify Insurance Coverage,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Confirm Cleaning Style,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Check Location & Hours,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Stoneridge Mall,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Hopyard Road,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Patients,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Dr. Mohammad Khandaqji,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Dr. Christopher Chiu,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Dr. Chiu,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Dr. Rick S. Sood,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Dr. Ernest Gens,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Choose the Right One for You,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Location & Hours,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Main Street Dental,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Pleasanton Family,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Pleasanton Ridge Dental Group,perplexity
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Dr. Sharda Patel,perplexity
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,entered,Dental Oasis Family Dentistry,perplexity
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Pleasanton Dental Arts (Dr. Christopher Go),gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Gable House Dentistry (Dr. T.J. Patel),gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Pleasanton Smiles (Dr. Trish Nguyen & Team),gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Hacienda Dental Care (Dr. Linda Mori),gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Amador Valley Dental Group,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Insurance Network,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Hygienist Reputation,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Office Hours & Location,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Which dental insurance provider,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Top-Rated Dental Practices,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Pleasanton Dental Arts,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Dr. Christopher Go,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,High,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Gable House Dentistry,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Dr. T.J. Patel,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Dr. Trish Nguyen,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Hacienda Dental Care,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Dr. Linda Mori,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Help You Choose,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Office Hours,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Hacienda Business Park,gemini
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Pleasanton Dental Care,perplexity
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Kind Dental Care,perplexity
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Stoneridge Dental,perplexity
+2026-12-13,2026-12-12,1,openai anthropic perplexity gemini google_serp,dropped,Dr. Eunice Jong,perplexity
