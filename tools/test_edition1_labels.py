@@ -11,7 +11,8 @@ Two groups, and every claim in the report maps to a test that can fail:
   require REFUSED (a negative control per check): duplicate / missing / extra engine row, wrong header, wrong By engine numbers, wrong
   Names counts, wrong changes rows (including a malformed run-day link in a later row and a changes.csv engines_compared that differs),
   an attributed row (<tr class="extra">) in each of the three tables, stray text between rows or cells, a cutoff the file does not reach
-  (for all engines and for one engine only), no Edition 1 footer, wrong slug, header window mismatch, repeated
+  (for all engines and for one engine only), a csv row with the wrong number of fields, a csv file that is not valid UTF-8 or has a
+  field over the reader's size limit (REFUSED, never an exception), no Edition 1 footer, wrong slug, header window mismatch, repeated
   anchor, anchor inside a marker, and labeled pages with a wrong run-day count, wrong date, missing note, missing link or a leftover
   old heading. Write tests: preflight refuses all (nothing written), CRLF kept, atomic replace, rollback when a later write fails,
   second run writes nothing.
@@ -389,6 +390,27 @@ class FixtureRefusals(FixtureBase):
     def test_a_short_row_in_all_csv_is_refused_not_an_error(self):
         # a row cut after names_count used to leave businesses_named as None and raise AttributeError
         self.refuse("wrong number of fields", mutate_all=lambda t: sub(t, "2026-10-03,q,Dallas TX,roofing,anthropic,1,OK,1,Alpha Roofing,c,r,h", "2026-10-03,q,Dallas TX,roofing,anthropic,1,OK,1"))
+
+    def test_all_csv_that_is_not_valid_utf8_is_refused_not_an_error(self):
+        # invalid bytes used to raise UnicodeDecodeError (a ValueError) out of read_csv
+        with open(self.m.csv(), "ab") as f:
+            f.write(b"2026-10-03,q,Dallas TX,roofing,anthropic,1,OK,1,\xff\xfe,c,r,h\r\n")
+        state, new, detail, _ = lab.analyse(self.m.root, SLUG, rd(self.m.page()))
+        self.assertEqual(state, "REFUSED", detail)
+        self.assertIsNone(new)
+        self.assertIn("is not readable as a utf-8 csv file", detail)
+
+    def test_changes_csv_that_is_not_valid_utf8_is_refused_not_an_error(self):
+        with open(self.m.csv(name="changes.csv"), "ab") as f:
+            f.write(b"2026-10-06,2026-10-05,1,openai,entered,\xc3\x28,x\r\n")
+        state, new, detail, _ = lab.analyse(self.m.root, SLUG, rd(self.m.page()))
+        self.assertEqual(state, "REFUSED", detail)
+        self.assertIn("is not readable as a utf-8 csv file", detail)
+
+    def test_a_csv_field_over_the_readers_size_limit_is_refused_not_an_error(self):
+        # csv.Error ("field larger than field limit") used to escape read_csv
+        big = "x" * (csv.field_size_limit() + 10)
+        self.refuse("is not readable as a utf-8 csv file", mutate_all=lambda t: sub(t, "Alpha Roofing,c,r,h", big + ",c,r,h"))
 
     def test_an_extra_field_in_changes_csv_is_refused(self):
         self.refuse("wrong number of fields", mutate_changes=lambda t: t.replace("Gamma Roofing,x", "Gamma Roofing,x,extra"))

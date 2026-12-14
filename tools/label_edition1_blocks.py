@@ -22,14 +22,18 @@ WHAT IT WRITES (exact copy, spelled-out dates, no dashes; X and Y are that page'
 WHAT IT RECOUNTS BEFORE IT WRITES (from the page's own all.csv rows dated on or before 2026-10-07, and its changes.csv), and refuses on any difference:
   By engine           every numeric column for each of the five engines: OK, EXTRACTION_FAILED, QUOTA_BLOCKED, FAILED, "OK, 0 names", Rows;
                       the five engine rows must be exactly OpenAI, Anthropic, Perplexity, Gemini, Google search once each, in that order. The
-                      header row must match exactly (the seven expected headers), and body columns are read in that validated order.
+                      header row must match exactly (an exact match on the extracted header text, the seven expected headers), and body
+                      columns are read in that validated order.
   Names by engine     header exactly the six expected headers; the "OK answers in window" row equals the By engine OK column and the recount; every
                       displayed name row: each of the five counts equals the number of OK answers of that engine whose businesses_named list
                       holds that exact name (businesses_named is split on semicolons, surrounding whitespace is trimmed, and each name counts
                       once per OK answer); names unique
-  CSV rows           every all.csv and changes.csv row must have exactly as many fields as its header (a short or long row is refused)
-  Table markup       in all three tables every row must be a bare <tr>...</tr> and every cell a <th> or <td>; any other markup in the table body
-                      (an attributed row such as <tr class="extra">, text between rows or cells) is refused, so no displayed row goes unchecked
+  CSV rows           every record that csv.DictReader yields from all.csv and changes.csv must have exactly as many fields as its header (a
+                      short or long record is refused). DictReader skips blank data lines, and the "line N" in the refusal is the record
+                      ordinal plus one, which can differ from the physical line number after multiline fields or skipped blank lines. A file
+                      that is not valid UTF-8, or has a field over the csv reader's size limit, is refused.
+  Table markup       The parser expects the generated table markup, with bare <tr> rows and <th> or <td> cells. It refuses trailing content
+                      and unexpected content between rows or cells. It checks header and body cell types, counts, and values within that format.
   Who entered/dropped header exactly the five expected headers; the newest displayed run day is 2026-10-07 and days strictly descend; each row's
                       "Compared with" is the run day just before it in all.csv and equals the next row's run day; "Engines compared" are the
                       engines with an OK answer on both days in all.csv; Entered and Dropped equal the changes.csv names for that day
@@ -44,8 +48,10 @@ WHAT IT DOES NOT VERIFY: that the displayed names are the top names or that no o
   Known limits if the tool is reused on pages other than the 27 reviewed ones: the footer phrase and the "Dated window" sentence are
   found by string search, so a copy of either elsewhere on a page (for example in an HTML comment) can satisfy that provenance check;
   equivalent markup (a duplicate note written with single quotes, a heading with attributes) is not recognised; an unmatched <!--nb:
-  opener can escape the marker check. For this release the provenance of the page edits is the byte-for-byte comparison against the base
-  commit (the packet), not these string checks.
+  opener can escape the marker check; the cell pattern ends a cell at the first closing tag, so a quoted attribute containing ">" gives a
+  wrong cell boundary (a later value check may then refuse a correct row), and an omitted closing tag can let one regex cell absorb two
+  browser cells when the cell count still fits. For this release the provenance of the page edits is the byte-for-byte comparison against
+  the base commit (the packet), and the exact 27 pages are recounted, not these string checks.
 
 HOW IT WRITES: --write checks every page first and writes nothing if any page or the expected page set is refused; it keeps each file's
 line endings (files are read and written without newline translation). Each page is replaced atomically (temp file in the same folder,
@@ -206,9 +212,8 @@ def parse_table(section, want_header, what):
     tables = re.findall(r'<table class="pv-t">(.*?)</table>', section, flags=re.S)
     if len(tables) != 1:
         raise Refused("%s: expected one table, found %d" % (what, len(tables)))
-    # The whole table body must be accounted for: every row is a bare <tr>...</tr> and every cell in it is a <th> or <td>. Anything else
-    # (an attributed row such as <tr class="extra">, text between rows, markup between cells) is refused, never skipped, so no displayed
-    # row can go unchecked.
+    # The parser expects the generated table markup: bare <tr> rows and <th> or <td> cells. Trailing content and unexpected content
+    # between rows or cells is refused, never skipped. It checks cell types, counts and values within that format.
     row_pattern = re.compile(r"<tr>(.*?)</tr>", re.S)
     cell_pattern = re.compile(r"<t([hd])(?: [^>]*)?>(.*?)</t\1>", re.S)
     rows = []
@@ -251,13 +256,17 @@ def as_int(text, what):
 def read_csv(path, need):
     if not Path(path).is_file():
         raise Refused("missing file %s" % path)
-    with open(path, encoding="utf-8", newline="") as f:
-        rd = csv.DictReader(f)
-        if not set(need) <= set(rd.fieldnames or ()):
-            raise Refused("%s lacks columns %s" % (path, sorted(set(need) - set(rd.fieldnames or ()))))
-        rows = list(rd)
+    try:
+        with open(path, encoding="utf-8", newline="") as f:
+            rd = csv.DictReader(f)
+            if not set(need) <= set(rd.fieldnames or ()):
+                raise Refused("%s lacks columns %s" % (path, sorted(set(need) - set(rd.fieldnames or ()))))
+            rows = list(rd)
+    except (UnicodeDecodeError, csv.Error) as e:   # invalid UTF-8, or a field over the csv reader's size limit
+        raise Refused("%s is not readable as a utf-8 csv file: %s" % (path, e))
+    # n is the record ordinal plus one (DictReader skips blank data lines and a quoted field can span lines), not always the physical line
     for n, r in enumerate(rows, 2):
-        if None in r or any(v is None for v in r.values()):   # DictReader fills a short row with None and puts extra fields under None
+        if None in r or any(v is None for v in r.values()):   # DictReader fills a short record with None and puts extra fields under None
             raise Refused("%s line %d has the wrong number of fields" % (path, n))
     return rows
 
