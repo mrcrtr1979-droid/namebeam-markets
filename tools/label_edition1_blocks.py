@@ -27,6 +27,7 @@ WHAT IT RECOUNTS BEFORE IT WRITES (from the page's own all.csv rows dated on or 
                       displayed name row: each of the five counts equals the number of OK answers of that engine whose businesses_named list
                       holds that exact name (businesses_named is split on semicolons, surrounding whitespace is trimmed, and each name counts
                       once per OK answer); names unique
+  CSV rows           every all.csv and changes.csv row must have exactly as many fields as its header (a short or long row is refused)
   Table markup       in all three tables every row must be a bare <tr>...</tr> and every cell a <th> or <td>; any other markup in the table body
                       (an attributed row such as <tr class="extra">, text between rows or cells) is refused, so no displayed row goes unchecked
   Who entered/dropped header exactly the five expected headers; the newest displayed run day is 2026-10-07 and days strictly descend; each row's
@@ -254,7 +255,11 @@ def read_csv(path, need):
         rd = csv.DictReader(f)
         if not set(need) <= set(rd.fieldnames or ()):
             raise Refused("%s lacks columns %s" % (path, sorted(set(need) - set(rd.fieldnames or ()))))
-        return list(rd)
+        rows = list(rd)
+    for n, r in enumerate(rows, 2):
+        if None in r or any(v is None for v in r.values()):   # DictReader fills a short row with None and puts extra fields under None
+            raise Refused("%s line %d has the wrong number of fields" % (path, n))
+    return rows
 
 
 def facts_for(root, slug):

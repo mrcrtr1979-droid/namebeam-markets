@@ -386,6 +386,13 @@ class FixtureRefusals(FixtureBase):
         # the second displayed row has a link whose text is not a date; this used to raise AttributeError while row 1 was compared with it
         self.refuse("changes row 2: run-day cell", mutate_page=lambda t: sub(t, '<a href="/record/%s/2026-10-06/">2026-10-06</a>' % SLUG, '<a href="/record/%s/2026-10-06/">yesterday</a>' % SLUG))
 
+    def test_a_short_row_in_all_csv_is_refused_not_an_error(self):
+        # a row cut after names_count used to leave businesses_named as None and raise AttributeError
+        self.refuse("wrong number of fields", mutate_all=lambda t: sub(t, "2026-10-03,q,Dallas TX,roofing,anthropic,1,OK,1,Alpha Roofing,c,r,h", "2026-10-03,q,Dallas TX,roofing,anthropic,1,OK,1"))
+
+    def test_an_extra_field_in_changes_csv_is_refused(self):
+        self.refuse("wrong number of fields", mutate_changes=lambda t: t.replace("Gamma Roofing,x", "Gamma Roofing,x,extra"))
+
     def test_changes_csv_engines_compared_disagreeing_refused(self):
         self.refuse("engines_compared", mutate_changes=lambda t: t.replace("2026-10-07,2026-10-06,1,openai anthropic perplexity gemini google_serp,entered",
                                                                          "2026-10-07,2026-10-06,1,openai anthropic,entered"))
