@@ -9,7 +9,9 @@ Two groups, and every claim in the report maps to a test that can fail:
   slugs read as served, the six rows_only pages untouched).
   FIXTURE tests build 27 tiny consistent markets in a temp folder, prove the tool labels them, then corrupt one thing at a time and
   require REFUSED (a negative control per check): duplicate / missing / extra engine row, wrong header, wrong By engine numbers, wrong
-  Names counts, wrong changes rows, a cutoff the file does not reach, no Edition 1 footer, wrong slug, header window mismatch, repeated
+  Names counts, wrong changes rows (including a malformed run-day link in a later row and a changes.csv engines_compared that differs),
+  an attributed row (<tr class="extra">) in each of the three tables, stray text between rows or cells, a cutoff the file does not reach
+  (for all engines and for one engine only), no Edition 1 footer, wrong slug, header window mismatch, repeated
   anchor, anchor inside a marker, and labeled pages with a wrong run-day count, wrong date, missing note, missing link or a leftover
   old heading. Write tests: preflight refuses all (nothing written), CRLF kept, atomic replace, rollback when a later write fails,
   second run writes nothing.
@@ -310,7 +312,28 @@ class FixtureRefusals(FixtureBase):
         a, b = by_row("OpenAI"), by_row("Anthropic")
         self.refuse("By engine rows are", mutate_page=lambda t: sub(t, a + b, b + a))
 
-    def test_swapped_headers_refused_columns_are_read_by_name(self):
+    def test_an_attributed_sixth_engine_row_refused(self):
+        # <tr class="extra"> is displayed by a browser; a parser that only matches a bare <tr> would skip it and certify a table with six rows
+        extra = '<tr class="extra"><td>Bing</td>' + td([7, 0, 0, 0, 0, 7]) + "</tr>"
+        self.refuse("By engine: unexpected table markup outside a row", mutate_page=lambda t: sub(t, by_row("Google search"), by_row("Google search") + extra))
+
+    def test_an_attributed_duplicate_name_row_refused(self):
+        extra = '<tr class="extra"><td>Alpha Roofing</td>' + td([0, 7, 6, 0, 0]) + "</tr>"
+        self.refuse("Names by engine: unexpected table markup outside a row", mutate_page=lambda t: sub(t, names_row("Beta Roofing"), names_row("Beta Roofing") + extra))
+
+    def test_an_attributed_false_comparison_row_refused(self):
+        last = chg_row(SLUG, "2026-10-04", "2026-10-03", "OpenAI, Anthropic, Gemini", "Delta Roofing", "Eps Roofing")
+        extra = chg_row(SLUG, "2026-10-03", "2026-10-01", ALL5, "Nobody Roofing", "none").replace("<tr>", '<tr class="extra">', 1)
+        self.assertIn('class="extra"', extra)
+        self.refuse("Who entered and who dropped: unexpected table markup outside a row", mutate_page=lambda t: sub(t, last, last + extra))
+
+    def test_text_between_rows_refused(self):
+        self.refuse("By engine: unexpected table markup outside a row", mutate_page=lambda t: sub(t, by_row("Gemini"), "stray text" + by_row("Gemini")))
+
+    def test_markup_between_cells_refused(self):
+        self.refuse("By engine: unexpected markup outside a cell", mutate_page=lambda t: sub(t, by_row("OpenAI"), by_row("OpenAI").replace("</td><td", "</td><span>x</span><td", 1)))
+
+    def test_swapped_headers_refused_the_header_row_must_match_exactly(self):
         self.refuse("By engine: header is", mutate_page=lambda t: sub(t, "<th>OK</th><th>EXTRACTION_FAILED</th>", "<th>EXTRACTION_FAILED</th><th>OK</th>"))
 
     def test_wrong_ok_count_refused(self):
@@ -359,6 +382,14 @@ class FixtureRefusals(FixtureBase):
     def test_changes_link_to_another_days_page_refused(self):
         self.refuse("run-day cell", mutate_page=lambda t: sub(t, 'href="/record/%s/2026-10-05/"' % SLUG, 'href="/record/%s/2026-10-04/"' % SLUG))
 
+    def test_changes_malformed_link_in_a_later_row_refused(self):
+        # the second displayed row has a link whose text is not a date; this used to raise AttributeError while row 1 was compared with it
+        self.refuse("changes row 2: run-day cell", mutate_page=lambda t: sub(t, '<a href="/record/%s/2026-10-06/">2026-10-06</a>' % SLUG, '<a href="/record/%s/2026-10-06/">yesterday</a>' % SLUG))
+
+    def test_changes_csv_engines_compared_disagreeing_refused(self):
+        self.refuse("engines_compared", mutate_changes=lambda t: t.replace("2026-10-07,2026-10-06,1,openai anthropic perplexity gemini google_serp,entered",
+                                                                         "2026-10-07,2026-10-06,1,openai anthropic,entered"))
+
     def test_changes_csv_disagreeing_with_the_page_refused(self):
         self.refuse("entered", mutate_changes=lambda t: t.replace("Gamma Roofing", "Other Roofing"))
 
@@ -370,6 +401,13 @@ class FixtureRefusals(FixtureBase):
         def drop_day(t):
             return "".join(l for l in t.splitlines(True) if not l.startswith("2026-10-07,"))
         self.refuse("cutoff not reached", mutate_all=drop_day)
+
+    def test_a_single_engine_missing_the_cutoff_refused(self):
+        # only Gemini lacks its 2026-10-07 row; the other four engines reach the cutoff, so a check on the first engine or on the file as a whole passes
+        def drop_one(t):
+            return "".join(l for l in t.splitlines(True) if not (l.startswith("2026-10-07,") and ",gemini," in l))
+        detail = self.refuse("cutoff not reached", mutate_all=drop_one)
+        self.assertIn("engine gemini", detail)
 
     def test_missing_edition_1_footer_refused(self):
         self.refuse("not shown to be Edition 1", mutate_page=lambda t: t.replace(FOOT, "Source files generated 2026-11-01"))

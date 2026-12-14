@@ -21,11 +21,14 @@ WHAT IT WRITES (exact copy, spelled-out dates, no dashes; X and Y are that page'
 
 WHAT IT RECOUNTS BEFORE IT WRITES (from the page's own all.csv rows dated on or before 2026-10-07, and its changes.csv), and refuses on any difference:
   By engine           every numeric column for each of the five engines: OK, EXTRACTION_FAILED, QUOTA_BLOCKED, FAILED, "OK, 0 names", Rows;
-                      the five engine rows must be exactly OpenAI, Anthropic, Perplexity, Gemini, Google search once each, in that order, and the
-                      header row must be exactly the seven expected headers (columns are read by header, not by position)
+                      the five engine rows must be exactly OpenAI, Anthropic, Perplexity, Gemini, Google search once each, in that order. The
+                      header row must match exactly (the seven expected headers), and body columns are read in that validated order.
   Names by engine     header exactly the six expected headers; the "OK answers in window" row equals the By engine OK column and the recount; every
                       displayed name row: each of the five counts equals the number of OK answers of that engine whose businesses_named list
-                      (split on "; ") holds that exact name; names unique
+                      holds that exact name (businesses_named is split on semicolons, surrounding whitespace is trimmed, and each name counts
+                      once per OK answer); names unique
+  Table markup       in all three tables every row must be a bare <tr>...</tr> and every cell a <th> or <td>; any other markup in the table body
+                      (an attributed row such as <tr class="extra">, text between rows or cells) is refused, so no displayed row goes unchecked
   Who entered/dropped header exactly the five expected headers; the newest displayed run day is 2026-10-07 and days strictly descend; each row's
                       "Compared with" is the run day just before it in all.csv and equals the next row's run day; "Engines compared" are the
                       engines with an OK answer on both days in all.csv; Entered and Dropped equal the changes.csv names for that day
@@ -37,12 +40,18 @@ WHAT IT DOES NOT VERIFY: that the displayed names are the top names or that no o
   the extractor counted as a business (DQ-5); that days after 2026-10-07 appear in the summary, the Every run day table or changes.csv
   (the note says the summary covers the current reporting window, which the daily markers produce, not this tool); the contents of the live
   changes.csv beyond the byte-equality read in the report; the nb: marker content (it is only proven unchanged by this edit).
+  Known limits if the tool is reused on pages other than the 27 reviewed ones: the footer phrase and the "Dated window" sentence are
+  found by string search, so a copy of either elsewhere on a page (for example in an HTML comment) can satisfy that provenance check;
+  equivalent markup (a duplicate note written with single quotes, a heading with attributes) is not recognised; an unmatched <!--nb:
+  opener can escape the marker check. For this release the provenance of the page edits is the byte-for-byte comparison against the base
+  commit (the packet), not these string checks.
 
 HOW IT WRITES: --write checks every page first and writes nothing if any page or the expected page set is refused; it keeps each file's
-line endings (files are read and written without newline translation), writes each page to a temp file in the same folder and replaces
-the page atomically, restores the earlier pages if a later write fails, and re-checks every page after writing. It edits only the five
-strings above, none of which sits inside a <!--nb:...--> marker (proven per page: the marker blocks are byte identical before and after,
-and unlabel(label(page)) == page).
+line endings (files are read and written without newline translation). Each page is replaced atomically (temp file in the same folder,
+then os.replace). If a later write raises, the tool attempts to restore earlier pages. The final scan reports verification failures after
+the writes. --write is for an isolated checkout with a single writer: the replacement text comes from the preflight, so a page that
+another process changes between the preflight and the write is overwritten. It edits only the five strings above, none of which sits
+inside a <!--nb:...--> marker (proven per page: the marker blocks are byte identical before and after, and unlabel(label(page)) == page).
 
 Usage (repository root):
   py -3 -I -B tools/label_edition1_blocks.py --selftest
@@ -196,9 +205,27 @@ def parse_table(section, want_header, what):
     tables = re.findall(r'<table class="pv-t">(.*?)</table>', section, flags=re.S)
     if len(tables) != 1:
         raise Refused("%s: expected one table, found %d" % (what, len(tables)))
+    # The whole table body must be accounted for: every row is a bare <tr>...</tr> and every cell in it is a <th> or <td>. Anything else
+    # (an attributed row such as <tr class="extra">, text between rows, markup between cells) is refused, never skipped, so no displayed
+    # row can go unchecked.
+    row_pattern = re.compile(r"<tr>(.*?)</tr>", re.S)
+    cell_pattern = re.compile(r"<t([hd])(?: [^>]*)?>(.*?)</t\1>", re.S)
     rows = []
-    for tr in re.findall(r"<tr>(.*?)</tr>", tables[0], flags=re.S):
-        rows.append(re.findall(r"<t([hd])(?: [^>]*)?>(.*?)</t\1>", tr, flags=re.S))
+    remaining = tables[0].lstrip()
+    while remaining:
+        row = row_pattern.match(remaining)
+        if row is None:
+            raise Refused("%s: unexpected table markup outside a row" % what)
+        cells = []
+        content = row.group(1).lstrip()
+        while content:
+            cell = cell_pattern.match(content)
+            if cell is None:
+                raise Refused("%s: unexpected markup outside a cell" % what)
+            cells.append((cell.group(1), cell.group(2)))
+            content = content[cell.end():].lstrip()
+        rows.append(cells)
+        remaining = remaining[row.end():].lstrip()
     if not rows:
         raise Refused("%s: no rows" % what)
     header = rows[0]
@@ -322,13 +349,17 @@ def verify_tables(html, slug, f):
     chg = {}
     for r in f["changes"]:
         chg.setdefault(r["date"], []).append(r)
-    prev_date = None
-    shown = []
+    # every run-day link is validated first, so a malformed link in any row is a refusal and never an error in the adjacent-day comparison
+    shown_days = []
     for i, row in enumerate(cbody):
         m = re.fullmatch(r'<a href="/record/%s/(\d{4}-\d\d-\d\d)/">(\d{4}-\d\d-\d\d)</a>' % re.escape(slug), row[0][0].strip())
         if not m or m.group(1) != m.group(2):
             raise Refused("changes row %d: run-day cell is not a link to its own day page" % (i + 1))
-        day = m.group(2)
+        shown_days.append(m.group(2))
+    prev_date = None
+    shown = []
+    for i, row in enumerate(cbody):
+        day = shown_days[i]
         if i == 0 and day != E1_LAST:
             raise Refused("newest displayed comparison is %s, expected %s" % (day, E1_LAST))
         if prev_date is not None and not day < prev_date:
@@ -339,7 +370,7 @@ def verify_tables(html, slug, f):
         if row[1][1] != before:
             raise Refused("changes %s: Compared with %s, all.csv previous run day is %s" % (day, row[1][1], before))
         if i + 1 < len(cbody):
-            nxt = re.search(r">(\d{4}-\d\d-\d\d)</a>", cbody[i + 1][0][0]).group(1)
+            nxt = shown_days[i + 1]
             if nxt != before:
                 raise Refused("changes %s: next displayed row is %s, expected the compared day %s (not consecutive)" % (day, nxt, before))
         eng = [lab for lab, k in ENGINES if day in f["per"][k]["ok_dates"] and before in f["per"][k]["ok_dates"]]
