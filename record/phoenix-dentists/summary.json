@@ -4,32 +4,32 @@
   "niche": "dentists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-12-13",
-  "run_days": 66,
-  "rows_total": 313,
+  "window_last": "2026-12-14",
+  "run_days": 67,
+  "rows_total": 318,
   "by_engine": {
     "anthropic": {
-      "rows": 66,
-      "ok": 65,
-      "days_with_ok": 65
-    },
-    "gemini": {
-      "rows": 66,
-      "ok": 51,
-      "days_with_ok": 51
-    },
-    "openai": {
-      "rows": 66,
-      "ok": 61,
-      "days_with_ok": 61
-    },
-    "perplexity": {
-      "rows": 66,
+      "rows": 67,
       "ok": 66,
       "days_with_ok": 66
     },
+    "gemini": {
+      "rows": 67,
+      "ok": 52,
+      "days_with_ok": 52
+    },
+    "openai": {
+      "rows": 67,
+      "ok": 62,
+      "days_with_ok": 62
+    },
+    "perplexity": {
+      "rows": 67,
+      "ok": 67,
+      "days_with_ok": 67
+    },
     "google_serp": {
-      "rows": 49,
+      "rows": 50,
       "ok": 41,
       "days_with_ok": 41
     }
@@ -780,19 +780,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/phoenix-dentists/rows.csv",
-      "sha256": "195af7b6d340121df7784b18462a666b16bd06e5b610d37266e3fd0653d90a9d"
+      "sha256": "d3b6946b8e29eb286466ed5b710e46c5c6e3d0309c76b14b0f615cf0bd6d9513"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-12-13 22:10:42 UTC",
+  "generated_utc": "2026-12-15 02:34:32 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best dentist in Phoenix for a dental implant?"

@@ -4,32 +4,32 @@
   "niche": "dentists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-12-13",
-  "run_days": 66,
-  "rows_total": 313,
+  "window_last": "2026-12-14",
+  "run_days": 67,
+  "rows_total": 318,
   "by_engine": {
     "anthropic": {
-      "rows": 66,
-      "ok": 65,
-      "days_with_ok": 65
-    },
-    "gemini": {
-      "rows": 66,
-      "ok": 53,
-      "days_with_ok": 53
-    },
-    "openai": {
-      "rows": 66,
-      "ok": 61,
-      "days_with_ok": 61
-    },
-    "perplexity": {
-      "rows": 66,
+      "rows": 67,
       "ok": 66,
       "days_with_ok": 66
     },
+    "gemini": {
+      "rows": 67,
+      "ok": 54,
+      "days_with_ok": 54
+    },
+    "openai": {
+      "rows": 67,
+      "ok": 62,
+      "days_with_ok": 62
+    },
+    "perplexity": {
+      "rows": 67,
+      "ok": 67,
+      "days_with_ok": 67
+    },
     "google_serp": {
-      "rows": 49,
+      "rows": 50,
       "ok": 44,
       "days_with_ok": 44
     }
@@ -785,19 +785,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/dallas-dentists/rows.csv",
-      "sha256": "3a291ed125405f6b264f11660266b91fae4ececc42a60e94f407aa62f8441ff3"
+      "sha256": "5b4c60c08cb2a94a8a48c840fef02f03871338cf803d529b009165c7d948f49a"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-12-13 22:10:41 UTC",
+  "generated_utc": "2026-12-15 02:34:31 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best dentist in Dallas for a dental implant?"
