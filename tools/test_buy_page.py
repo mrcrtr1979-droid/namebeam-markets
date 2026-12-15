@@ -8,6 +8,9 @@ Replaces the 397 USD checkout assertions with rebuild-waitlist assertions:
 - Dead payment link list includes 3cIeVdaJu9p7bD26pidIA1b and 28EaEX8Bm0SB5eE4hadIA0T
 - ASCII-only, no em dash, no retired names
 """
+from html import unescape
+from html.parser import HTMLParser
+from urllib.parse import unquote
 import os
 import re
 import unittest
@@ -22,7 +25,103 @@ DEAD = re.compile(
     r"fZufZh6tebxfgXm6pidIA1a|3cIeVdaJu9p7bD26pidIA1b|28EaEX8Bm0SB5eE4hadIA0T"
 )
 PAGES = ("buy/index.html", "agency/index.html")
-PRICE = re.compile(r"(?:\$\s?\d|\b\d[\d,]*\s?USD\b|\b397\b)", re.I)
+NOTICE = "The Agency Evidence Pack is currently being rebuilt and is not available for purchase right now."
+PROTECTION = ("No one pays for placement, removal or edits, and a purchase does not change what any AI answer "
+              "engine says about any business. The counts in the pack come from the free public record: any pack "
+              "fee pays for assembling and branding the files for your markets, not for the data. "
+              "The pack promises no result for you or your clients.")
+PRICE = re.compile(r"\$\s*\d|\bUSD\s*\d|\b\d[\d,.]*\s*USD\b|\b397\b", re.I)
+BANNED = re.compile(r"guarantee|rank higher|improve your ranking|get recommended|boost|per month|a month|subscription|pay for placement", re.I)
+
+
+class Markup(HTMLParser):
+    """Check static body content. Browser layout is a separate review."""
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.visible, self.wall, self.contacts, self.errors = [], [], [], []
+        self.walls = 0
+        self.protected = False
+
+    def handle_comment(self, text):
+        if text.strip() in ("email_off", "/email_off"):
+            self.protected = text.strip() == "email_off"
+
+    def handle_starttag(self, tag, attrs):
+        a = {k: (v or "") for k, v in attrs}
+        href = unquote(a.get("href", "")).strip().lower()
+        if tag in ("form", "button", "input", "iframe") or "data-price" in a or "formaction" in a:
+            self.errors.append("purchase control")
+        if re.search(r"/(?:checkout|pay)(?:[/#?]|$)", href):
+            self.errors.append("checkout link")
+        if href.startswith("mailto:"):
+            self.contacts.append(href)
+            if href != "mailto:terry@namebeam.ai" or not self.protected:
+                self.errors.append("contact")
+        wall = a.get("id") == "the-wall"
+        self.walls += int(wall)
+        hidden = (tag in ("head", "style", "script", "template", "noscript") or "hidden" in a
+                  or a.get("aria-hidden") == "true" or re.search(r"display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0\b", a.get("style", ""), re.I))
+        if tag not in "area base br col embed hr img input link meta param source track wbr".split():
+            self.stack.append((tag, hidden, wall))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack)-1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        if any(t[1] for t in self.stack) or not any(t[0] == "body" for t in self.stack):
+            return
+        if "@" in data and not self.protected:
+            self.errors.append("unprotected email")
+        self.visible.append(data)
+        if any(t[2] for t in self.stack):
+            self.wall.append(data)
+
+
+def issues(source):
+    doc = Markup()
+    doc.feed(source)
+    doc.close()
+    body = " ".join(" ".join(doc.visible).split())
+    wall = " ".join(" ".join(doc.wall).split())
+    decoded = unquote(unescape(source)).lower()
+    if any(t in decoded for t in ("buy.stripe.com", "checkout.stripe.com", "nb-checkout-ref.js", "{pack_buy_url}", "hello@")):
+        doc.errors.append("blocked destination")
+    if not doc.contacts or "terry@namebeam.ai" not in body:
+        doc.errors.append("contact missing")
+    if NOTICE not in body:
+        doc.errors.append("notice")
+    if doc.walls != 1 or WALL not in wall or PROTECTION not in wall:
+        doc.errors.append("wall")
+    if PRICE.search(body) or BANNED.search(body.replace("Not a guarantee of rankings, traffic, or bookings", "")):
+        doc.errors.append("price or promise")
+    return doc.errors
+
+
+class TestReleaseGuards(unittest.TestCase):
+    def test_page_contract(self):
+        for p in PAGES:
+            self.assertEqual(issues(read(p)), [], p)
+
+    def test_regressions(self):
+        for p in PAGES:
+            html = read(p)
+            for extra in ('<a href="https://BUY.STRIPE.COM/&#51;cIeVdaJu9p7bD26pidIA1b">Pay</a>',
+                          '<a data-price = "49">Pay</a>', '<form action="/checkout"></form>',
+                          '<script src="/nb-checkout-ref.js"></script>', '<div id="the-wall"></div>',
+                          'USD 49', '49&nbsp;USD', '&#36;49', 'Pay for placement and guaranteed rankings.'):
+                self.assertTrue(issues(html.replace("</body>", extra + "</body>")), (p, extra))
+            for old, new in ((NOTICE, ""), (NOTICE, "<span hidden>" + NOTICE + "</span>"),
+                             (PROTECTION, "Pay for placement."), ('id="the-wall"', 'hidden id="the-wall"'),
+                             ("mailto:terry@namebeam.ai", "mailto:terry@namebeam.ai.invalid"),
+                             ("<!--email_off-->", "")):
+                self.assertTrue(issues(html.replace(old, new)), (p, old))
+            commented = re.sub(r'<div class="pv-prod" id="the-wall">.*?</p></div>', r'<!--\g<0>-->', html, flags=re.S)
+            self.assertIn("wall", issues(commented))
+            self.assertFalse(issues(html.replace("</body>", '<img src="/assets/397.png"></body>')))
 
 
 def read(rel):
@@ -54,7 +153,9 @@ class BuyPageRebuild(unittest.TestCase):
     def test_no_price_promise_on_rebuild_pages(self):
         for p in PAGES:
             s = read(p)
-            self.assertIsNone(PRICE.search(s), p)
+            doc = Markup()
+            doc.feed(s)
+            self.assertIsNone(PRICE.search(" ".join(doc.visible)), p)
 
     def test_no_as_of_marker(self):
         for p in PAGES:
@@ -74,7 +175,7 @@ class BuyPageRebuild(unittest.TestCase):
             for f in fn:
                 if f.endswith(".html"):
                     with open(os.path.join(dp, f), encoding="utf-8", errors="replace") as fh:
-                        if DEAD.search(fh.read()):
+                        if DEAD.search(unquote(unescape(fh.read()))):
                             bad.append(os.path.relpath(os.path.join(dp, f), ROOT))
         self.assertEqual(bad, [])
 
