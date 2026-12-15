@@ -14,8 +14,8 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WALL = (
-    "The Namebeam public record is free, fixed and the same for everyone. "
-    "It never takes money and no payment changes it."
+    "The Namebeam public record is free to read, download and check. Its questions, runs and published corrections "
+    "follow the same rules for everyone. It never takes money and no payment changes it."
 )
 DEAD = re.compile(
     r"7sY28rbNy58RbD25ledIA0V|dRmaEX2cY6cVayY14YdIA18|5kQ5kD2cYdFn36w4hadIA12|"
@@ -79,5 +79,14 @@ class BuyPageRebuild(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+class TestNoFalsePublicClaim(unittest.TestCase):
+    """COS1214B 2026-12-15: /buy/ must not claim all raw files are public (method page: Perplexity and AI Overview text held privately)."""
+    def test_private_text_disclosed(self):
+        s = read("buy/index.html")
+        self.assertNotIn("The raw files are public in the namebeam-visibility-index repository", s)
+        self.assertIn("Some answer text is held privately", s)
+
+
 if __name__ == "__main__":
     unittest.main()
+
