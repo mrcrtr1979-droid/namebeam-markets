@@ -4,34 +4,34 @@
   "niche": "hvac repair and replacement",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-12-14",
-  "run_days": 126,
-  "rows_total": 637,
+  "window_last": "2026-12-15",
+  "run_days": 127,
+  "rows_total": 642,
   "by_engine": {
     "openai": {
-      "rows": 127,
-      "ok": 122,
-      "days_with_ok": 121
+      "rows": 128,
+      "ok": 123,
+      "days_with_ok": 122
     },
     "anthropic": {
-      "rows": 127,
-      "ok": 127,
-      "days_with_ok": 126
+      "rows": 128,
+      "ok": 128,
+      "days_with_ok": 127
     },
     "perplexity": {
-      "rows": 127,
-      "ok": 124,
-      "days_with_ok": 123
+      "rows": 128,
+      "ok": 125,
+      "days_with_ok": 124
     },
     "gemini": {
-      "rows": 129,
-      "ok": 61,
-      "days_with_ok": 60
+      "rows": 130,
+      "ok": 62,
+      "days_with_ok": 61
     },
     "google_serp": {
-      "rows": 127,
-      "ok": 116,
-      "days_with_ok": 115
+      "rows": 128,
+      "ok": 117,
+      "days_with_ok": 116
     }
   },
   "by_date": [
@@ -1466,18 +1466,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/atlanta-hvac/all.csv",
-      "sha256": "ddf450d7856329fbad991beba65a9e6a8450c095703215bd3fe5569477703b64"
+      "sha256": "fee7a908790efd4a95853135e5dc4ba37ba09dd27689feddb33651edd5978ace"
     },
-    "day_csv_count": 126,
+    "day_csv_count": 127,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/atlanta-hvac/changes.csv",
-      "sha256": "414a43bbb2e974409315c656c6b70a81dd085f935ccf8af2ee0ad82a268759a0"
+      "sha256": "cbb87fef8ffe0770c2e83af9e3f3da9824f8337159e2d0d6e9b3dfbc6c791065"
     }
   },
   "engine_behavior": {
@@ -1506,7 +1518,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-15 02:34:30 UTC",
+  "generated_utc": "2026-12-16 02:36:39 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
