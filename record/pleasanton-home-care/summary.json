@@ -4,34 +4,34 @@
   "niche": "home care agencies",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-12-15",
-  "run_days": 110,
-  "rows_total": 553,
+  "window_last": "2026-12-16",
+  "run_days": 111,
+  "rows_total": 558,
   "by_engine": {
     "openai": {
-      "rows": 110,
-      "ok": 104,
-      "days_with_ok": 104
+      "rows": 111,
+      "ok": 105,
+      "days_with_ok": 105
     },
     "anthropic": {
-      "rows": 111,
-      "ok": 110,
-      "days_with_ok": 110
+      "rows": 112,
+      "ok": 111,
+      "days_with_ok": 111
     },
     "perplexity": {
-      "rows": 110,
-      "ok": 107,
-      "days_with_ok": 107
+      "rows": 111,
+      "ok": 108,
+      "days_with_ok": 108
     },
     "gemini": {
-      "rows": 112,
-      "ok": 70,
-      "days_with_ok": 70
+      "rows": 113,
+      "ok": 71,
+      "days_with_ok": 71
     },
     "google_serp": {
-      "rows": 110,
-      "ok": 73,
-      "days_with_ok": 73
+      "rows": 111,
+      "ok": 74,
+      "days_with_ok": 74
     }
   },
   "by_date": [
@@ -1268,18 +1268,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/pleasanton-home-care/all.csv",
-      "sha256": "277ff352195fdcae30c9416328e63a6e6eb72e62c90dc3bab65ccebae557d003"
+      "sha256": "21bf846c4754875141acd560874d6a60227abca1ef1371929eb0b21b84572fce"
     },
-    "day_csv_count": 110,
+    "day_csv_count": 111,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/pleasanton-home-care/changes.csv",
-      "sha256": "026941d993f5bdac4c0065da36140d2336fd72e9bc7f1380f83a80c18b420a55"
+      "sha256": "98ab6d5fe8ae7c238e373ba73ecf21528ce7b8a8f03c931706dedc32512c9ef4"
     }
   },
   "engine_behavior": {
@@ -1308,7 +1320,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-16 02:36:41 UTC",
+  "generated_utc": "2026-12-17 13:42:25 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

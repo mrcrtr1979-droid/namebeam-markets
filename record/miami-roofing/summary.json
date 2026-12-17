@@ -4,34 +4,34 @@
   "niche": "residential roofing",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-12-15",
-  "run_days": 127,
-  "rows_total": 640,
+  "window_last": "2026-12-16",
+  "run_days": 128,
+  "rows_total": 645,
   "by_engine": {
     "openai": {
-      "rows": 128,
-      "ok": 123,
-      "days_with_ok": 122
+      "rows": 129,
+      "ok": 124,
+      "days_with_ok": 123
     },
     "anthropic": {
-      "rows": 128,
-      "ok": 128,
-      "days_with_ok": 127
+      "rows": 129,
+      "ok": 129,
+      "days_with_ok": 128
     },
     "perplexity": {
-      "rows": 128,
-      "ok": 125,
-      "days_with_ok": 124
+      "rows": 129,
+      "ok": 126,
+      "days_with_ok": 125
     },
     "gemini": {
-      "rows": 128,
-      "ok": 69,
-      "days_with_ok": 69
+      "rows": 129,
+      "ok": 70,
+      "days_with_ok": 70
     },
     "google_serp": {
-      "rows": 128,
-      "ok": 83,
-      "days_with_ok": 82
+      "rows": 129,
+      "ok": 84,
+      "days_with_ok": 83
     }
   },
   "by_date": [
@@ -1451,18 +1451,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/miami-roofing/all.csv",
-      "sha256": "8d2720f2f65d5d90824ffb4c506284f46b920004d38b1df1f065ffd9dce7f043"
+      "sha256": "458f01a177c6dcddfc4e4885908f2b1f7d751b6aa6da97e865f0c82f3bc79139"
     },
-    "day_csv_count": 127,
+    "day_csv_count": 128,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/miami-roofing/changes.csv",
-      "sha256": "624dc762b3fd19767e5470a9906a0bcf2100b081653439b8cf87ea9d2c7fa850"
+      "sha256": "a39a543ba56588ca7986240aba74c558c202c86a2953336471a5de00ec1a7a5d"
     }
   },
   "engine_behavior": {
@@ -1491,7 +1503,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-16 02:36:41 UTC",
+  "generated_utc": "2026-12-17 13:42:25 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

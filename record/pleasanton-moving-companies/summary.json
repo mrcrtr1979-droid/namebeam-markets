@@ -4,34 +4,34 @@
   "niche": "moving companies",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-12-15",
-  "run_days": 110,
-  "rows_total": 551,
+  "window_last": "2026-12-16",
+  "run_days": 111,
+  "rows_total": 556,
   "by_engine": {
     "openai": {
-      "rows": 110,
-      "ok": 105,
-      "days_with_ok": 105
+      "rows": 111,
+      "ok": 106,
+      "days_with_ok": 106
     },
     "anthropic": {
-      "rows": 111,
-      "ok": 110,
-      "days_with_ok": 110
+      "rows": 112,
+      "ok": 111,
+      "days_with_ok": 111
     },
     "perplexity": {
-      "rows": 110,
-      "ok": 107,
-      "days_with_ok": 107
+      "rows": 111,
+      "ok": 108,
+      "days_with_ok": 108
     },
     "gemini": {
-      "rows": 110,
-      "ok": 73,
-      "days_with_ok": 73
+      "rows": 111,
+      "ok": 74,
+      "days_with_ok": 74
     },
     "google_serp": {
-      "rows": 110,
-      "ok": 81,
-      "days_with_ok": 81
+      "rows": 111,
+      "ok": 82,
+      "days_with_ok": 82
     }
   },
   "by_date": [
@@ -1280,18 +1280,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/pleasanton-moving-companies/all.csv",
-      "sha256": "171e682884e0ac9fa2a83cce2e2015239c4590b140b3d203a918f696e165ae4a"
+      "sha256": "319d2798cf76459a68538d0b46934150e50e26d3bb4da7964a1b8677130e893c"
     },
-    "day_csv_count": 110,
+    "day_csv_count": 111,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/pleasanton-moving-companies/changes.csv",
-      "sha256": "0e3d17de25eaa442fd78154ec8106db5685be68876a674bc3b0922552d9183e0"
+      "sha256": "67699c0282d96c024675e433dff9b920661f573dbcf54518ff84dbfc76af6d86"
     }
   },
   "engine_behavior": {
@@ -1320,7 +1332,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-16 02:36:42 UTC",
+  "generated_utc": "2026-12-17 13:42:25 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
