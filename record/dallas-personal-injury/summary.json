@@ -4,34 +4,34 @@
   "niche": "personal injury attorneys",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-12-16",
-  "run_days": 128,
-  "rows_total": 645,
+  "window_last": "2026-12-17",
+  "run_days": 129,
+  "rows_total": 650,
   "by_engine": {
     "openai": {
-      "rows": 129,
-      "ok": 124,
-      "days_with_ok": 123
+      "rows": 130,
+      "ok": 125,
+      "days_with_ok": 124
     },
     "anthropic": {
-      "rows": 129,
-      "ok": 129,
-      "days_with_ok": 128
+      "rows": 130,
+      "ok": 130,
+      "days_with_ok": 129
     },
     "perplexity": {
-      "rows": 129,
-      "ok": 126,
-      "days_with_ok": 125
+      "rows": 130,
+      "ok": 127,
+      "days_with_ok": 126
     },
     "gemini": {
-      "rows": 129,
-      "ok": 80,
-      "days_with_ok": 80
+      "rows": 130,
+      "ok": 81,
+      "days_with_ok": 81
     },
     "google_serp": {
-      "rows": 129,
-      "ok": 81,
-      "days_with_ok": 80
+      "rows": 130,
+      "ok": 82,
+      "days_with_ok": 81
     }
   },
   "by_date": [
@@ -1470,18 +1470,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/dallas-personal-injury/all.csv",
-      "sha256": "9a9bc71f220f923cce321ae39f5cee3ffc80e724c29cd18df089ee1cfa53342d"
+      "sha256": "b3f3659b2d6106f67201ba1b341041f9881664f04111f31d645e3370d6228c29"
     },
-    "day_csv_count": 128,
+    "day_csv_count": 129,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/dallas-personal-injury/changes.csv",
-      "sha256": "7de27b468da8d768e3d0c3741ce389f1f86d6e9d742524fea04ad62ef6af63f2"
+      "sha256": "3e36dbf496b1f0671830cab1a3f915fb70120a256c513143aaa8bc8ac5f4bfba"
     }
   },
   "engine_behavior": {
@@ -1510,7 +1522,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-17 13:42:24 UTC",
+  "generated_utc": "2026-12-18 13:16:44 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
