@@ -4,34 +4,34 @@
   "niche": "tanning salons",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-12-17",
-  "run_days": 112,
-  "rows_total": 561,
+  "window_last": "2026-12-18",
+  "run_days": 113,
+  "rows_total": 566,
   "by_engine": {
     "openai": {
-      "rows": 112,
-      "ok": 107,
-      "days_with_ok": 107
+      "rows": 113,
+      "ok": 108,
+      "days_with_ok": 108
     },
     "anthropic": {
-      "rows": 113,
-      "ok": 112,
-      "days_with_ok": 112
+      "rows": 114,
+      "ok": 113,
+      "days_with_ok": 113
     },
     "perplexity": {
-      "rows": 112,
-      "ok": 109,
-      "days_with_ok": 109
+      "rows": 113,
+      "ok": 110,
+      "days_with_ok": 110
     },
     "gemini": {
-      "rows": 112,
-      "ok": 73,
-      "days_with_ok": 73
+      "rows": 113,
+      "ok": 74,
+      "days_with_ok": 74
     },
     "google_serp": {
-      "rows": 112,
-      "ok": 100,
-      "days_with_ok": 100
+      "rows": 113,
+      "ok": 101,
+      "days_with_ok": 101
     }
   },
   "by_date": [
@@ -1319,18 +1319,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/charlotte-tanning-salons/all.csv",
-      "sha256": "2a1b83ab19173e0550b997fb54ded3574e749bf6dd988d00af284094abecd8d2"
+      "sha256": "8daf1bbd45a05f01b73d2561eff49f805a1641e91ab5778d306acd34483aacb2"
     },
-    "day_csv_count": 112,
+    "day_csv_count": 113,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/charlotte-tanning-salons/changes.csv",
-      "sha256": "533da39ca46d05801d5f7c203cb693f5a69b521bebf9e4af8278e58df72a04ce"
+      "sha256": "bf0d30460e6d7c0bfec1929bd21dcd06644cc4c67d1cad25652357becdac5f11"
     }
   },
   "engine_behavior": {
@@ -1359,7 +1371,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-18 13:16:44 UTC",
+  "generated_utc": "2026-12-19 12:42:58 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
