@@ -4,34 +4,34 @@
   "niche": "orthodontists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-12-18",
-  "run_days": 71,
-  "rows_total": 338,
+  "window_last": "2026-12-19",
+  "run_days": 72,
+  "rows_total": 343,
   "by_engine": {
     "anthropic": {
-      "rows": 71,
-      "ok": 70,
-      "days_with_ok": 70
-    },
-    "gemini": {
-      "rows": 71,
-      "ok": 56,
-      "days_with_ok": 56
-    },
-    "openai": {
-      "rows": 71,
-      "ok": 66,
-      "days_with_ok": 66
-    },
-    "perplexity": {
-      "rows": 71,
+      "rows": 72,
       "ok": 71,
       "days_with_ok": 71
     },
+    "gemini": {
+      "rows": 72,
+      "ok": 57,
+      "days_with_ok": 57
+    },
+    "openai": {
+      "rows": 72,
+      "ok": 67,
+      "days_with_ok": 67
+    },
+    "perplexity": {
+      "rows": 72,
+      "ok": 72,
+      "days_with_ok": 72
+    },
     "google_serp": {
-      "rows": 54,
-      "ok": 47,
-      "days_with_ok": 47
+      "rows": 55,
+      "ok": 48,
+      "days_with_ok": 48
     }
   },
   "by_date": [
@@ -841,19 +841,31 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/dallas-orthodontists/rows.csv",
-      "sha256": "5df9c7837b28bf7655215a2a3dce4e67351845789ca8da74c33a54e0d2e10fa5"
+      "sha256": "f4d773b73c6b9539f3084c95626613e706ab78ebba4e0629f5a5796bb1e60c69"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-12-19 12:42:59 UTC",
+  "generated_utc": "2026-12-20 12:48:40 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best orthodontist in Dallas for braces or Invisalign?"
