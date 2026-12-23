@@ -4,32 +4,32 @@
   "niche": "short-term rental / Airbnb",
   "shape": "day_pages",
   "window_first": "2026-08-05",
-  "window_last": "2026-12-21",
-  "run_days": 137,
-  "rows_total": 704,
+  "window_last": "2026-12-22",
+  "run_days": 138,
+  "rows_total": 709,
   "by_engine": {
     "openai": {
-      "rows": 139,
-      "ok": 130,
-      "days_with_ok": 129
+      "rows": 140,
+      "ok": 131,
+      "days_with_ok": 130
     },
     "anthropic": {
-      "rows": 139,
+      "rows": 140,
       "ok": 139,
       "days_with_ok": 137
     },
     "perplexity": {
-      "rows": 142,
-      "ok": 139,
-      "days_with_ok": 134
+      "rows": 143,
+      "ok": 140,
+      "days_with_ok": 135
     },
     "gemini": {
-      "rows": 142,
-      "ok": 80,
-      "days_with_ok": 80
+      "rows": 143,
+      "ok": 81,
+      "days_with_ok": 81
     },
     "google_serp": {
-      "rows": 142,
+      "rows": 143,
       "ok": 97,
       "days_with_ok": 94
     }
@@ -1578,18 +1578,28 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "rows": 5,
+      "ok": 3,
+      "engines_ok": [
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/santa-cruz-short-term-rental/all.csv",
-      "sha256": "35e19dc5fc2d0101741e0fe2431f06aafa2a2378ee7ad92a1dce1bc056a993c2"
+      "sha256": "aad2fd114aeeea69584a0bef61b356488080b8bf84477fb0c461e8e8d56f26c3"
     },
-    "day_csv_count": 137,
+    "day_csv_count": 138,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/santa-cruz-short-term-rental/changes.csv",
-      "sha256": "2d3db7e047b3360a05309cfda6d68785f7df9309a3d919779cfb52dbf6768fe9"
+      "sha256": "a99b407b1d3d8de44647141b5c8655c36ecbe620de1f6572ca3ae0c0cf548f15"
     }
   },
   "engine_behavior": {
@@ -1618,7 +1628,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-22 14:33:01 UTC",
+  "generated_utc": "2026-12-23 14:15:51 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

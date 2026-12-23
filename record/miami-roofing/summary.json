@@ -4,32 +4,32 @@
   "niche": "residential roofing",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-12-21",
-  "run_days": 133,
-  "rows_total": 670,
+  "window_last": "2026-12-22",
+  "run_days": 134,
+  "rows_total": 675,
   "by_engine": {
     "openai": {
-      "rows": 134,
-      "ok": 129,
-      "days_with_ok": 128
+      "rows": 135,
+      "ok": 130,
+      "days_with_ok": 129
     },
     "anthropic": {
-      "rows": 134,
-      "ok": 134,
-      "days_with_ok": 133
+      "rows": 135,
+      "ok": 135,
+      "days_with_ok": 134
     },
     "perplexity": {
-      "rows": 134,
-      "ok": 131,
-      "days_with_ok": 130
+      "rows": 135,
+      "ok": 132,
+      "days_with_ok": 131
     },
     "gemini": {
-      "rows": 134,
-      "ok": 75,
-      "days_with_ok": 75
+      "rows": 135,
+      "ok": 76,
+      "days_with_ok": 76
     },
     "google_serp": {
-      "rows": 134,
+      "rows": 135,
       "ok": 88,
       "days_with_ok": 87
     }
@@ -1522,18 +1522,29 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/miami-roofing/all.csv",
-      "sha256": "69fc32d22a9fed2a15d556844f64e217a8fe68df755fc39f76fda242c507691b"
+      "sha256": "681aa5fd50c77e96089604044246e5772b30d2a47dd22c8e04a2f05cbc54b7a9"
     },
-    "day_csv_count": 133,
+    "day_csv_count": 134,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/miami-roofing/changes.csv",
-      "sha256": "aeebfd1cf38c61a434ded6d295246557c386cec41b1f40dbb4977f356b2f3898"
+      "sha256": "ace724cfe7a78d43d71fe688360a9a47321c1992f1d0548591fe118ebef28b1e"
     }
   },
   "engine_behavior": {
@@ -1562,7 +1573,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-22 14:32:59 UTC",
+  "generated_utc": "2026-12-23 14:15:49 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }

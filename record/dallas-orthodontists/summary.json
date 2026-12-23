@@ -4,32 +4,32 @@
   "niche": "orthodontists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-12-21",
-  "run_days": 74,
-  "rows_total": 353,
+  "window_last": "2026-12-22",
+  "run_days": 75,
+  "rows_total": 358,
   "by_engine": {
     "anthropic": {
-      "rows": 74,
-      "ok": 73,
-      "days_with_ok": 73
-    },
-    "gemini": {
-      "rows": 74,
-      "ok": 59,
-      "days_with_ok": 59
-    },
-    "openai": {
-      "rows": 74,
-      "ok": 69,
-      "days_with_ok": 69
-    },
-    "perplexity": {
-      "rows": 74,
+      "rows": 75,
       "ok": 74,
       "days_with_ok": 74
     },
+    "gemini": {
+      "rows": 75,
+      "ok": 60,
+      "days_with_ok": 60
+    },
+    "openai": {
+      "rows": 75,
+      "ok": 70,
+      "days_with_ok": 70
+    },
+    "perplexity": {
+      "rows": 75,
+      "ok": 75,
+      "days_with_ok": 75
+    },
     "google_serp": {
-      "rows": 57,
+      "rows": 58,
       "ok": 50,
       "days_with_ok": 50
     }
@@ -877,19 +877,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/dallas-orthodontists/rows.csv",
-      "sha256": "8183760c6e5a5be1da7f89901b501405a61eff1da7674dbfbe718e317ed3062d"
+      "sha256": "91d4361e53a0ad110d452ba8d0fe085c3952eff176768ebea7e8aaa9ee927e1f"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-12-22 14:32:58 UTC",
+  "generated_utc": "2026-12-23 14:15:49 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best orthodontist in Dallas for braces or Invisalign?"
