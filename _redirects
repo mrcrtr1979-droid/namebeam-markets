@@ -3,3 +3,11 @@
 # 2026-10-08 [S5] compare page retired with the $29 owner offer (reversible: git history).
 /compare /agency/ 301
 /compare/ /agency/ 301
+# 2026-12-14 [OVS-1214-PUSH item 2] The six dentist and orthodontist record pages publish rows.csv (rows_only shape); the other 27 publish all.csv.
+# A reader or tool that guesses all.csv for these six now lands on the file. Never add an all.csv to these six folders: tools/daily_refresh.py reads all.csv as the day_pages shape.
+/record/atlanta-dentists/all.csv /record/atlanta-dentists/rows.csv 301
+/record/atlanta-orthodontists/all.csv /record/atlanta-orthodontists/rows.csv 301
+/record/dallas-dentists/all.csv /record/dallas-dentists/rows.csv 301
+/record/dallas-orthodontists/all.csv /record/dallas-orthodontists/rows.csv 301
+/record/phoenix-dentists/all.csv /record/phoenix-dentists/rows.csv 301
+/record/phoenix-orthodontists/all.csv /record/phoenix-orthodontists/rows.csv 301
