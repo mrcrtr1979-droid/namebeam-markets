@@ -4,34 +4,34 @@
   "niche": "short-term rental / Airbnb",
   "shape": "day_pages",
   "window_first": "2026-08-05",
-  "window_last": "2026-12-24",
-  "run_days": 140,
-  "rows_total": 719,
+  "window_last": "2026-12-25",
+  "run_days": 141,
+  "rows_total": 724,
   "by_engine": {
     "openai": {
-      "rows": 142,
-      "ok": 133,
-      "days_with_ok": 132
+      "rows": 143,
+      "ok": 134,
+      "days_with_ok": 133
     },
     "anthropic": {
-      "rows": 142,
-      "ok": 141,
-      "days_with_ok": 139
+      "rows": 143,
+      "ok": 142,
+      "days_with_ok": 140
     },
     "perplexity": {
-      "rows": 145,
-      "ok": 142,
-      "days_with_ok": 137
+      "rows": 146,
+      "ok": 143,
+      "days_with_ok": 138
     },
     "gemini": {
-      "rows": 145,
-      "ok": 83,
-      "days_with_ok": 83
+      "rows": 146,
+      "ok": 84,
+      "days_with_ok": 84
     },
     "google_serp": {
-      "rows": 145,
-      "ok": 99,
-      "days_with_ok": 96
+      "rows": 146,
+      "ok": 100,
+      "days_with_ok": 97
     }
   },
   "by_date": [
@@ -1612,18 +1612,30 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/santa-cruz-short-term-rental/all.csv",
-      "sha256": "47e2f784c037a5b0c7b3949de9b3c3d8280d51eb1b23e7fce6e294cf6d1fc1d8"
+      "sha256": "b49722fa7979f2e802979e8572902559ab9fd7c3a6e8ba45973fd0a5c5f4c96a"
     },
-    "day_csv_count": 140,
+    "day_csv_count": 141,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/santa-cruz-short-term-rental/changes.csv",
-      "sha256": "bbe1305a35dba91984bfb360e71eaaa6cc7c2d88e2ce0c9bf1be7ef1bbe413b1"
+      "sha256": "2ca052f5c3116cf7e167e1ac6115a8c74318b3ca691c6b55e64e0dd1cfa711b2"
     }
   },
   "engine_behavior": {
@@ -1652,7 +1664,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-25 14:14:50 UTC",
+  "generated_utc": "2026-12-26 13:40:16 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
