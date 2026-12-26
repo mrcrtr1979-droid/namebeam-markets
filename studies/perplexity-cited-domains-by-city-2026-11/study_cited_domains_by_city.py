@@ -1,72 +1,120 @@
 #!/usr/bin/env python3
 """Perplexity-only cited-domains study, by city and topic: builds the public page and CSV.
 
-Reads corpus/namebeam/citation_corpus.csv, keeps Perplexity rows in the window with no
-FAILED flag and a non-empty sources_cited (loader and helpers are imported from
-tools/study_cited_domains_page.py and tools/study_cited_domains.py, not rewritten),
-splits the city-named questions into city x topic cells, and writes:
-  index.html, cell_counts_perplexity_<window>.csv
-Every number on the page is computed here. Only sites typed directory, publisher, review
-or government are named; individual business sites are counted, never named. A cell with
-fewer than MIN_CELL answers prints no share ('too few answers'). Gemini is out of scope:
-its sources are redirect links that do not name the destination site.
+The corpus is read ONCE, as bytes, by analyze() in study_cited_domains_page.py (the same
+loader and checks as the local-business page): one answer per question per run day (a
+repeated (date, question) row refuses), the explicit 21-question roster, the preset flag
+as a whole token, an exact HTTP 402 for the Gemini claim, malformed or redirect sources
+refuse. This file takes the answers analyze() returns, splits the city-named questions
+into city x topic cells and counts DISTINCT answers (one per run day and question) in each
+cell. A cell with fewer than MIN_CELL answers prints no share ('too few answers').
+Only sites typed directory, publisher, review or government are named; individual business
+sites are counted, never named. Gemini is out of scope: its sources are redirect links.
 
-Usage:
-  python3 -I tools/study_cited_domains_by_city.py --selftest
-  python3 -I tools/study_cited_domains_by_city.py --corpus corpus/namebeam/citation_corpus.csv \
-      --start 2026-11-01 --end 2026-11-30 --out-dir status/staged/STUDY_CITY_SITES_1202/PAGE
-Stdlib only. ASCII output only.
+Outputs: index.html and cell_counts_perplexity_<window>.csv, both rebuilt in a temp dir,
+compared byte for byte with --out-dir (--check-only), and replaced only with
+--replace-published --reason, all or none, with every original restored on a failure.
+Dated correction lines in the published index.html are carried into the rebuilt page.
+The three linked scripts are committed files in the study folder; this builder never
+copies them, and refuses when they are missing from --out-dir or are not byte-identical
+to the scripts that are running. --expect-corpus-sha256 and --expect-no-run-days (a comma list
+of the days with no run, or none) are required, so a changed corpus or a deleted run day
+refuses by name.
+
+Run from any working directory with absolute quoted paths; there are no defaults:
+
+  STUDY="/path/to/studies/perplexity-cited-domains-by-city-2026-11"
+  python3 -I "$STUDY/study_cited_domains_by_city.py" --selftest
+  python3 -I "$STUDY/study_cited_domains_by_city.py" --corpus "/path/to/citation_corpus.csv" \\
+      --expect-corpus-sha256 "<64 hex of the pinned corpus snapshot>" \\
+      --expect-no-run-days 2026-11-23,2026-11-25 \\
+      --start 2026-11-01 --end 2026-11-30 --out-dir "$STUDY" \\
+      --counted-at "2026-12-02 07:37" --monitor-waitlist-read "2026-12-02 3:20AM CT" --check-only
+
+(PowerShell: put the command on one line; the backslash continuation is for a POSIX shell.)
+Stdlib only. ASCII output only. No assert statements, so python3 -I -O behaves the same.
 """
+import argparse
 import collections
-import csv
 import datetime
 import importlib.util
 import os
+import re
 import shutil
 import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-_spec = importlib.util.spec_from_file_location("scdp", os.path.join(HERE, "study_cited_domains_page.py"))
+sys.dont_write_bytecode = True  # importing the helpers must not drop a __pycache__ into the study folder
+_helper_path = os.path.join(HERE, "study_cited_domains_page.py")
+if not os.path.isfile(_helper_path):
+    sys.stderr.write("REFUSE linked_script_missing: " + _helper_path + " is not next to this script, so nothing was built or written\n")
+    sys.exit(1)
+_spec = importlib.util.spec_from_file_location("scdp", _helper_path)
 scdp = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(scdp)
 scd = scdp.scd
+refuse = scd.refuse
+
+# This study publishes two files, not three: tell the shared publish code which ones.
+scdp.STALE_PREFIXES = ("cell_counts_",)
+scdp.ROLE_SET = ("cell", "index.html")
 
 SLUG = "perplexity-cited-domains-by-city-2026-11"
 MIN_CELL = 20
 LISTED_TYPES = scdp.LISTED_TYPES
-GROUPS = [g for g in scdp.GROUPS if g[0] != "Ecommerce products"]
+GROUPS = [g for g in scdp.GROUPS if g[0] != scdp.PRODUCT_TOPIC]
 CITY_LABELS = {"kansas_city": "Kansas City"}
 TOO_FEW = "too few answers"
+LINKED_SCRIPTS = ("study_cited_domains_by_city.py", "study_cited_domains_page.py", "study_cited_domains.py")
+READ_STAMP_RE = re.compile(r"^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}[AP]M CT$")
 
 
 def city_of(niche):
-    """City label for a city-named question slug, else None (product questions name no city)."""
-    n = (niche or "").replace("segment_", "", 1)
+    """City label for a city-named question slug, else None (product questions name no city).
+    A topic prefix with nothing after it refuses."""
+    n = (niche or "").strip()
+    n = n[len("segment_"):] if n.startswith("segment_") else n
     for _label, prefixes in GROUPS:
         for p in prefixes:
             if n.startswith(p + "_"):
                 rest = n[len(p) + 1:]
+                if not rest:
+                    refuse("no_city", "question %r has a topic prefix and no city" % niche)
                 return CITY_LABELS.get(rest, rest.replace("_", " ").title())
     return None
 
 
 def group_of(niche):
+    """Topic label of a city question; None for a product question; an unknown topic refuses."""
     g = scdp.group_of(niche)
-    return g if g != "Ecommerce products" else None
+    if g == scdp.PRODUCT_TOPIC:
+        return None
+    if g == "other":
+        refuse("unclassified_niche", "question %r is not in any topic group" % niche)
+    return g
 
 
-def compute_cells(analyzed):
-    """Return {(city, topic): {"sets": [domain sets], "questions": set(niche)}}."""
-    cells = collections.defaultdict(lambda: {"sets": [], "questions": set()})
-    for r, _urls, doms in analyzed:
-        city = city_of(r.get("niche"))
-        topic = group_of(r.get("niche"))
-        if city is None or topic is None:
+def compute_cells(answer_sets):
+    """answer_sets: [(question, day, sorted domains)]. Returns {(city, topic): {"answers": {(day, question): set(domains)}, "questions": set}}.
+    One entry per distinct (day, question): a second row for the same key refuses, so a cell
+    can never be filled by repeating one answer."""
+    seen = set()
+    cells = {}
+    for niche, day, doms in answer_sets:
+        key = (day, niche)
+        if key in seen:
+            refuse("duplicate_answer", "more than one answer for %s on %s; a cell counts distinct answers" % (niche, day))
+        seen.add(key)
+        topic = group_of(niche)
+        if topic is None:
             continue
-        c = cells[(city, topic)]
-        c["sets"].append(set(doms))
-        c["questions"].add(r.get("niche"))
+        city = city_of(niche)
+        if city is None:
+            refuse("no_city", "city question %r names no city" % niche)
+        c = cells.setdefault((city, topic), {"answers": {}, "questions": set()})
+        c["answers"][key] = set(doms)
+        c["questions"].add(niche)
     return cells
 
 
@@ -83,74 +131,34 @@ def cell_table(cells):
     topic_order = {label: i for i, (label, _p) in enumerate(GROUPS)}
     out = []
     for (city, topic), c in sorted(cells.items(), key=lambda kv: (kv[0][0], topic_order[kv[0][1]])):
-        ans = len(c["sets"])
-        ranked = eligible_counts(c["sets"])
+        sets = list(c["answers"].values())
+        ans = len(sets)
+        ranked = eligible_counts(sets)
         out.append({"city": city, "topic": topic, "answers": ans, "questions": len(c["questions"]),
                     "printed": ans >= MIN_CELL, "ranked": ranked, "top3": ranked[:3]})
     return out
 
 
-def build(corpus, start, end, out_dir):
-    sha, eng_rows, _failed, _empty, _dropped, analyzed = scdp.load(corpus, start, end)
-    with open(corpus, newline="", encoding="utf-8") as fh:
-        all_rows = list(csv.DictReader(fh))
-    gem = [r for r in all_rows if scd.norm_engine(r.get("engine")) == "gemini" and start <= (r.get("date_utc") or "") <= end]
-    gem_ok = [r for r in gem if not scd.is_failed(r.get("flags"))]
-    gem_redirect = sum(1 for r in gem_ok if scd.parse_sources(r.get("sources_cited"))[0])
-    gem_failed_rows = [r for r in gem if scd.is_failed(r.get("flags"))]
-    n = len(analyzed)
-    if n == 0:
-        raise SystemExit("no analyzable Perplexity rows in window; refusing to write a page")
-    dates = sorted({r["date_utc"] for r, _, _ in analyzed})
-    first, last = dates[0], dates[-1]
-    w0 = datetime.date.fromisoformat(start)
-    w1 = datetime.date.fromisoformat(last)
-    allday = {(w0 + datetime.timedelta(days=i)).isoformat() for i in range((w1 - w0).days + 1)}
-    missing = sorted(allday - set(dates))
-    if not missing:
-        miss_txt = "none"
-    elif len(missing) == 1:
-        miss_txt = missing[0]
-    else:
-        miss_txt = ", ".join(missing[:-1]) + " or " + missing[-1]
-    cells = compute_cells(analyzed)
+def analyze(corpus, start, end, expect_sha=None, roster=None):
+    """One read of the corpus (scdp.analyze), then the city cells. Returns the page model."""
+    m = scdp.analyze(corpus, start, end, roster)
+    if expect_sha and m["sha"] != expect_sha.strip().lower():
+        refuse("corpus_sha_mismatch", "corpus sha256 is %s but --expect-corpus-sha256 is %s" % (m["sha"], expect_sha.strip().lower()))
+    cells = compute_cells(m["answer_sets"])
+    if not cells:
+        refuse("no_city_cells", "no city question has an analyzable answer in the window")
     table = cell_table(cells)
-    city_answers = sum(len(c["sets"]) for c in cells.values())
-    city_questions = len({q for c in cells.values() for q in c["questions"]})
-    cities = sorted({k[0] for k in cells})
-    all_questions = len({r.get("niche") for r, _, _ in analyzed})
-    per_q = collections.Counter(r.get("niche") for r, _, _ in analyzed if city_of(r.get("niche")))
-    gem_dates = sorted({r["date_utc"] for r in gem_ok})
-    gem_fail_dates = sorted({r["date_utc"] for r in gem_failed_rows})
-    sizes = sorted(per_q.values())
-    res = {
-        "n": n, "first": first, "last": last, "run_days": len(dates), "calendar_days": len(allday),
-        "missing_days": miss_txt, "cells": table, "cities": cities, "city_answers": city_answers,
-        "city_questions": city_questions, "all_questions": all_questions,
-        "product_questions": all_questions - city_questions, "per_q_min": sizes[0] if sizes else 0,
-        "per_q_max": sizes[-1] if sizes else 0, "sha": sha, "perp_rows": len(eng_rows),
-        "gem_redirect": gem_redirect, "gem_failed": len(gem_failed_rows),
-        "gem_first": gem_dates[0] if gem_dates else "n/a", "gem_last": gem_dates[-1] if gem_dates else "n/a",
-        "gem_fail_first": gem_fail_dates[0] if gem_fail_dates else "n/a",
-        "stamp": scd.now_ct(), "window_tag": "%s_to_%s" % (first, last),
+    city_qs = {q for c in cells.values() for q in c["questions"]}
+    per_q = sorted(k for q, k in m["segs"] if q in city_qs)
+    return {
+        "n": m["n"], "first": m["first"], "last": m["last"], "run_days": m["run_days"], "calendar_days": m["calendar_days"],
+        "missing_days": m["missing_days"], "missing_day_list": m["missing_day_list"], "cells": table, "cities": sorted({k[0] for k in cells}),
+        "city_answers": sum(len(c["answers"]) for c in cells.values()), "city_questions": len(city_qs),
+        "all_questions": m["segments"], "product_questions": m["segments"] - len(city_qs),
+        "per_q_min": per_q[0], "per_q_max": per_q[-1], "sha": m["sha"], "perp_rows": m["perp_rows"],
+        "gem_redirect": m["gem_redirect"], "gem_failed": m["gem_failed"], "gem_first": m["gem_first"],
+        "gem_last": m["gem_last"], "gem_fail_first": m["gem_failed_first"], "window_tag": m["window_tag"],
     }
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(render(res))
-    with open(os.path.join(out_dir, "cell_counts_perplexity_%s.csv" % res["window_tag"]), "w", encoding="utf-8", newline="") as fh:
-        w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["city", "topic", "answers_in_cell", "site", "type", "answers_listing", "share"])
-        for c in table:
-            if not c["printed"]:
-                w.writerow([c["city"], c["topic"], c["answers"], TOO_FEW, "", "", ""])
-                continue
-            if not c["ranked"]:
-                w.writerow([c["city"], c["topic"], c["answers"], "no site on our hand list", "", "", ""])
-            for d, k in c["ranked"]:
-                w.writerow([c["city"], c["topic"], c["answers"], d, scd.type_of(d), k, "%.4f" % (k / c["answers"])])
-    for name in ("study_cited_domains_by_city.py", "study_cited_domains_page.py", "study_cited_domains.py"):
-        shutil.copyfile(os.path.join(HERE, name), os.path.join(out_dir, name))
-    return res
 
 
 def render(res):
@@ -216,7 +224,7 @@ def render(res):
           % (esc(c["city"]), esc(c["topic"]), c["questions"], c["answers"], cs[0], cs[1], cs[2]))
     a('</tbody>')
     a('</table>')
-    a('<p>Source: Namebeam citation collection, Perplexity Agent API preset fast, %s to %s (%d run days out of %d calendar days; no run on %s). Counted %s by tools/study_cited_domains_by_city.py.</p>'
+    a('<p>Source: Namebeam citation collection, Perplexity Agent API preset fast, %s to %s (%d run days out of %d calendar days; no run on %s). Counted %s CT by tools/study_cited_domains_by_city.py.</p>'
       % (first, last, res["run_days"], res["calendar_days"], res["missing_days"], res["stamp"]))
     a('')
     a('<h2>What the table covers</h2>')
@@ -226,7 +234,7 @@ def render(res):
     a('<p>For %s to %s, the CSV lists every site eligible to be named in each cell that has at least %d answers, with its count and share; cells with fewer print \'%s\'. Individual business sites are counted but not named. namebeam.ai, Namebeam\'s own site, is left out of these tables.</p>' % (first, last, MIN_CELL, TOO_FEW))
     a('<p class="nb-check" id="nb-check"><a class="btn" href="https://check.namebeam.ai/?utm_source=study&amp;utm_medium=page&amp;utm_content=city_sites_1202">Check your own city and trade, free</a> <a href="/record/">Record pages, by market</a>.</p>')
     a('<p>The Namebeam public record is free and the same for everyone. It never takes money, and no payment changes it. The separate Namebeam Monitor is planned as a paid tool for private tracking. <a href="https://namebeam.ai/monitor/?utm_source=study&amp;utm_medium=page&amp;utm_campaign=monitor_from_city_study_1202">Join the Monitor waitlist</a>.</p>')
-    a('<p>Source: the Monitor waitlist page at namebeam.ai/monitor/, read 2026-12-02 3:20AM CT.</p>')
+    a('<p>Source: the Monitor waitlist page at namebeam.ai/monitor/, read %s.</p>' % esc(res["monitor_read"]))
     a('')
     a('<h2 id="limits">What these counts do not show</h2>')
     a('<p>Window of every figure on this page: %s to %s.</p>' % (first, last))
@@ -262,79 +270,239 @@ def render(res):
     return "\n".join(L) + "\n"
 
 
-def selftest():
-    tmp = tempfile.mkdtemp()
-    p = os.path.join(tmp, "c.csv")
-    cols = ["date_utc", "check_id", "business", "niche", "market", "engine", "prompt_variant", "run",
-            "business_mentioned", "competitors_named", "sources_cited", "run_channel", "flags"]
-
-    def row(d, niche, eng, src, flags=""):
-        return dict(zip(cols, [d, "CIT-1", "", niche, "", eng, "1", "1", "false", "", src, "api", flags]))
+def build_files(corpus, start, end, stamp, monitor_read, expect_sha=None, roster=None):
+    """Return (res, {file name: bytes}). Writes nothing."""
+    res = analyze(corpus, start, end, expect_sha, roster)
+    res["stamp"] = stamp
+    res["monitor_read"] = monitor_read
+    table = res["cells"]
     rows = []
-    for i in range(1, 22):  # 21 run days: a large cell for HVAC Atlanta
-        d = "2026-11-%02d" % i
-        rows.append(row(d, "segment_hvac_atlanta", "perplexity",
-                        "https://www.thumbtack.com/a; https://thumbtack.com/b; https://acme-hvac.com/z"
-                        + ("; https://yelp.com/h" if i % 2 else "")))
-    for i in range(1, 4):  # 3 answers: too few
-        rows.append(row("2026-11-%02d" % i, "segment_family_law_denver", "perplexity",
-                        "https://justia.com/a; https://jonesfamilylaw.com/x"))
-    rows.append(row("2026-11-01", "segment_roofing_kansas_city", "perplexity", "https://forbes.com/y"))
-    rows.append(row("2026-11-01", "segment_ecommerce_skincare", "perplexity", "https://forbes.com/y"))
-    rows.append(row("2026-11-02", "segment_hvac_atlanta", "perplexity", "", "FAILED: HTTP 500"))
-    rows.append(row("2026-11-02", "segment_hvac_atlanta", "gemini", "https://vertexaisearch.cloud.google.com/r/1"))
-    with open(p, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=cols)
-        w.writeheader()
-        w.writerows(rows)
-    out = os.path.join(tmp, "out")
-    res = build(p, "2026-11-01", "2026-11-30", out)
-    assert city_of("segment_roofing_kansas_city") == "Kansas City"
-    assert city_of("segment_ecommerce_skincare") is None
-    assert city_of("segment_personal_injury_law_dallas") == "Dallas"
-    assert len(res["cells"]) == 3, len(res["cells"])
-    byk = {(c["city"], c["topic"]): c for c in res["cells"]}
-    hv = byk[("Atlanta", "HVAC")]
-    assert hv["answers"] == 21 and hv["printed"], hv
-    assert hv["top3"][0] == ("thumbtack.com", 21), "counted once per answer"
-    assert hv["top3"][1] == ("yelp.com", 11), hv["top3"]
-    assert not byk[("Denver", "Personal injury and family law")]["printed"]
-    assert not byk[("Kansas City", "Roofing")]["printed"]
-    page = open(os.path.join(out, "index.html"), encoding="utf-8").read()
-    assert all(ord(c) < 128 for c in page), "non-ascii"
-    assert "acme-hvac.com" not in page and "jonesfamilylaw.com" not in page, "business site named"
-    assert "justia.com" not in page, "a cell under the minimum printed a site"
-    assert page.count(TOO_FEW) >= 2
-    assert "thumbtack.com, 21 of 21 (100.0%)" in page
-    csvtxt = open(os.path.join(out, "cell_counts_perplexity_2026-11-01_to_2026-11-21.csv"), encoding="utf-8").read()
-    assert "acme-hvac.com" not in csvtxt and "justia.com" not in csvtxt and "forbes.com" not in csvtxt
-    assert csvtxt.splitlines()[0] == "city,topic,answers_in_cell,site,type,answers_listing,share"
-    assert "Denver,Personal injury and family law,3,too few answers,,," in csvtxt
+    for c in table:
+        if not c["printed"]:
+            rows.append([c["city"], c["topic"], c["answers"], TOO_FEW, "", "", ""])
+            continue
+        if not c["ranked"]:
+            rows.append([c["city"], c["topic"], c["answers"], "no site on our hand list", "", "", ""])
+        for d, k in c["ranked"]:
+            rows.append([c["city"], c["topic"], c["answers"], d, scd.type_of(d), k, "%.4f" % (k / c["answers"])])
+    files = {
+        "index.html": render(res).encode("utf-8"),
+        "cell_counts_perplexity_%s.csv" % res["window_tag"]: scdp.csv_bytes(
+            ["city", "topic", "answers_in_cell", "site", "type", "answers_listing", "share"], rows),
+    }
+    for name, data in files.items():
+        try:
+            data.decode("ascii")
+        except UnicodeDecodeError:
+            refuse("non_ascii_output", "%s contains non-ASCII text; outputs must be ASCII" % name)
+    return res, files
+
+
+def run_build(a, roster=None):
+    if not a.monitor_waitlist_read:
+        refuse("missing_flag", "--monitor-waitlist-read \"YYYY-MM-DD H:MMAM CT\" is required: the page prints the time someone read the Monitor waitlist page, which a script cannot verify")
+    if not READ_STAMP_RE.match(a.monitor_waitlist_read):
+        refuse("bad_monitor_read", "--monitor-waitlist-read %r is not 'YYYY-MM-DD H:MMAM CT'" % a.monitor_waitlist_read)
     try:
-        build(p, "2027-01-01", "2027-01-31", os.path.join(tmp, "empty"))
-        raise AssertionError("empty window must refuse")
-    except SystemExit:
-        pass
-    print("SELFTEST PASS")
+        read_at = datetime.datetime.strptime(a.monitor_waitlist_read[:-3], "%Y-%m-%d %I:%M%p")
+    except ValueError:
+        refuse("bad_monitor_read", "--monitor-waitlist-read %r is not a real date and time" % a.monitor_waitlist_read)
+    if read_at.strftime("%Y-%m-%d %H:%M") > scd.now_ct()[:16]:
+        refuse("date_in_future", "--monitor-waitlist-read %s is after the Central clock now" % a.monitor_waitlist_read)
+    if a.replace_published and not (a.reason or "").strip():
+        refuse("reason_required", "--replace-published needs --reason \"<text>\"")
+    if a.reason and not a.replace_published:
+        refuse("reason_without_replace", "--reason only goes with --replace-published")
+    if a.check_only and a.replace_published:
+        refuse("conflicting_flags", "--check-only never writes; do not combine it with --replace-published")
+    out_dir = os.path.abspath(a.out_dir)
+    pth = os.path.join(out_dir, "index.html")
+    if os.path.exists(pth) and not os.path.isfile(pth):  # refuse before anything reads it
+        refuse("published_not_a_file", "index.html in out-dir exists but is not a regular file")
+    missing = [n for n in LINKED_SCRIPTS if not os.path.isfile(os.path.join(out_dir, n))]
+    if missing:
+        refuse("linked_script_missing", "the page links %s, which %s not in %s" % (", ".join(missing), "is" if len(missing) == 1 else "are", out_dir))
+    # The linked scripts must be the very scripts running now: an empty placeholder or an older copy cannot reproduce the page.
+    differ = [n for n in LINKED_SCRIPTS if scdp.sha(scdp.read_bytes(os.path.join(out_dir, n))) != scdp.sha(scdp.read_bytes(os.path.join(HERE, n)))]
+    if differ:
+        refuse("linked_script_mismatch", "%s in out-dir %s not byte-identical to the script that is running" % (", ".join(differ), "is" if len(differ) == 1 else "are"))
+    if a.counted_at:
+        stamp = scdp.parse_stamp(a.counted_at)
+    elif a.check_only:
+        idx = os.path.join(out_dir, "index.html")
+        m = re.search(r"Counted (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) CT by", scdp.read_bytes(idx).decode("utf-8", "replace")) if os.path.exists(idx) else None
+        if not m:
+            refuse("counted_at_required", "--check-only needs --counted-at when the out-dir has no index.html with a Counted stamp")
+        stamp = scdp.parse_stamp(m.group(1))
+    else:
+        stamp = scd.now_ct().replace(" CT", "")
+    res, files = build_files(a.corpus, a.start, a.end, stamp, a.monitor_waitlist_read, a.expect_corpus_sha256, roster)
+    if getattr(a, "expect_no_run_days", None) is not None:
+        want = [] if a.expect_no_run_days.strip().lower() == "none" else sorted(x.strip() for x in a.expect_no_run_days.split(",") if x.strip())
+        if want != sorted(res["missing_day_list"]):
+            refuse("no_run_days_mismatch", "the data has no run on %s but --expect-no-run-days says %s" % (", ".join(res["missing_day_list"]) or "no day", ", ".join(want) or "none"))
+    built = dict(files)
+    old_idx = os.path.join(out_dir, "index.html")
+    expected_old = {}
+    if os.path.exists(old_idx):  # dated corrections in the published page are carried into the rebuilt page (read only)
+        old_bytes = scdp.read_bytes(old_idx)
+        expected_old["index.html"] = scdp.sha(old_bytes)
+        built["index.html"], copied, found = scdp.carry_corrections(built["index.html"], old_bytes)
+        if found or a.replace_published:
+            print("dated corrections in the published page: %d, copied into the new page: %d; rule: %s" % (found, copied, scdp.CORRECTION_RULE))
+    if a.check_only:
+        if not os.path.isdir(out_dir):
+            print("MISSING out-dir %s" % out_dir)
+            return 1
+        return scdp.check_only(built, out_dir)
+    wrote = scdp.publish(built, out_dir, a.replace_published, (a.reason or "").strip(), expected_old)
+    pr = sum(1 for c in res["cells"] if c["printed"])
+    print("wrote %s answers %d cells %d printed %d too_few %d run_days %d files %s" % (
+        out_dir, res["n"], len(res["cells"]), pr, len(res["cells"]) - pr, res["run_days"], ",".join(wrote) if wrote else "none"))
+    return 0
+
+
+# ----------------------------------------------------------------- selftest
+def _ns(corpus, out, **kw):
+    d = dict(corpus=corpus, start="2026-11-01", end="2026-11-21", out_dir=out, counted_at="2026-12-01 22:40",
+             monitor_waitlist_read="2026-12-02 3:20AM CT", expect_corpus_sha256=None, check_only=False,
+             replace_published=False, reason=None)
+    d.update(kw)
+    return argparse.Namespace(**d)
+
+
+def selftest():
+    c = scd.Checks()
+    qs = scdp.QS  # hvac_atlanta, roofing_dallas, personal_injury_law_dallas, ecommerce_skincare
+    days21 = tuple("2026-11-%02d" % i for i in range(1, 22))
+    days10 = days21[:10]
+    c.check(city_of("segment_roofing_kansas_city") == "Kansas City" and city_of("segment_personal_injury_law_dallas") == "Dallas" and city_of("segment_hvac_atlanta") == "Atlanta", "city labels from slugs")
+    c.check(city_of("segment_ecommerce_skincare") is None and city_of("segment_plumbing_atlanta") is None, "product and unknown slugs name no city")
+    c.refusal(lambda: city_of("segment_hvac_"), "no_city", "a topic prefix with no city refuses")
+    c.check(group_of("segment_ecommerce_skincare") is None and group_of("segment_hvac_mars") == "HVAC", "product has no topic; hvac_mars is an HVAC cell")
+    c.refusal(lambda: group_of("segment_plumbing_atlanta"), "unclassified_niche", "an unknown topic refuses")
+    c.refusal(lambda: compute_cells([("segment_hvac_atlanta", "2026-11-01", ("a.com",)), ("segment_hvac_atlanta", "2026-11-01", ("a.com",))]), "duplicate_answer", "one answer repeated refuses in the cell counter")
+    only = compute_cells([("segment_hvac_atlanta", "2026-11-0%d" % i, ("a.com",)) for i in range(1, 10)])
+    c.check(len(only[("Atlanta", "HVAC")]["answers"]) == 9, "nine distinct answers count as nine")
+    with tempfile.TemporaryDirectory(prefix="study_city_selftest_") as tmp:
+        n = [0]
+
+        def corpus(rows):
+            n[0] += 1
+            p = os.path.join(tmp, "c%d.csv" % n[0])
+            scdp.swrite(p, rows)
+            return p
+
+        def build(rows, start="2026-11-01", end="2026-11-21"):
+            return build_files(corpus(rows), start, end, "2026-12-01 22:40", "2026-12-02 3:20AM CT", None, qs)
+
+        res, files = build(scdp.sbase(days21, qs))
+        byk = {(x["city"], x["topic"]): x for x in res["cells"]}
+        hv = byk[("Atlanta", "HVAC")]
+        page = files["index.html"].decode("ascii")
+        csvtxt = files[[k for k in files if k.endswith(".csv")][0]].decode("ascii")
+        c.check(len(res["cells"]) == 3 and hv["answers"] == 21 and hv["printed"], "three cells; 21 distinct answers print")
+        c.check(hv["top3"][0] == ("forbes.com", 21), "a site is counted once per answer")
+        c.check("acme-hvac.com" not in page and "acme-hvac.com" not in csvtxt, "an individual business site is never named")
+        c.check(res["product_questions"] == 1 and res["city_questions"] == 3 and res["cities"] == ["Atlanta", "Dallas"], "product question and cities counted")
+        c.check(csvtxt.splitlines()[0] == "city,topic,answers_in_cell,site,type,answers_listing,share" and "forbes.com" in csvtxt, "csv header and a named site")
+        res10, files10 = build(scdp.sbase(days10, qs), end="2026-11-10")
+        pg10 = files10["index.html"].decode("ascii")
+        csv10 = files10[[k for k in files10 if k.endswith(".csv")][0]].decode("ascii")
+        c.check(all(not x["printed"] for x in res10["cells"]) and pg10.count(TOO_FEW) >= 3 and "forbes.com" not in pg10.split("<tbody>")[1].split("</tbody>")[0], "cells under 20 answers print no site")
+        c.check(csv10.count(TOO_FEW) == 3 and "forbes.com" not in csv10, "csv prints too few for every small cell")
+        # the Counter attack: one Atlanta HVAC answer repeated 20 times on one day
+        rep = scdp.sbase(days10, qs)
+        base_row = [r for r in rep if r["niche"] == "segment_hvac_atlanta" and r["engine"] == "perplexity"][0]
+        rep += [dict(base_row) for _ in range(19)]
+        c.refusal(lambda: build(rep, end="2026-11-10"), "duplicate_key", "20 repeats of one answer refuse (same date, same check id)")
+        swap = [r for r in scdp.sbase(days21, qs) if not (r["niche"] == "segment_hvac_atlanta" and r["date_utc"] == "2026-11-05" and r["engine"] == "perplexity")]
+        swap.append(dict(base_row))
+        c.refusal(lambda: build(swap), "duplicate_key", "a missing answer replaced by a duplicate refuses")
+        gap = [r for r in scdp.sbase(days21, qs) if not (r["niche"] == "segment_hvac_atlanta" and r["date_utc"] == "2026-11-05" and r["engine"] == "perplexity")]
+        c.refusal(lambda: build(gap), "missing_answer", "a missing answer refuses")
+        odd = scdp.sbase(days10, qs) + [scdp.srow(d, "segment_plumbing_atlanta", "perplexity", "https://forbes.com/y", scdp.PRESET_FLAG) for d in days10]
+        c.refusal(lambda: build(odd, end="2026-11-10"), "question_roster_mismatch", "an unknown city question refuses")
+        c.refusal(lambda: build_files(corpus(scdp.sbase(days21, qs)), "2026-11-01", "2026-11-21", "2026-12-01 22:40", "2026-12-02 3:20AM CT", "0" * 64, qs), "corpus_sha_mismatch", "a wrong pinned corpus hash refuses")
+        pinned = scdp.sha(scdp.read_bytes(corpus(scdp.sbase(days21, qs))))
+        c.check(build_files(os.path.join(tmp, "c%d.csv" % n[0]), "2026-11-01", "2026-11-21", "2026-12-01 22:40", "2026-12-02 3:20AM CT", pinned, qs)[0]["sha"] == pinned, "the right pinned hash passes")
+
+        # publish, check-only, replace, corrections
+        out = os.path.join(tmp, "study")
+        os.makedirs(out)
+        for name in LINKED_SCRIPTS:
+            shutil.copyfile(os.path.join(HERE, name), os.path.join(out, name))
+        good = corpus(scdp.sbase(days21, qs))
+        c.check(run_build(_ns(good, out), qs) == 0 and len(os.listdir(out)) == 5, "a fresh build writes index.html and one cell csv beside the scripts")
+        c.check(run_build(_ns(good, out, check_only=True), qs) == 0, "check-only is identical right after a build")
+        c.check(run_build(_ns(good, out), qs) == 0, "a second build writes nothing and succeeds")
+        idx = os.path.join(out, "index.html")
+        old_bytes = scdp.read_bytes(idx)
+        with open(idx, "wb") as fh:
+            fh.write(old_bytes.replace(b"HVAC", b"HVAX", 1))
+        c.check(run_build(_ns(good, out, check_only=True), qs) == 1, "check-only reports an edited page as different")
+        c.refusal(lambda: run_build(_ns(good, out), qs), "published_files_differ", "a differing page needs --replace-published")
+        c.refusal(lambda: run_build(_ns(good, out, replace_published=True), qs), "reason_required", "--replace-published needs a reason")
+        with open(idx, "wb") as fh:
+            fh.write(old_bytes.replace(b"</div>\n</main>", b"<p>2026-12-03 Correction: a test correction.</p>\n</div>\n</main>"))
+        c.check(run_build(_ns(good, out, replace_published=True, reason="selftest"), qs) == 0 and b"2026-12-03 Correction: a test correction." in scdp.read_bytes(idx), "a dated correction survives a replace")
+        c.check(run_build(_ns(good, out, check_only=True), qs) == 0, "check-only identical with the carried correction")
+        with open(os.path.join(out, "cell_counts_perplexity_2026-10-01_to_2026-10-02.csv"), "wb") as fh:
+            fh.write(b"x\n")
+        c.refusal(lambda: run_build(_ns(good, out), qs), "stale_study_files", "a stale cell csv refuses")
+        os.remove(os.path.join(out, "cell_counts_perplexity_2026-10-01_to_2026-10-02.csv"))
+        os.remove(os.path.join(out, "study_cited_domains.py"))
+        c.refusal(lambda: run_build(_ns(good, out), qs), "linked_script_missing", "a missing linked script refuses")
+        with open(os.path.join(out, "study_cited_domains.py"), "wb") as fh:
+            fh.write(b"# linked script placeholder\n")
+        c.refusal(lambda: run_build(_ns(good, out), qs), "linked_script_mismatch", "an empty placeholder in place of a linked script refuses")
+        shutil.copyfile(os.path.join(HERE, "study_cited_domains.py"), os.path.join(out, "study_cited_domains.py"))
+        c.refusal(lambda: run_build(_ns(good, out, monitor_waitlist_read="2099-01-01 3:20AM CT"), qs), "date_in_future", "a future Monitor read time refuses")
+        c.refusal(lambda: run_build(_ns(good, out, monitor_waitlist_read="2026-13-45 3:20AM CT"), qs), "bad_monitor_read", "an impossible Monitor read date refuses")
+        c.refusal(lambda: run_build(_ns(good, out, expect_no_run_days="2026-11-03"), qs), "no_run_days_mismatch", "a wrong list of no-run days refuses")
+        c.refusal(lambda: run_build(_ns(good, out, monitor_waitlist_read=None), qs), "missing_flag", "the monitor read time is required")
+        c.refusal(lambda: run_build(_ns(good, out, monitor_waitlist_read="yesterday"), qs), "bad_monitor_read", "the monitor read time has a fixed form")
+        c.refusal(lambda: run_build(_ns(good, out, check_only=True, replace_published=True, reason="x"), qs), "conflicting_flags", "check-only and replace conflict")
+
+        # a directory in place of index.html must refuse before anything is touched
+        out2 = os.path.join(tmp, "study2")
+        os.makedirs(os.path.join(out2, "index.html"))
+        for name in LINKED_SCRIPTS:
+            shutil.copyfile(os.path.join(HERE, name), os.path.join(out2, name))
+        c.refusal(lambda: run_build(_ns(good, out2, replace_published=True, reason="selftest"), qs), "published_not_a_file", "a directory in place of index.html refuses")
+    for path in (os.path.join(HERE, "study_cited_domains_by_city.py"),):
+        with open(path, encoding="utf-8") as fh:
+            src = fh.read()
+        c.check(not re.search(r"^\s*assert\b", src, re.M), "no assert statements in this file")
+        c.check(all(ord(ch) < 128 for ch in src), "this file is ASCII")
+    if c.failed or c.n == 0:
+        print("SELFTEST FAIL (%d of %d checks failed: %s)" % (len(c.failed), c.n, "; ".join(c.failed)))
+        return 1
+    print("SELFTEST PASS (%d checks)" % c.n)
+    return 0
 
 
 def main(argv):
-    import argparse
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description="Perplexity cited-domains by-city page builder; see the module docstring for the quoted-path commands.")
     ap.add_argument("--selftest", action="store_true")
-    ap.add_argument("--corpus", default="corpus/namebeam/citation_corpus.csv")
-    ap.add_argument("--start", default="2026-11-01")
-    ap.add_argument("--end", default="2026-11-30")
-    ap.add_argument("--out-dir", default="status/staged/STUDY_CITY_SITES_1202/PAGE")
+    ap.add_argument("--corpus", help="path to citation_corpus.csv (required)")
+    ap.add_argument("--expect-corpus-sha256", help="refuse unless the corpus bytes hash to this value (pins the snapshot)")
+    ap.add_argument("--expect-no-run-days", help="comma list of the run days that had no run (the page prints them), or none; the build refuses if the data differs (required)")
+    ap.add_argument("--start", help="first run day, YYYY-MM-DD; must equal the first run day in the data (required)")
+    ap.add_argument("--end", help="last run day or the day after it, YYYY-MM-DD (required)")
+    ap.add_argument("--out-dir", help="the study folder: index.html, the cell csv and the three linked scripts (required)")
+    ap.add_argument("--counted-at", help="Central time stamp 'YYYY-MM-DD HH:MM' to print; default is the clock now (check-only default: the stamp in the existing index.html)")
+    ap.add_argument("--monitor-waitlist-read", help="'YYYY-MM-DD H:MMAM CT' when someone read the Monitor waitlist page (required for a build)")
+    ap.add_argument("--check-only", action="store_true", help="rebuild in memory and compare byte for byte with --out-dir; exit 0 identical, 1 not")
+    ap.add_argument("--replace-published", action="store_true", help="allow replacing existing different files; needs --reason")
+    ap.add_argument("--reason", help="why published files are being replaced")
     a = ap.parse_args(argv)
     if a.selftest:
-        selftest()
-        return 0
-    res = build(a.corpus, a.start, a.end, a.out_dir)
-    pr = sum(1 for c in res["cells"] if c["printed"])
-    print("wrote", a.out_dir, "answers", res["n"], "cells", len(res["cells"]), "printed", pr,
-          "too_few", len(res["cells"]) - pr, "run_days", res["run_days"])
-    return 0
+        return selftest()
+    for name in ("corpus", "start", "end", "out_dir", "expect_corpus_sha256", "expect_no_run_days"):
+        if not getattr(a, name):
+            ap.error("--%s is required" % name.replace("_", "-"))
+    return run_build(a)
 
 
 if __name__ == "__main__":
