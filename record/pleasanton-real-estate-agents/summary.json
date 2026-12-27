@@ -4,32 +4,32 @@
   "niche": "real estate agents",
   "shape": "day_pages",
   "window_first": "2026-08-26",
-  "window_last": "2026-12-25",
-  "run_days": 120,
-  "rows_total": 601,
+  "window_last": "2026-12-26",
+  "run_days": 121,
+  "rows_total": 606,
   "by_engine": {
     "openai": {
-      "rows": 120,
-      "ok": 115,
-      "days_with_ok": 115
+      "rows": 121,
+      "ok": 116,
+      "days_with_ok": 116
     },
     "anthropic": {
-      "rows": 121,
-      "ok": 120,
-      "days_with_ok": 120
+      "rows": 122,
+      "ok": 121,
+      "days_with_ok": 121
     },
     "perplexity": {
-      "rows": 120,
-      "ok": 117,
-      "days_with_ok": 117
+      "rows": 121,
+      "ok": 118,
+      "days_with_ok": 118
     },
     "gemini": {
-      "rows": 120,
-      "ok": 80,
-      "days_with_ok": 80
+      "rows": 121,
+      "ok": 81,
+      "days_with_ok": 81
     },
     "google_serp": {
-      "rows": 120,
+      "rows": 121,
       "ok": 84,
       "days_with_ok": 84
     }
@@ -1390,18 +1390,29 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/pleasanton-real-estate-agents/all.csv",
-      "sha256": "6d2d720afbde352a3776279182eb02f28b5e56d9efe595ff89a7373d87bad121"
+      "sha256": "4dbea7aa10e91d6951e77af8220294f2e238f06b8aec927c302625a044b50dbe"
     },
-    "day_csv_count": 120,
+    "day_csv_count": 121,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/pleasanton-real-estate-agents/changes.csv",
-      "sha256": "cffd116e21c91cc7cd204b3d35eceb187361880e486439f9098121800519bef0"
+      "sha256": "f8bc5ec2fdb522542500b21a1dfcae24b99caadd8f0eaea932a9929a7611d8fd"
     }
   },
   "engine_behavior": {
@@ -1430,7 +1441,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-26 13:40:16 UTC",
+  "generated_utc": "2026-12-27 13:54:44 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
