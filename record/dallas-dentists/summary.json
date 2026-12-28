@@ -4,34 +4,34 @@
   "niche": "dentists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-12-26",
-  "run_days": 79,
-  "rows_total": 378,
+  "window_last": "2026-12-27",
+  "run_days": 80,
+  "rows_total": 383,
   "by_engine": {
     "anthropic": {
-      "rows": 79,
-      "ok": 78,
-      "days_with_ok": 78
-    },
-    "gemini": {
-      "rows": 79,
-      "ok": 66,
-      "days_with_ok": 66
-    },
-    "openai": {
-      "rows": 79,
-      "ok": 74,
-      "days_with_ok": 74
-    },
-    "perplexity": {
-      "rows": 79,
+      "rows": 80,
       "ok": 79,
       "days_with_ok": 79
     },
+    "gemini": {
+      "rows": 80,
+      "ok": 67,
+      "days_with_ok": 67
+    },
+    "openai": {
+      "rows": 80,
+      "ok": 75,
+      "days_with_ok": 75
+    },
+    "perplexity": {
+      "rows": 80,
+      "ok": 80,
+      "days_with_ok": 80
+    },
     "google_serp": {
-      "rows": 62,
-      "ok": 54,
-      "days_with_ok": 54
+      "rows": 63,
+      "ok": 55,
+      "days_with_ok": 55
     }
   },
   "by_date": [
@@ -938,19 +938,31 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/dallas-dentists/rows.csv",
-      "sha256": "4db471a12b20d7a170e5e7d185ac2f21966c5f9b1fb9fa49d173d72f1d3b6040"
+      "sha256": "92f49ef06b91ad785125b1323cddb9a19b8525d63d46640444d39151436671cb"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-12-27 13:54:42 UTC",
+  "generated_utc": "2026-12-28 17:11:46 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best dentist in Dallas for a dental implant?"

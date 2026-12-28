@@ -4,34 +4,34 @@
   "niche": "orthodontists",
   "shape": "rows_only",
   "window_first": "2026-10-08",
-  "window_last": "2026-12-26",
-  "run_days": 79,
-  "rows_total": 379,
+  "window_last": "2026-12-27",
+  "run_days": 80,
+  "rows_total": 384,
   "by_engine": {
     "anthropic": {
-      "rows": 79,
-      "ok": 78,
-      "days_with_ok": 78
-    },
-    "gemini": {
       "rows": 80,
-      "ok": 62,
-      "days_with_ok": 62
-    },
-    "openai": {
-      "rows": 79,
-      "ok": 74,
-      "days_with_ok": 74
-    },
-    "perplexity": {
-      "rows": 79,
       "ok": 79,
       "days_with_ok": 79
     },
+    "gemini": {
+      "rows": 81,
+      "ok": 63,
+      "days_with_ok": 63
+    },
+    "openai": {
+      "rows": 80,
+      "ok": 75,
+      "days_with_ok": 75
+    },
+    "perplexity": {
+      "rows": 80,
+      "ok": 80,
+      "days_with_ok": 80
+    },
     "google_serp": {
-      "rows": 62,
-      "ok": 50,
-      "days_with_ok": 50
+      "rows": 63,
+      "ok": 51,
+      "days_with_ok": 51
     }
   },
   "by_date": [
@@ -930,19 +930,31 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "rows": 5,
+      "ok": 5,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "google_serp",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "rows_csv": {
       "path": "/record/phoenix-orthodontists/rows.csv",
-      "sha256": "caecfe4ff2071d34290c74d19107bee77c2fabe9210b4156da77f9a6ce1968d9"
+      "sha256": "521105c249f89d3f8309d20fd86876706d1a51390da08d9eb4fa3dd57a34d7ff"
     },
     "day_csv_count": 0,
     "manifest": "/record/manifest.sha256"
   },
   "engine_behavior": null,
   "engine_behavior_reason": "n below 100",
-  "generated_utc": "2026-12-27 13:54:43 UTC",
+  "generated_utc": "2026-12-28 17:11:47 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true,
   "question": "Who is the best orthodontist in Phoenix for braces or Invisalign?"

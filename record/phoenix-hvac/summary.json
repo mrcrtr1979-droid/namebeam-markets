@@ -4,32 +4,32 @@
   "niche": "hvac repair and replacement",
   "shape": "day_pages",
   "window_first": "2026-08-09",
-  "window_last": "2026-12-26",
-  "run_days": 138,
-  "rows_total": 695,
+  "window_last": "2026-12-27",
+  "run_days": 139,
+  "rows_total": 700,
   "by_engine": {
     "openai": {
-      "rows": 139,
-      "ok": 134,
-      "days_with_ok": 133
+      "rows": 140,
+      "ok": 135,
+      "days_with_ok": 134
     },
     "anthropic": {
-      "rows": 139,
-      "ok": 139,
-      "days_with_ok": 138
+      "rows": 140,
+      "ok": 140,
+      "days_with_ok": 139
     },
     "perplexity": {
-      "rows": 139,
-      "ok": 136,
-      "days_with_ok": 135
+      "rows": 140,
+      "ok": 137,
+      "days_with_ok": 136
     },
     "gemini": {
-      "rows": 139,
-      "ok": 78,
-      "days_with_ok": 78
+      "rows": 140,
+      "ok": 79,
+      "days_with_ok": 79
     },
     "google_serp": {
-      "rows": 139,
+      "rows": 140,
       "ok": 125,
       "days_with_ok": 124
     }
@@ -1612,18 +1612,29 @@
         "openai",
         "perplexity"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "rows": 5,
+      "ok": 4,
+      "engines_ok": [
+        "anthropic",
+        "gemini",
+        "openai",
+        "perplexity"
+      ]
     }
   ],
   "files": {
     "all_csv": {
       "path": "/record/phoenix-hvac/all.csv",
-      "sha256": "861575c6cba0e6a7caaab36b7f274d2009252129a2a098cc0d20f517b4dd5627"
+      "sha256": "fce72a02fb2e6bd9d04921c982657c35bf4056037c8bfe357988e0395acac243"
     },
-    "day_csv_count": 138,
+    "day_csv_count": 139,
     "manifest": "/record/manifest.sha256",
     "changes_csv": {
       "path": "/record/phoenix-hvac/changes.csv",
-      "sha256": "518688289caaac2049b9b5c7304cee50b793ab14bed61cffcedadc0bae7d97a9"
+      "sha256": "c7c94423597198794c59bf77d153e7bc0def575bfbe76e1a0131c7606c402703"
     }
   },
   "engine_behavior": {
@@ -1652,7 +1663,7 @@
     }
   },
   "engine_behavior_reason": null,
-  "generated_utc": "2026-12-27 13:54:43 UTC",
+  "generated_utc": "2026-12-28 17:11:47 UTC",
   "source": "public CSVs on markets.namebeam.ai and the public corpus",
   "no_business_names": true
 }
